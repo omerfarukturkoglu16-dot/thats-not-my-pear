@@ -10,59 +10,56 @@
             user-select: none;
             font-family: 'Courier New', Courier, monospace;
         }
-        body {
+        /* Tam Ekran Ferah Tasarım */
+        body, html {
             margin: 0;
-            background-color: #0b0a08;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: #080706;
             color: #d6cbb8;
+            overflow: hidden;
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
-            overflow: hidden;
         }
 
-        /* Ana Oda Konteynerı */
         #game-container {
-            width: 1000px;
-            height: 640px;
-            background-color: #2b1d28; /* Odanın koyu bordo/duvar tonu */
-            border: 8px solid #070605;
-            border-radius: 6px;
+            width: 100vw;
+            height: 100vh;
+            background: 
+                radial-gradient(circle at center, rgba(30, 24, 18, 0.7) 0%, rgba(10, 8, 6, 0.95) 100%),
+                repeating-linear-gradient(45deg, #1f1812 0, #1f1812 2px, #15100c 2px, #15100c 4px);
             position: relative;
-            box-shadow: 0 0 70px rgba(0,0,0,0.95), inset 0 0 50px rgba(0,0,0,0.8);
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
+            display: grid;
+            grid-template-rows: 1fr 240px;
+            box-shadow: inset 0 0 100px rgba(0,0,0,0.9);
         }
 
-        /* Üst Bölüm: Pencere ve Yan Aksesuarlar */
+        /* Üst Oda Alanı (Pencere ve Yan Duvarlar) */
         #top-room {
-            flex: 1;
             position: relative;
             display: flex;
-            justify-content: center;
-            align-items: flex-end;
-            padding-bottom: 10px;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 50px;
+            height: 100%;
         }
 
-        /* Sol Duvar Aksesuarları (Takvim, Notlar) */
-        #left-wall-props {
-            position: absolute;
-            left: 25px;
-            top: 20px;
+        /* Sol Duvar Dekorları (Takvim ve Not) */
+        #left-wall {
             display: flex;
             flex-direction: column;
-            gap: 12px;
-            z-index: 5;
+            gap: 15px;
+            width: 160px;
         }
         .wall-calendar {
-            background: #e6e2d3;
+            background: #e2dcc9;
             color: #111;
-            width: 110px;
-            padding: 6px;
-            border: 2px solid #111;
-            box-shadow: 3px 3px 0 rgba(0,0,0,0.5);
-            font-size: 10px;
+            padding: 10px;
+            border: 3px solid #14110e;
+            box-shadow: 4px 4px 0 rgba(0,0,0,0.6);
+            font-size: 11px;
             text-align: center;
             cursor: pointer;
             transition: transform 0.1s;
@@ -70,95 +67,109 @@
         .wall-calendar:hover { transform: scale(1.03); }
         .wall-note {
             background: #f4f1ea;
-            color: #b71c1c;
-            width: 90px;
-            padding: 6px;
-            border: 2px solid #111;
-            box-shadow: 3px 3px 0 rgba(0,0,0,0.5);
-            font-size: 10px;
+            color: #991c1c;
+            padding: 10px;
+            border: 3px solid #14110e;
+            box-shadow: 4px 4px 0 rgba(0,0,0,0.6);
+            font-size: 11px;
             font-weight: bold;
             text-align: center;
-            transform: rotate(-3deg);
+            transform: rotate(-2deg);
         }
 
-        /* Sağ Duvar Dosya Klasörleri (Tıklanabilir Liste / Rehber) */
-        #right-wall-folders {
-            position: absolute;
-            right: 20px;
-            top: 30px;
+        /* Sağ Duvar: Dosya Klasörleri (Üstünde yazı yok, saf dosya şeklinde) */
+        #right-wall {
             display: flex;
             flex-direction: column;
-            gap: 10px;
-            z-index: 5;
+            gap: 12px;
+            width: 160px;
+            align-items: flex-end;
         }
-        .folder-tab {
-            background: #d4a017;
-            color: #111;
-            width: 115px;
-            padding: 10px 8px;
-            border: 3px solid #111;
-            border-radius: 4px 0 0 4px;
-            font-weight: bold;
-            font-size: 11px;
+        .file-folder {
+            width: 130px;
+            height: 55px;
+            background: #b58536;
+            border: 3px solid #14110e;
+            border-radius: 4px 12px 12px 4px;
             cursor: pointer;
-            box-shadow: -4px 4px 0 rgba(0,0,0,0.5);
-            transition: transform 0.15s, background 0.15s;
-            text-align: right;
+            box-shadow: -5px 5px 0 rgba(0,0,0,0.6);
+            position: relative;
+            transition: transform 0.2s, background 0.2s;
         }
-        .folder-tab:hover {
-            transform: translateX(-6px);
-            background: #e6b82e;
+        .file-folder::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            width: 45px;
+            height: 10px;
+            background: #a3752e;
+            border: 3px solid #14110e;
+            border-bottom: none;
+            border-radius: 4px 4px 0 0;
+        }
+        .file-folder:hover {
+            transform: translateX(-8px);
+            background: #c7953d;
         }
 
-        /* Güvenlik Penceresi (Orta) */
+        /* Orta: Gerçekçi Çerçeveli Güvenlik Penceresi */
         #window-frame {
-            width: 480px;
-            height: 340px;
-            background: radial-gradient(circle, #3d4f41 0%, #151c17 100%);
-            border: 10px solid #141110;
-            border-radius: 6px;
+            width: 520px;
+            height: 360px;
+            background: radial-gradient(circle, #334237 0%, #111713 100%);
+            border: 14px solid #1c1510;
+            border-radius: 8px;
             position: relative;
             display: flex;
             justify-content: center;
             align-items: flex-end;
-            box-shadow: inset 0 0 30px rgba(0,0,0,0.9);
+            box-shadow: 0 0 30px rgba(0,0,0,0.8), inset 0 0 40px rgba(0,0,0,0.9);
             overflow: hidden;
+        }
+        /* Pencere Camı Yansıma Çizgisi */
+        #window-frame::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.07) 0%, transparent 50%);
+            pointer-events: none;
         }
 
         /* Konuşma Baloncuğu */
         #speech-bubble {
             position: absolute;
-            top: 20px;
+            top: 15px;
             left: 50%;
             transform: translateX(-50%);
             background: #e8dec5;
             color: #1c1610;
             border: 3px solid #1c1610;
             border-radius: 8px;
-            padding: 6px 12px;
-            max-width: 320px;
-            font-size: 11px;
+            padding: 8px 14px;
+            max-width: 340px;
+            font-size: 12px;
             font-weight: bold;
             text-align: center;
-            box-shadow: 3px 3px 0 rgba(0,0,0,0.6);
-            z-index: 11;
+            box-shadow: 4px 4px 0 rgba(0,0,0,0.6);
+            z-index: 15;
             display: none;
         }
 
         #pear-character {
-            width: 220px;
-            height: 260px;
+            width: 230px;
+            height: 270px;
             margin-bottom: -5px;
-            filter: sepia(0.2) contrast(1.05);
+            filter: sepia(0.15) contrast(1.05);
             transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.4s;
         }
         .pear-enter { animation: walkIn 0.7s ease-out forwards; }
-        .pear-allowed { transform: translateX(350px) scale(0.9); opacity: 0; }
+        .pear-allowed { transform: translateX(380px) scale(0.9); opacity: 0; }
         .pear-caught { animation: shakeCaught 0.3s infinite; }
         .pear-jump-in { animation: jumpInDesk 0.6s ease-in forwards; }
 
         @keyframes walkIn {
-            0% { transform: translateX(-300px) translateY(15px); }
+            0% { transform: translateX(-320px) translateY(15px); }
             100% { transform: translateX(0) translateY(0); }
         }
         @keyframes shakeCaught {
@@ -172,14 +183,14 @@
             100% { transform: scale(0.2) translateY(200px); opacity: 0; }
         }
 
-        /* Kepenk */
+        /* Güvenlik Kepengi */
         #shutter {
             position: absolute;
             top: -100%; left: 0; width: 100%; height: 100%;
-            background: repeating-linear-gradient(0deg, #2e2924, #2e2924 20px, #1b1714 20px, #1b1714 25px);
-            border-bottom: 10px solid #0d0b09;
+            background: repeating-linear-gradient(0deg, #2b241e, #2b241e 22px, #171310 22px, #171310 28px);
+            border-bottom: 12px solid #0d0b09;
             transition: top 0.5s ease-in-out;
-            z-index: 12;
+            z-index: 20;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -187,98 +198,99 @@
         }
         #shutter.closed { top: 0; }
         .shutter-badge {
-            background: #d4a017; color: #111; padding: 6px 14px;
-            font-weight: bold; border: 3px solid #111; font-size: 12px;
+            background: #d4a017; color: #111; padding: 8px 18px;
+            font-weight: bold; border: 3px solid #111; font-size: 13px; letter-spacing: 1px;
         }
 
         /* Pearration Askerleri */
         #agents-layer {
             position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            pointer-events: none; z-index: 14; display: none;
+            pointer-events: none; z-index: 18; display: none;
         }
         .agent {
-            position: absolute; bottom: 0; width: 90px; height: 200px;
+            position: absolute; bottom: 0; width: 100px; height: 210px;
             background: #141311; border: 3px solid #d4a017; border-radius: 20px 20px 0 0;
             display: flex; flex-direction: column; align-items: center; padding-top: 20px;
             transition: all 0.7s ease-in-out;
         }
-        .agent-visor { width: 55px; height: 24px; background: #39ff14; border: 2px solid #000; border-radius: 4px; box-shadow: 0 0 10px #39ff14; }
-        .agent-tag { background: #d4a017; color: #000; font-size: 9px; font-weight: bold; padding: 2px 4px; margin-top: 10px; }
-        #agent-left { left: -110px; }
-        #agent-right { right: -110px; }
-        #agent-left.active { left: 40px; }
-        #agent-right.active { right: 40px; }
+        .agent-visor { width: 60px; height: 25px; background: #39ff14; border: 2px solid #000; border-radius: 4px; box-shadow: 0 0 10px #39ff14; }
+        .agent-tag { background: #d4a017; color: #000; font-size: 9px; font-weight: bold; padding: 2px 5px; margin-top: 12px; }
+        #agent-left { left: -120px; }
+        #agent-right { right: -120px; }
+        #agent-left.active { left: 45px; }
+        #agent-right.active { right: 45px; }
 
 
-        /* Alt Bölüm: Oyuncunun Masası ve Kontrolleri */
+        /* Alt Bölüm: Geniş ve Rahat Masa */
         #desk-area {
-            height: 215px;
-            background: linear-gradient(180deg, #241810 0%, #150e09 100%);
-            border-top: 6px solid #070605;
+            height: 240px;
+            background: linear-gradient(180deg, #241a12 0%, #120d09 100%);
+            border-top: 8px solid #0a0806;
             display: flex;
-            justify-content: space-between;
+            justify-content: space-around;
             align-items: center;
-            padding: 10px 20px;
+            padding: 0 40px;
+            box-shadow: inset 0 10px 25px rgba(0,0,0,0.85);
             position: relative;
-            box-shadow: inset 0 8px 20px rgba(0,0,0,0.8);
+            z-index: 10;
         }
 
-        /* Sol: Çevirmeli Telefon */
+        /* Çevirmeli Telefon */
         #phone-box {
-            background: #181513; border: 3px solid #070605; border-radius: 6px; padding: 6px; width: 145px;
+            background: #1a1613; border: 3px solid #0a0806; border-radius: 6px; padding: 10px; width: 170px;
             display: flex; flex-direction: column; align-items: center;
-            box-shadow: 3px 3px 0 #070605;
+            box-shadow: 4px 4px 0 rgba(0,0,0,0.7);
         }
         #phone-display {
-            background: #5c6654; color: #111; width: 100%; height: 20px; margin-bottom: 4px;
-            text-align: center; font-weight: bold; font-size: 13px; letter-spacing: 2px; border: 2px solid #070605; line-height: 16px;
+            background: #5c6654; color: #111; width: 100%; height: 24px; margin-bottom: 6px;
+            text-align: center; font-weight: bold; font-size: 14px; letter-spacing: 3px; border: 2px solid #0a0806; line-height: 20px;
         }
         .rotary-dial {
-            width: 105px; height: 105px; background: #26221e; border: 3px solid #4a3e35; border-radius: 50%;
-            position: relative; display: flex; justify-content: center; align-items: center; box-shadow: inset 0 0 10px #000;
+            width: 120px; height: 120px; background: #26221e; border: 3px solid #4a3e35; border-radius: 50%;
+            position: relative; display: flex; justify-content: center; align-items: center; box-shadow: inset 0 0 12px #000;
         }
         .rotary-hole {
-            position: absolute; width: 22px; height: 22px; background: #d4a017; color: #111;
-            border-radius: 50%; font-size: 11px; font-weight: bold; display: flex; justify-content: center; align-items: center;
+            position: absolute; width: 24px; height: 24px; background: #d4a017; color: #111;
+            border-radius: 50%; font-size: 12px; font-weight: bold; display: flex; justify-content: center; align-items: center;
             cursor: pointer; border: 1px solid #111; transition: transform 0.1s;
         }
         .rotary-hole:hover { transform: scale(1.15); background: #f4c430; }
         .call-action-btn {
-            background: #d4a017; color: #111; border: 2px solid #070605; width: 100%; margin-top: 5px; font-size: 10px; font-weight: bold; padding: 3px; cursor: pointer;
+            background: #d4a017; color: #111; border: 2px solid #0a0806; width: 100%; margin-top: 8px; font-size: 11px; font-weight: bold; padding: 5px; cursor: pointer;
         }
         .call-action-btn:hover { background: #f4c430; }
 
-        /* Orta: Kimlik Kartı ve Kontroller */
+        /* Kimlik ve Kontroller */
         #center-desk {
             display: flex;
-            gap: 12px;
+            gap: 25px;
             align-items: center;
         }
         #id-card {
-            background: #d4c8b0; color: #1c1712; width: 250px; height: 155px;
-            border-radius: 4px; border: 3px solid #2b2218; padding: 8px;
-            box-shadow: 4px 4px 0 #070605; display: flex; flex-direction: column; justify-content: space-between;
+            background: #d4c8b0; color: #1c1712; width: 280px; height: 175px;
+            border-radius: 4px; border: 3px solid #2b2218; padding: 10px;
+            box-shadow: 5px 5px 0 rgba(0,0,0,0.7); display: flex; flex-direction: column; justify-content: space-between;
         }
         .id-header {
-            background: #2c422c; color: #e6dec8; padding: 3px 6px; font-weight: bold; font-size: 11px;
+            background: #2c422c; color: #e6dec8; padding: 4px 8px; font-weight: bold; font-size: 12px;
             display: flex; justify-content: space-between;
         }
-        .id-body p { margin: 3px 0; font-size: 11px; font-weight: bold; }
+        .id-body p { margin: 4px 0; font-size: 12px; font-weight: bold; }
 
         #controls {
-            display: flex; flex-direction: column; gap: 6px; width: 260px;
+            display: flex; flex-direction: column; gap: 8px; width: 290px;
         }
         #status-screen {
             background: #09120a; color: #5cd65c; border: 3px solid #141110;
-            border-radius: 4px; padding: 6px; width: 100%; height: 60px; font-size: 11px;
+            border-radius: 4px; padding: 8px; width: 100%; height: 70px; font-size: 12px;
             display: flex; align-items: center; justify-content: center; text-align: center;
-            box-shadow: inset 0 0 10px rgba(0, 255, 0, 0.15);
+            box-shadow: inset 0 0 12px rgba(0, 255, 0, 0.15);
         }
-        .btn-group { display: flex; gap: 6px; width: 100%; }
-        .talk-group { display: flex; gap: 4px; width: 100%; }
+        .btn-group { display: flex; gap: 8px; width: 100%; }
+        .talk-group { display: flex; gap: 6px; width: 100%; }
         
         button {
-            cursor: pointer; font-weight: bold; border: 2px solid #070605; padding: 6px; font-size: 11px;
+            cursor: pointer; font-weight: bold; border: 2px solid #0a0806; padding: 7px; font-size: 11px;
             transition: transform 0.1s, filter 0.1s;
         }
         button:hover { transform: translateY(-2px); filter: brightness(1.15); }
@@ -288,25 +300,25 @@
         #btn-shutter { background: #8f2424; color: #e8dec5; flex: 1; box-shadow: 0 3px 0 #471111; }
         .talk-btn { background: #232d6b; color: #e8dec5; flex: 1; font-size: 10px; box-shadow: 0 2px 0 #0f1433; }
 
-        /* Sağ üst köşe ses tuşu ve skor */
+        /* Üst Sol Köşe Skor ve Ses */
         #score-board {
-            position: absolute; top: 12px; left: 12px; background: rgba(15, 12, 10, 0.9);
-            padding: 4px 10px; border: 2px solid #5cd65c; color: #5cd65c; font-weight: bold; z-index: 20; font-size: 12px;
-            display: flex; align-items: center; gap: 8px;
+            position: absolute; top: 15px; left: 15px; background: rgba(15, 12, 10, 0.9);
+            padding: 6px 12px; border: 2px solid #5cd65c; color: #5cd65c; font-weight: bold; z-index: 30; font-size: 13px;
+            display: flex; align-items: center; gap: 10px; box-shadow: 3px 3px 0 rgba(0,0,0,0.5);
         }
-        #sound-toggle { background: #1c1814; color: #5cd65c; border: 1px solid #5cd65c; padding: 2px 5px; font-size: 10px; cursor: pointer; }
+        #sound-toggle { background: #1c1814; color: #5cd65c; border: 1px solid #5cd65c; padding: 2px 6px; font-size: 11px; cursor: pointer; }
 
-        /* Modallar (Liste ve Rehber Klasörleri için) */
+        /* Klasör ve Bilgi Pencereleri (Modallar) */
         .modal-overlay {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.82); z-index: 40; display: none; justify-content: center; align-items: center;
+            position: absolute; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(0,0,0,0.82); z-index: 50; display: none; justify-content: center; align-items: center;
         }
         .modal-box {
-            background: #d8ccb4; color: #1c1712; width: 480px; max-height: 85vh; padding: 16px; border: 4px solid #1c1712; border-radius: 6px;
-            overflow-y: auto; box-shadow: 6px 6px 0 rgba(0,0,0,0.8);
+            background: #d8ccb4; color: #1c1712; width: 520px; max-height: 80vh; padding: 20px; border: 4px solid #1c1712; border-radius: 6px;
+            overflow-y: auto; box-shadow: 8px 8px 0 rgba(0,0,0,0.8);
         }
-        .modal-box h3 { background: #2b2218; color: #d8ccb4; margin: -16px -16px 12px -16px; padding: 8px; text-align: center; font-size: 14px; }
-        .visitor-item { border-bottom: 1px dashed #7d6d5b; padding: 5px 0; font-size: 11px; line-height: 1.3; }
+        .modal-box h3 { background: #2b2218; color: #d8ccb4; margin: -20px -20px 15px -20px; padding: 10px; text-align: center; font-size: 15px; }
+        .visitor-item { border-bottom: 1px dashed #7d6d5b; padding: 6px 0; font-size: 12px; line-height: 1.4; }
     </style>
 </head>
 <body>
@@ -319,18 +331,18 @@
 
     <!-- Üst Oda ve Pencere Bölümü -->
     <div id="top-room">
-        <!-- Sol Duvar Eşyaları -->
-        <div id="left-wall-props">
+        <!-- Sol Duvar Dekorları -->
+        <div id="left-wall">
             <div class="wall-calendar" onclick="toggleModal('modal-calendar', true)">
                 <strong>ŞUBAT 1955</strong><br>
-                <span>📅 Takvim</span>
+                <span>📅 Vardiya Takvimi</span>
             </div>
             <div class="wall-note">
                 ACİL HAT<br><strong>7327</strong>
             </div>
         </div>
 
-        <!-- Güvenlik Penceresi -->
+        <!-- Gerçekçi Çerçeveli Güvenlik Penceresi -->
         <div id="window-frame">
             <div id="speech-bubble"></div>
 
@@ -347,27 +359,25 @@
 
             <div id="shutter">
                 <div class="shutter-badge">GÜVENLİK KEPENGİ KAPALI</div>
-                <p style="color:#d6cbb8; margin-top:8px; font-size:11px;">Temizlik için 7327'yi ara</p>
+                <p style="color:#d6cbb8; margin-top:10px; font-size:12px;">Temizlik için 7327'yi ara</p>
             </div>
             <div id="pear-character"></div>
         </div>
 
-        <!-- Sağ Duvar Klasörleri (Tıklanabilir) -->
-        <div id="right-wall-folders">
-            <div class="folder-tab" onclick="toggleModal('modal-list', true)">📁 Ziyaretçi Listesi</div>
-            <div class="folder-tab" onclick="toggleModal('modal-guide', true)">📂 Acil Kurallar</div>
-            <div class="folder-tab" onclick="toggleModal('modal-archive', true)">🗄️ Personel Arşivi</div>
+        <!-- Sağ Duvar Klasörleri (Üstünde yazı yazmayan saf dosyalar) -->
+        <div id="right-wall">
+            <div class="file-folder" onclick="toggleModal('modal-list', true)" title="Ziyaretçi Listesi"></div>
+            <div class="file-folder" onclick="toggleModal('modal-guide', true)" title="Acil Kurallar"></div>
+            <div class="file-folder" onclick="toggleModal('modal-archive', true)" title="Personel Arşivi"></div>
         </div>
     </div>
 
-    <!-- Alt Masa Bölümü -->
+    <!-- Alt Geniş Masa Bölümü -->
     <div id="desk-area">
         <!-- Çevirmeli Telefon -->
         <div id="phone-box">
             <div id="phone-display"></div>
-            <div class="rotary-dial" id="rotary-dial">
-                <!-- Çevirmeli telefon tuşları daire şeklinde konumlandırıldı -->
-            </div>
+            <div class="rotary-dial" id="rotary-dial"></div>
             <button class="call-action-btn" onclick="callPearration()">ARA (7327)</button>
         </div>
 
@@ -384,13 +394,13 @@
                     <p>ÖZELLİK: <span id="id-look">---</span></p>
                     <p>AMAÇ: <span id="id-purpose">---</span></p>
                 </div>
-                <div style="font-size:9px; color:#4a3e31; border-top:1px solid #7d6d5b; padding-top:2px;">
+                <div style="font-size:10px; color:#4a3e31; border-top:1px solid #7d6d5b; padding-top:3px;">
                     Pearration Onaylıdır.
                 </div>
             </div>
 
             <div id="controls">
-                <div id="status-screen">Kapıda biri var. Listeyi ve kimliği incele.</div>
+                <div id="status-screen">Kapıda biri var. Klasörlerden listeyi kontrol et.</div>
                 <div class="talk-group">
                     <button class="talk-btn" onclick="talkVisitor(1)">"Neden geldin?"</button>
                     <button class="talk-btn" onclick="talkVisitor(2)">"Kimliğini doğrula!"</button>
@@ -404,12 +414,12 @@
     </div>
 </div>
 
-<!-- Modallar (Klasör içerikleri) -->
+<!-- Klasör Pencereleri (Modallar) -->
 <div id="modal-list" class="modal-overlay">
     <div class="modal-box">
         <h3>RESMİ ZİYARETÇİ LİSTESİ</h3>
         <div id="visitor-list-box"></div>
-        <button onclick="toggleModal('modal-list', false)" style="background:#2b2218; color:#d8ccb4; width:100%; margin-top:10px;">KAPAT</button>
+        <button onclick="toggleModal('modal-list', false)" style="background:#2b2218; color:#d8ccb4; width:100%; margin-top:15px; padding:10px;">KAPAT</button>
     </div>
 </div>
 
@@ -423,7 +433,7 @@
             <li><strong>Isırık veya Eğri Sap:</strong> Gövdesinde ısırık izi veya yamuk sap olanlar kopyadır.</li>
             <li><strong>Aksesuarlar:</strong> Listede gözlüklü veya sakallı olanlar birebir uyuşmalıdır.</li>
         </ul>
-        <button onclick="toggleModal('modal-guide', false)" style="background:#2b2218; color:#d8ccb4; width:100%; margin-top:10px;">KAPAT</button>
+        <button onclick="toggleModal('modal-guide', false)" style="background:#2b2218; color:#d8ccb4; width:100%; margin-top:15px; padding:10px;">KAPAT</button>
     </div>
 </div>
 
@@ -432,7 +442,7 @@
         <h3>ŞUBAT 1955</h3>
         <p>Vardiya Günü: #04</p>
         <p>Güvenlik Seviyesi: Normal</p>
-        <button onclick="toggleModal('modal-calendar', false)" style="background:#2b2218; color:#d8ccb4; width:100%; margin-top:10px;">KAPAT</button>
+        <button onclick="toggleModal('modal-calendar', false)" style="background:#2b2218; color:#d8ccb4; width:100%; margin-top:15px; padding:10px;">KAPAT</button>
     </div>
 </div>
 
@@ -440,7 +450,7 @@
     <div class="modal-box">
         <h3>PERSONEL ARŞİV DOSYALARI</h3>
         <p>Tüm giriş-çıkış kayıtları Pearration merkezine anlık olarak raporlanmaktadır. Yetkisiz kişilerin arşive erişimi yasaktır.</p>
-        <button onclick="toggleModal('modal-archive', false)" style="background:#2b2218; color:#d8ccb4; width:100%; margin-top:10px;">KAPAT</button>
+        <button onclick="toggleModal('modal-archive', false)" style="background:#2b2218; color:#d8ccb4; width:100%; margin-top:15px; padding:10px;">KAPAT</button>
     </div>
 </div>
 
@@ -489,13 +499,13 @@
         playTone(freqs[num] || 750, 'sine', 0.15, 0.12);
     }
 
-    // Çevirmeli Telefon Tuşlarını Daire Şeklinde Yerleştirme
+    // Çevirmeli Telefon Dairesi
     function createRotaryDial() {
         const dial = document.getElementById("rotary-dial");
         const numbers = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', 'C'];
-        const radius = 34;
-        const centerX = 41;
-        const centerY = 41;
+        const radius = 38;
+        const centerX = 46;
+        const centerY = 46;
 
         numbers.forEach((num, index) => {
             const angle = (index / numbers.length) * 2 * Math.PI - Math.PI / 2;
@@ -602,7 +612,7 @@
         document.getElementById("id-purpose").innerText = currentVisitor.purpose;
         
         drawPear(currentVisitor);
-        setStatus("Kapıda biri var. Klasörden listeyi kontrol et.");
+        setStatus("Kapıda biri var. Sağdaki dosyalardan listeyi kontrol et.");
     }
 
     function drawPear(v) {
@@ -616,7 +626,7 @@
         if (v.tornMouth) mouth = `<path d="M80 168 Q120 210 160 168" stroke="#14110e" stroke-width="6" fill="#380808"/>`;
 
         document.getElementById("pear-character").innerHTML = `
-            <svg width="220" height="260" viewBox="0 0 240 290">
+            <svg width="230" height="270" viewBox="0 0 240 290">
                 <g transform="scale(${v.scaleX || 1}, ${v.scaleY || 1})" transform-origin="120 160">
                     ${stem}
                     <path d="M120 40 C80 40, 75 98, 48 145 C22 192, 48 260, 120 260 C192 260, 218 192, 192 145 C165 98, 160 40, 120 40 Z" fill="${v.color}" stroke="#14110e" stroke-width="6"/>
@@ -630,100 +640,3 @@
         if (isCleaning || isShutterClosed) return;
         showSpeechBubble(`"${type === 1 ? currentVisitor.dialogs[0] : currentVisitor.dialogs[1] || currentVisitor.dialogs[0]}"`);
     }
-
-    function allowVisitor() {
-        if (isCleaning) return;
-        if (isShutterClosed) { setStatus("Önce kepengi açmalısın!"); return; }
-
-        const charDiv = document.getElementById("pear-character");
-        if (currentVisitor.isAnomaly) {
-            isCleaning = true;
-            charDiv.classList.add("pear-jump-in");
-            score -= 60;
-            setStatus("EYVAH! Sahte armut kulübeyi bastı! (-60 Puan)");
-            updateScore();
-            setTimeout(() => { charDiv.className = ""; isCleaning = false; spawnVisitor(); }, 2000);
-        } else {
-            charDiv.classList.add("pear-allowed");
-            score += 20;
-            setStatus("DOĞRU! Ziyaretçi içeri geçti.");
-            updateScore();
-            setTimeout(spawnVisitor, 1500);
-        }
-    }
-
-    function toggleShutter() {
-        if (isCleaning) return;
-        playShutterSound();
-        isShutterClosed = !isShutterClosed;
-        const shutter = document.getElementById("shutter");
-        if (isShutterClosed) {
-            shutter.classList.add("closed");
-            setStatus("Kepenk kapandı. Telefondan 7327'yi ara.");
-        } else {
-            shutter.classList.remove("closed");
-            setStatus("Kepenk açıldı.");
-        }
-    }
-
-    function callPearration() {
-        if (isCleaning) return;
-        if (dialedNumber === "7327") {
-            isCleaning = true;
-            dialedNumber = "";
-            document.getElementById("phone-display").innerText = "";
-            playShutterSound();
-            isShutterClosed = false;
-            document.getElementById("shutter").classList.remove("closed");
-
-            const agentsLayer = document.getElementById("agents-layer");
-            const agentL = document.getElementById("agent-left");
-            const agentR = document.getElementById("agent-right");
-            const pearChar = document.getElementById("pear-character");
-
-            agentsLayer.style.display = "block";
-            setStatus("PEARRATION: Bölgeye intikal ediliyor!");
-
-            setTimeout(() => {
-                agentL.classList.add("active");
-                agentR.classList.add("active");
-                pearChar.classList.add("pear-caught");
-            }, 1000);
-
-            setTimeout(() => {
-                agentL.classList.remove("active");
-                agentR.classList.remove("active");
-                pearChar.classList.add("pear-allowed");
-            }, 2500);
-
-            setTimeout(() => {
-                agentsLayer.style.display = "none";
-                pearChar.classList.remove("pear-caught");
-                if (currentVisitor.isAnomaly) {
-                    score += 30;
-                    setStatus("PEARRATION: Anomali imha edildi! (+30 Puan)");
-                } else {
-                    score -= 30;
-                    setStatus("PEARRATION: Yanlış alarm! Masum vuruldu (-30 Puan)");
-                }
-                updateScore();
-                setTimeout(() => { isCleaning = false; spawnVisitor(); }, 1500);
-            }, 3300);
-        } else {
-            playTone(150, 'sawtooth', 0.3, 0.1);
-            setStatus("Hatalı numara! Acil hat: 7327");
-            dialedNumber = "";
-            document.getElementById("phone-display").innerText = "";
-        }
-    }
-
-    function setStatus(text) { document.getElementById("status-screen").innerText = text; }
-    function updateScore() { document.getElementById("score").innerText = score; }
-
-    createRotaryDial();
-    renderVisitorList();
-    spawnVisitor();
-</script>
-
-</body>
-</html>
