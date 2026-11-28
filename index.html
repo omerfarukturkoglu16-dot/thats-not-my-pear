@@ -139,7 +139,7 @@
             }
         }
 
-        /* Ekran Sarsıntısı (Anomali Baskınında) */
+        /* Ekran Sarsıntısı */
         .room-shake {
             animation: shakeScreen 0.45s ease-in-out;
         }
@@ -245,7 +245,7 @@
             background: #f2be35;
         }
 
-        /* Kalın 3D Çerçeveli Güvenlik Penceresi */
+        /* Güvenlik Penceresi */
         #window-casing {
             padding: 14px;
             background: linear-gradient(145deg, #2b2623 0%, #14110f 100%);
@@ -304,7 +304,6 @@
             transition: transform 0.5s ease-in, opacity 0.35s;
         }
         .pear-enter { animation: walkIn 0.7s ease-out forwards; }
-        /* Camın arkasından kapıya yönelip kaybolma */
         .pear-step-to-door {
             transform: translateX(180px) scale(0.92);
             opacity: 0;
@@ -357,7 +356,7 @@
         #agent-left.active { left: 40px; }
         #agent-right.active { right: 40px; }
 
-        /* 2.5D MASA YAPISI */
+        /* 2.5D Masa */
         #desk-wrapper {
             height: 38%;
             width: 100%;
@@ -522,7 +521,6 @@
     <div id="wall-texture"></div>
     <div id="room-floor"></div>
 
-    <!-- İçeri Giren Armut Katmanı -->
     <div id="inside-room-layer">
         <div id="entering-pear"></div>
     </div>
@@ -533,7 +531,6 @@
     </div>
 
     <div id="top-room">
-        <!-- Sol Duvar -->
         <div id="left-wall-props">
             <div class="wall-calendar" onclick="openModal('modal-calendar')">
                 <strong>ŞUBAT 1955</strong><br>
@@ -544,7 +541,6 @@
             </div>
         </div>
 
-        <!-- 3D Kalın Çerçeveli Cam -->
         <div id="window-casing">
             <div id="window-frame">
                 <div id="window-glass-glare"></div>
@@ -569,7 +565,6 @@
             </div>
         </div>
 
-        <!-- Sağ Duvar Klasörleri (Dosya Şeklinde & Özel Logolu) -->
         <div id="right-wall-folders">
             <div class="folder-file" onclick="openModal('modal-list')">
                 <svg width="26" height="30" viewBox="0 0 100 115">
@@ -598,10 +593,8 @@
         </div>
     </div>
 
-    <!-- 2.5D Masa -->
     <div id="desk-wrapper">
         <div id="desk-surface">
-            <!-- Telefon -->
             <div id="phone-box">
                 <div id="phone-display"></div>
                 <div class="rotary-dial">
@@ -662,7 +655,6 @@
     </div>
 </div>
 
-<!-- Modallar -->
 <div id="modal-list" class="modal-overlay">
     <div class="modal-box">
         <h3>RESMİ ZİYARETÇİ LİSTESİ</h3>
@@ -798,10 +790,8 @@
     }
 
     function playFootstepsAndDoor() {
-        // Kapı kilidi açılma sesi
         playTone(320, 'square', 0.08, 0.12, 0.05);
         playTone(480, 'square', 0.08, 0.12, 0.14);
-        // İçeri girerken ayak sesleri
         playTone(95, 'triangle', 0.09, 0.18, 0.35);
         playTone(85, 'triangle', 0.09, 0.18, 0.65);
         playTone(95, 'triangle', 0.09, 0.18, 0.95);
@@ -854,6 +844,7 @@
     }
 
     function spawnVisitor() {
+        isCleaning = false;
         isShutterClosed = false;
         document.getElementById("speech-bubble").style.display = "none";
         document.getElementById("shutter").classList.remove("closed");
@@ -864,4 +855,132 @@
 
         var charDiv = document.getElementById("pear-character");
         charDiv.className = "";
-        void charDiv.
+        void charDiv.offsetWidth;
+        charDiv.classList.add("pear-enter");
+        playTone(120, 'triangle', 0.08, 0.2, 0.1);
+
+        var makeAnomaly = Math.random() < 0.15;
+        var base = legitimateVisitors[Math.floor(Math.random() * legitimateVisitors.length)];
+
+        currentVisitor = {
+            name: base.name,
+            id: base.id,
+            type: base.type,
+            glasses: base.glasses,
+            beard: base.beard,
+            lookText: base.lookText,
+            purpose: base.purpose,
+            color: base.color,
+            scaleY: base.scaleY,
+            scaleX: base.scaleX,
+            dialogs: base.dialogs.slice(),
+            isAnomaly: makeAnomaly,
+            bitten: false,
+            crookedStem: false,
+            redEyes: false,
+            tornMouth: false
+        };
+
+        if (makeAnomaly) {
+            var anomalyType = Math.floor(Math.random() * 4);
+            if (anomalyType === 0) {
+                currentVisitor.bitten = true;
+                currentVisitor.dialogs = ["Bahçede biraz düştüm...", "Isırık izi mi? Önemli değil."];
+            } else if (anomalyType === 1) {
+                if (Math.random() < 0.5) currentVisitor.glasses = !base.glasses;
+                else currentVisitor.beard = !base.beard;
+                currentVisitor.dialogs = ["Bugün böyle görünmek istedim."];
+            } else if (anomalyType === 2) {
+                currentVisitor.crookedStem = true;
+                currentVisitor.dialogs = ["Rüzgardan sapım eğildi."];
+            } else {
+                currentVisitor.name = "Yabancı";
+                currentVisitor.id = "#666";
+                currentVisitor.tornMouth = true;
+                currentVisitor.redEyes = true;
+                currentVisitor.dialogs = ["Kapıyı aç... çabuk!"];
+            }
+        }
+
+        document.getElementById("id-name").innerText = currentVisitor.name;
+        document.getElementById("id-num").innerText = currentVisitor.id;
+        document.getElementById("id-type").innerText = currentVisitor.type;
+        document.getElementById("id-look").innerText = currentVisitor.lookText;
+        document.getElementById("id-purpose").innerText = currentVisitor.purpose;
+        
+        document.getElementById("pear-character").innerHTML = getPearSVG(currentVisitor, 250, 295);
+        setStatus("Kapıda biri var. Klasörden listeyi kontrol et.");
+    }
+
+    function getPearSVG(v, w, h) {
+        var stem = v.crookedStem
+            ? '<path d="M120 22 Q150 5 160 28" stroke="#26190e" stroke-width="10" fill="none" stroke-linecap="round"/>'
+            : '<path d="M120 15 L120 42" stroke="#26190e" stroke-width="10" stroke-linecap="round"/>';
+        var bite = v.bitten
+            ? '<circle cx="188" cy="150" r="24" fill="#151c17"/><circle cx="195" cy="175" r="20" fill="#151c17"/>'
+            : '';
+        var eyeColor = v.redEyes ? "#cc1414" : "#14110e";
+        var eyes = '<circle cx="98" cy="135" r="8" fill="' + eyeColor + '"/><circle cx="142" cy="135" r="8" fill="' + eyeColor + '"/>';
+        var glasses = v.glasses
+            ? '<circle cx="98" cy="135" r="18" fill="rgba(216,204,180,0.2)" stroke="#14110e" stroke-width="4"/><circle cx="142" cy="135" r="18" fill="rgba(216,204,180,0.2)" stroke="#14110e" stroke-width="4"/><line x1="116" y1="135" x2="124" y2="135" stroke="#14110e" stroke-width="4"/>'
+            : '';
+        var beard = v.beard
+            ? '<path d="M72 175 Q70 235 120 245 Q170 235 168 175 Q145 190 120 185 Q95 190 72 175 Z" fill="#2e1f12" stroke="#14110e" stroke-width="4"/>'
+            : '';
+        var mouth = v.tornMouth
+            ? '<path d="M80 168 Q120 210 160 168" stroke="#14110e" stroke-width="6" fill="#380808"/>'
+            : '<path d="M100 168 Q120 185 140 168" stroke="#14110e" stroke-width="5" fill="none"/>';
+
+        return '<svg width="' + w + '" height="' + h + '" viewBox="0 0 240 290">' +
+            '<g transform="scale(' + v.scaleX + ', ' + v.scaleY + ')" transform-origin="120 160">' +
+                stem +
+                '<path d="M120 40 C80 40, 75 98, 48 145 C22 192, 48 260, 120 260 C192 260, 218 192, 192 145 C165 98, 160 40, 120 40 Z" fill="' + v.color + '" stroke="#14110e" stroke-width="6"/>' +
+                bite + beard + eyes + glasses + mouth +
+            '</g>' +
+        '</svg>';
+    }
+
+    function talkVisitor(type) {
+        if (isCleaning || isShutterClosed || !currentVisitor) return;
+        initAudio();
+        playTone(220, 'triangle', 0.1, 0.1, 0);
+        var text = type === 1 ? currentVisitor.dialogs[0] : (currentVisitor.dialogs[1] || currentVisitor.dialogs[0]);
+        showSpeechBubble('"' + text + '"');
+    }
+
+    function allowVisitor() {
+        if (isCleaning || !currentVisitor) return;
+        initAudio();
+        if (isShutterClosed) {
+            setStatus("Önce kepengi açmalısın!");
+            return;
+        }
+
+        isCleaning = true;
+        document.getElementById("speech-bubble").style.display = "none";
+        var charDiv = document.getElementById("pear-character");
+        var enteringDiv = document.getElementById("entering-pear");
+
+        charDiv.classList.add("pear-step-to-door");
+        playFootstepsAndDoor();
+
+        setTimeout(function() {
+            enteringDiv.innerHTML = getPearSVG(currentVisitor, 280, 330);
+            enteringDiv.className = "";
+            void enteringDiv.offsetWidth;
+
+            if (currentVisitor.isAnomaly) {
+                enteringDiv.classList.add("walk-inside-attack");
+                setTimeout(function() {
+                    document.getElementById("game-container").classList.add("room-shake");
+                    playTone(110, 'sawtooth', 0.5, 0.2, 0);
+                }, 550);
+
+                score -= 60;
+                setStatus("EYVAH! Sahte armut içeri girip kulübeyi bastı! (-60 Puan)");
+                updateScore();
+
+                setTimeout(function() {
+                    document.getElementById("game-container").classList.remove("room-shake");
+                    enteringDiv.className = "";
+                    enteringDiv.
