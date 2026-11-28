@@ -7,6 +7,7 @@
     <style>
         * { box-sizing: border-box; user-select: none; font-family: 'Courier New', Courier, monospace; }
         body, html { margin: 0; padding: 0; width: 100vw; height: 100vh; background-color: #080605; color: #d6cbb8; overflow: hidden; }
+        
         #game-container {
             width: 100vw; height: 100vh;
             background: radial-gradient(ellipse at 50% 38%, #3c2636 0%, #241520 55%, #11090f 100%);
@@ -24,6 +25,7 @@
         }
         #inside-room-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 25; overflow: hidden; }
         #entering-pear { position: absolute; bottom: 18%; left: 50%; transform: translateX(-50%) scale(0.5); opacity: 0; filter: drop-shadow(0 20px 25px rgba(0,0,0,0.9)); }
+        
         .walk-inside-safe { animation: enterRoomSafe 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
         @keyframes enterRoomSafe {
             0% { opacity: 0; bottom: 35%; left: 50%; transform: translateX(-50%) scale(0.75); }
@@ -47,11 +49,27 @@
             60% { transform: translate(-10px, -6px); }
             80% { transform: translate(10px, 6px); }
         }
+
         #top-room { height: 62%; position: relative; display: flex; justify-content: center; align-items: center; padding-top: 15px; z-index: 5; }
-        #left-wall-props { position: absolute; left: 5%; top: 14%; display: flex; flex-direction: column; gap: 16px; z-index: 6; transform: rotateY(10deg); }
-        .wall-calendar { background: #e6e2d3; color: #111; width: 135px; padding: 10px; border: 3px solid #111; box-shadow: 6px 8px 12px rgba(0,0,0,0.75); font-size: 12px; text-align: center; cursor: pointer; transition: transform 0.15s; }
-        .wall-calendar:hover { transform: scale(1.06); }
-        .wall-note { background: #f4f1ea; color: #b71c1c; width: 115px; padding: 10px; border: 3px solid #111; box-shadow: 5px 7px 10px rgba(0,0,0,0.75); font-size: 12px; font-weight: bold; text-align: center; transform: rotate(-4deg); }
+        
+        /* Eskitilmiş Kağıtlar ve Bant Efektleri */
+        #left-wall-props { position: absolute; left: 5%; top: 12%; display: flex; flex-direction: column; gap: 20px; z-index: 6; transform: rotateY(10deg); }
+        
+        .taped-paper {
+            background: #e8e3cc; color: #221a12; width: 140px; padding: 14px 10px 10px 10px;
+            border: 1px solid #c8be9d; box-shadow: 4px 6px 12px rgba(0,0,0,0.7);
+            font-size: 11px; text-align: center; position: relative; cursor: pointer; transition: transform 0.15s;
+        }
+        .taped-paper:hover { transform: scale(1.05); }
+        /* Üstteki Bant Parçası */
+        .taped-paper::before {
+            content: ''; position: absolute; top: -8px; left: 50%; transform: translateX(-50%) rotate(-2deg);
+            width: 45px; height: 16px; background: rgba(230, 215, 160, 0.65); border: 1px solid rgba(160, 140, 90, 0.4);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+        .note-paper { background: #f7f1d5; color: #a61c1c; font-weight: bold; transform: rotate(-3deg); }
+        .note-paper::before { transform: translateX(-50%) rotate(3deg); width: 40px; }
+
         #right-wall-folders { position: absolute; right: 4%; top: 12%; display: flex; flex-direction: column; gap: 16px; z-index: 6; transform: rotateY(-10deg); }
         .folder-file {
             position: relative; background: #d9a726; color: #1a130b; width: 195px; height: 54px; padding: 8px 12px;
@@ -63,12 +81,21 @@
             background: #c4931b; border: 3px solid #140f0a; border-bottom: none; border-radius: 5px 5px 0 0;
         }
         .folder-file:hover { transform: translateX(-10px) scale(1.03); background: #f2be35; }
+
         #window-casing { padding: 14px; background: linear-gradient(145deg, #2b2623 0%, #14110f 100%); border: 5px solid #080706; border-radius: 12px; box-shadow: 0 18px 35px rgba(0,0,0,0.9); }
         #window-frame {
-            width: 580px; height: 360px; background: radial-gradient(circle, #3d4f41 0%, #101713 100%);
+            width: 580px; height: 340px; background: radial-gradient(circle, #3d4f41 0%, #101713 100%);
             border: 10px solid #0d0b0a; border-radius: 6px; position: relative; display: flex; justify-content: center; align-items: flex-end;
             box-shadow: inset 0 0 45px rgba(0,0,0,0.95); overflow: hidden;
         }
+        
+        /* Camın Altındaki Kart / Para Verme Yarığı (Slot) */
+        #window-slot {
+            position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+            width: 140px; height: 8px; background: #050403; border-top: 2px solid #5a5245; border-radius: 4px;
+            box-shadow: inset 0 2px 3px rgba(0,0,0,0.9); z-index: 16;
+        }
+
         #window-glass-glare { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(125deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.02) 35%, transparent 36%); pointer-events: none; z-index: 13; }
         #speech-bubble {
             position: absolute; top: 16px; left: 50%; transform: translateX(-50%); background: #e8dec5; color: #1c1610;
@@ -81,6 +108,7 @@
         .pear-caught { animation: shakeCaught 0.3s infinite; }
         @keyframes walkIn { 0% { transform: translateX(-350px) translateY(20px); } 100% { transform: translateX(0) translateY(0); } }
         @keyframes shakeCaught { 0% { transform: rotate(-5deg) translateX(-6px); } 50% { transform: rotate(5deg) translateX(6px); } 100% { transform: rotate(-5deg) translateX(-6px); } }
+        
         #shutter {
             position: absolute; top: -100%; left: 0; width: 100%; height: 100%;
             background: repeating-linear-gradient(0deg, #2e2924, #2e2924 22px, #1b1714 22px, #1b1714 28px);
@@ -93,6 +121,7 @@
         .agent-visor { width: 58px; height: 24px; background: #39ff14; border: 2px solid #000; border-radius: 4px; box-shadow: 0 0 12px #39ff14; }
         .agent-tag { background: #d4a017; color: #000; font-size: 10px; font-weight: bold; padding: 2px 5px; margin-top: 10px; }
         #agent-left { left: -120px; } #agent-right { right: -120px; } #agent-left.active { left: 40px; } #agent-right.active { right: 40px; }
+        
         #desk-wrapper { height: 38%; width: 100%; position: relative; z-index: 10; display: flex; flex-direction: column; align-items: center; }
         #desk-surface {
             width: 94%; height: 185px; background: linear-gradient(180deg, #3b281a 0%, #2a1c12 100%);
@@ -104,6 +133,7 @@
         #desk-under-shadow { position: absolute; top: 0; left: 45px; right: 45px; height: 100%; background: linear-gradient(180deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.35) 100%); pointer-events: none; }
         .desk-leg { width: 48px; height: 100%; background: linear-gradient(90deg, #140d08 0%, #2b1c12 45%, #120b07 100%); border-left: 3px solid #080503; border-right: 3px solid #080503; position: relative; }
         .desk-leg::after { content: ''; position: absolute; bottom: 8px; left: -6px; right: -6px; height: 10px; background: #1a110b; border: 2px solid #080503; }
+        
         #phone-box { background: #181513; border: 3px solid #070605; border-radius: 10px; padding: 8px; width: 168px; display: flex; flex-direction: column; align-items: center; box-shadow: 5px 7px 10px rgba(0,0,0,0.85); }
         #phone-display { background: #5c6654; color: #111; width: 100%; height: 22px; margin-bottom: 6px; text-align: center; font-weight: bold; font-size: 14px; letter-spacing: 3px; border: 2px solid #070605; line-height: 18px; }
         .rotary-dial { width: 110px; height: 110px; background: #26221e; border: 4px solid #4a3e35; border-radius: 50%; position: relative; box-shadow: inset 0 0 12px #000; }
@@ -111,10 +141,26 @@
         .rotary-hole { position: absolute; width: 20px; height: 20px; background: #d4a017; color: #111; border-radius: 50%; font-size: 10px; font-weight: bold; display: flex; justify-content: center; align-items: center; cursor: pointer; border: 2px solid #111; }
         .rotary-hole:hover { transform: scale(1.18); background: #f4c430; }
         .call-action-btn { background: #d4a017; color: #111; border: 2px solid #070605; width: 100%; margin-top: 6px; font-size: 11px; font-weight: bold; padding: 4px; cursor: pointer; }
+        
         #center-desk { display: flex; gap: 22px; align-items: center; }
-        #id-card { background: #d4c8b0; color: #1c1712; width: 295px; height: 155px; border-radius: 5px; border: 3px solid #2b2218; padding: 10px; box-shadow: 5px 7px 10px rgba(0,0,0,0.85); display: flex; flex-direction: column; justify-content: space-between; }
+        
+        /* Kimlik Kartı Animasyonu (Yarıktan çıkma efekti) */
+        #id-card {
+            background: #d4c8b0; color: #1c1712; width: 295px; height: 155px; border-radius: 5px; border: 3px solid #2b2218; padding: 10px;
+            box-shadow: 5px 7px 10px rgba(0,0,0,0.85); display: flex; flex-direction: column; justify-content: space-between;
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s;
+        }
+        .id-card-slide {
+            animation: slideFromSlot 0.65s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        @keyframes slideFromSlot {
+            0% { transform: translateY(60px) scale(0.85); opacity: 0; }
+            100% { transform: translateY(0) scale(1); opacity: 1; }
+        }
+
         .id-header { background: #2c422c; color: #e6dec8; padding: 3px 8px; font-weight: bold; font-size: 11px; display: flex; justify-content: space-between; }
         .id-body p { margin: 3px 0; font-size: 12px; font-weight: bold; }
+        
         #controls { display: flex; flex-direction: column; gap: 7px; width: 310px; }
         #status-screen { background: #09120a; color: #5cd65c; border: 3px solid #141110; border-radius: 6px; padding: 7px; width: 100%; height: 54px; font-size: 12px; display: flex; align-items: center; justify-content: center; text-align: center; }
         .btn-group, .talk-group { display: flex; gap: 8px; width: 100%; }
@@ -123,8 +169,10 @@
         #btn-allow { background: #2d6330; color: #e8dec5; flex: 1; }
         #btn-shutter { background: #8f2424; color: #e8dec5; flex: 1; }
         .talk-btn { background: #232d6b; color: #e8dec5; flex: 1; }
+        
         #score-board { position: absolute; top: 14px; left: 14px; background: rgba(15, 12, 10, 0.9); padding: 6px 14px; border: 2px solid #5cd65c; color: #5cd65c; font-weight: bold; z-index: 20; font-size: 13px; display: flex; align-items: center; gap: 12px; }
         #sound-toggle { background: #1c1814; color: #5cd65c; border: 1px solid #5cd65c; padding: 2px 6px; font-size: 11px; cursor: pointer; }
+        
         .modal-overlay { position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.85); z-index: 40; display: none; justify-content: center; align-items: center; }
         .modal-box { background: #d8ccb4; color: #1c1712; width: 520px; max-height: 85vh; padding: 20px; border: 4px solid #1c1712; border-radius: 8px; overflow-y: auto; }
         .modal-box h3 { background: #2b2218; color: #d8ccb4; margin: -20px -20px 14px -20px; padding: 12px; text-align: center; }
@@ -144,14 +192,21 @@
     </div>
 
     <div id="top-room">
+        <!-- Eskitilmiş Bantlı Kağıtlar -->
         <div id="left-wall-props">
-            <div class="wall-calendar" onclick="openModal('modal-calendar')"><strong>ŞUBAT 1955</strong><br><span>Vardiya Takvimi</span></div>
-            <div class="wall-note">ACİL HAT<br><strong>7327</strong></div>
+            <div class="taped-paper" onclick="openModal('modal-calendar')">
+                <strong>ŞUBAT 1955</strong><br><br>
+                <span>Vardiya Takvimi</span>
+            </div>
+            <div class="taped-paper note-paper">
+                ACİL HAT<br><br><strong>7327</strong>
+            </div>
         </div>
 
         <div id="window-casing">
             <div id="window-frame">
                 <div id="window-glass-glare"></div>
+                <div id="window-slot"></div> <!-- Camın altındaki paslanmaz yarıq -->
                 <div id="speech-bubble"></div>
                 <div id="agents-layer">
                     <div id="agent-left" class="agent"><div class="agent-visor"></div><div class="agent-tag">PEARRATION</div></div>
@@ -203,6 +258,7 @@
             </div>
 
             <div id="center-desk">
+                <!-- Kimlik Kartı (Yarıktan çıkma animasyonlu) -->
                 <div id="id-card">
                     <div class="id-header"><span>KİMLİK KARTI</span><span id="id-num">#000</span></div>
                     <div class="id-body">
@@ -351,13 +407,20 @@ function spawnVisitor() {
         else { currentVisitor.name = "Yabancı"; currentVisitor.id = "#666"; currentVisitor.tornMouth = true; currentVisitor.redEyes = true; currentVisitor.dialogs = ["Kapıyı aç... çabuk!"]; }
     }
 
+    // Kimlik Kartı Yarıktan Kayarak Gelme Efekti
+    var idCard = document.getElementById("id-card");
+    idCard.classList.remove("id-card-slide");
+    void idCard.offsetWidth;
+    idCard.classList.add("id-card-slide");
+    playTone(500, 'sine', 0.06, 0.08, 0.1);
+
     document.getElementById("id-name").innerText = currentVisitor.name;
     document.getElementById("id-num").innerText = currentVisitor.id;
     document.getElementById("id-type").innerText = currentVisitor.type;
     document.getElementById("id-look").innerText = currentVisitor.lookText;
     document.getElementById("id-purpose").innerText = currentVisitor.purpose;
     ch.innerHTML = getPearSVG(currentVisitor, 250, 295);
-    setStatus("Kapıda biri var. Klasörden listeyi kontrol et.");
+    setStatus("Kapıda biri var. Kimlik kartını yarıktan uzattı.");
 }
 
 function talkVisitor(t) {
@@ -430,4 +493,3 @@ setTimeout(function() { if (!currentVisitor) spawnVisitor(); }, 150);
 </script>
 </body>
 </html>
-// KOD TAMAMLANDI
