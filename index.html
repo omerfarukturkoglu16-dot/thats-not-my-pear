@@ -52,16 +52,13 @@
 
         #top-room { height: 62%; position: relative; display: flex; justify-content: center; align-items: center; padding-top: 15px; z-index: 5; }
         
-        /* Eskitilmiş Kağıtlar ve Bant Efektleri */
         #left-wall-props { position: absolute; left: 5%; top: 12%; display: flex; flex-direction: column; gap: 20px; z-index: 6; transform: rotateY(10deg); }
-        
         .taped-paper {
             background: #e8e3cc; color: #221a12; width: 140px; padding: 14px 10px 10px 10px;
             border: 1px solid #c8be9d; box-shadow: 4px 6px 12px rgba(0,0,0,0.7);
             font-size: 11px; text-align: center; position: relative; cursor: pointer; transition: transform 0.15s;
         }
         .taped-paper:hover { transform: scale(1.05); }
-        /* Üstteki Bant Parçası */
         .taped-paper::before {
             content: ''; position: absolute; top: -8px; left: 50%; transform: translateX(-50%) rotate(-2deg);
             width: 45px; height: 16px; background: rgba(230, 215, 160, 0.65); border: 1px solid rgba(160, 140, 90, 0.4);
@@ -89,7 +86,6 @@
             box-shadow: inset 0 0 45px rgba(0,0,0,0.95); overflow: hidden;
         }
         
-        /* Camın Altındaki Kart / Para Verme Yarığı (Slot) */
         #window-slot {
             position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
             width: 140px; height: 8px; background: #050403; border-top: 2px solid #5a5245; border-radius: 4px;
@@ -102,13 +98,22 @@
             border: 3px solid #1c1610; border-radius: 8px; padding: 7px 14px; max-width: 380px; font-size: 12px; font-weight: bold;
             text-align: center; box-shadow: 4px 4px 0 rgba(0,0,0,0.65); z-index: 15; display: none;
         }
+        
         #pear-character { width: 250px; height: 295px; margin-bottom: -5px; filter: sepia(0.15) contrast(1.05); transition: transform 0.5s ease-in, opacity 0.35s; }
         .pear-enter { animation: walkIn 0.7s ease-out forwards; }
         .pear-step-to-door { transform: translateX(180px) scale(0.92); opacity: 0; }
-        .pear-caught { animation: shakeCaught 0.3s infinite; }
-        @keyframes walkIn { 0% { transform: translateX(-350px) translateY(20px); } 100% { transform: translateX(0) translateY(0); } }
-        @keyframes shakeCaught { 0% { transform: rotate(-5deg) translateX(-6px); } 50% { transform: rotate(5deg) translateX(6px); } 100% { transform: rotate(-5deg) translateX(-6px); } }
         
+        /* Askerler gelince armudun sürüklenme animasyonu */
+        .pear-arrested { animation: arrestDrag 1.2s ease-in-out forwards; }
+        @keyframes arrestDrag {
+            0% { transform: translateX(0) scale(1); opacity: 1; }
+            50% { transform: translateX(-80px) scale(0.95) rotate(-5deg); opacity: 1; }
+            100% { transform: translateX(-350px) scale(0.7); opacity: 0; }
+        }
+
+        @keyframes walkIn { 0% { transform: translateX(-350px) translateY(20px); } 100% { transform: translateX(0) translateY(0); } }
+
+        /* Kepenk */
         #shutter {
             position: absolute; top: -100%; left: 0; width: 100%; height: 100%;
             background: repeating-linear-gradient(0deg, #2e2924, #2e2924 22px, #1b1714 22px, #1b1714 28px);
@@ -116,12 +121,43 @@
         }
         #shutter.closed { top: 0; }
         .shutter-badge { background: #d4a017; color: #111; padding: 8px 18px; font-weight: bold; border: 3px solid #111; font-size: 13px; }
+
+        /* Askeri Tim Katmanı (Asker Şapkalı, Gözlüklü, Silahlı) */
         #agents-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 14; display: none; }
-        .agent { position: absolute; bottom: 0; width: 95px; height: 210px; background: #141311; border: 3px solid #d4a017; border-radius: 20px 20px 0 0; display: flex; flex-direction: column; align-items: center; padding-top: 20px; transition: all 0.7s ease-in-out; }
-        .agent-visor { width: 58px; height: 24px; background: #39ff14; border: 2px solid #000; border-radius: 4px; box-shadow: 0 0 12px #39ff14; }
-        .agent-tag { background: #d4a017; color: #000; font-size: 10px; font-weight: bold; padding: 2px 5px; margin-top: 10px; }
-        #agent-left { left: -120px; } #agent-right { right: -120px; } #agent-left.active { left: 40px; } #agent-right.active { right: 40px; }
-        
+        .military-agent {
+            position: absolute; bottom: 0; width: 110px; height: 230px;
+            background: #232b1e; border: 3px solid #4a5d3f; border-radius: 25px 25px 0 0;
+            display: flex; flex-direction: column; align-items: center; padding-top: 15px;
+            transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.8);
+        }
+        /* Asker Şapkası (Baret / Asker Kep) */
+        .agent-cap {
+            width: 80px; height: 22px; background: #182014; border: 2px solid #32402a; border-radius: 10px 10px 4px 4px; position: relative;
+        }
+        .agent-cap::after {
+            content: ''; position: absolute; bottom: -4px; left: 10px; width: 60px; height: 6px; background: #12170f; border-radius: 2px;
+        }
+        /* Taktik Gözlük / Vizör */
+        .agent-tactical-visor {
+            width: 65px; height: 20px; background: #ff3b3b; border: 2px solid #000; border-radius: 4px; margin-top: 6px;
+            box-shadow: 0 0 10px #ff3b3b;
+        }
+        /* Askeri Üniforma ve Arma */
+        .agent-uniform-badge { background: #d4a017; color: #000; font-size: 9px; font-weight: bold; padding: 2px 4px; margin-top: 8px; border-radius: 2px; }
+        /* Silah / Tüfek Simgesi */
+        .agent-rifle {
+            position: absolute; top: 85px; width: 8px; height: 110px; background: #111; border: 1px solid #444; border-radius: 3px;
+        }
+        #agent-left { left: -140px; }
+        #agent-left.active { left: 30px; }
+        #agent-left .agent-rifle { right: 8px; transform: rotate(-8deg); }
+
+        #agent-right { right: -140px; }
+        #agent-right.active { right: 30px; }
+        #agent-right .agent-rifle { left: 8px; transform: rotate(8deg); }
+
+        /* Masa Alanı */
         #desk-wrapper { height: 38%; width: 100%; position: relative; z-index: 10; display: flex; flex-direction: column; align-items: center; }
         #desk-surface {
             width: 94%; height: 185px; background: linear-gradient(180deg, #3b281a 0%, #2a1c12 100%);
@@ -144,15 +180,12 @@
         
         #center-desk { display: flex; gap: 22px; align-items: center; }
         
-        /* Kimlik Kartı Animasyonu (Yarıktan çıkma efekti) */
         #id-card {
             background: #d4c8b0; color: #1c1712; width: 295px; height: 155px; border-radius: 5px; border: 3px solid #2b2218; padding: 10px;
             box-shadow: 5px 7px 10px rgba(0,0,0,0.85); display: flex; flex-direction: column; justify-content: space-between;
             transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s;
         }
-        .id-card-slide {
-            animation: slideFromSlot 0.65s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-        }
+        .id-card-slide { animation: slideFromSlot 0.65s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
         @keyframes slideFromSlot {
             0% { transform: translateY(60px) scale(0.85); opacity: 0; }
             100% { transform: translateY(0) scale(1); opacity: 1; }
@@ -192,26 +225,33 @@
     </div>
 
     <div id="top-room">
-        <!-- Eskitilmiş Bantlı Kağıtlar -->
         <div id="left-wall-props">
-            <div class="taped-paper" onclick="openModal('modal-calendar')">
-                <strong>ŞUBAT 1955</strong><br><br>
-                <span>Vardiya Takvimi</span>
-            </div>
-            <div class="taped-paper note-paper">
-                ACİL HAT<br><br><strong>7327</strong>
-            </div>
+            <div class="taped-paper" onclick="openModal('modal-calendar')"><strong>ŞUBAT 1955</strong><br><br><span>Vardiya Takvimi</span></div>
+            <div class="taped-paper note-paper">ACİL HAT<br><br><strong>7327</strong></div>
         </div>
 
         <div id="window-casing">
             <div id="window-frame">
                 <div id="window-glass-glare"></div>
-                <div id="window-slot"></div> <!-- Camın altındaki paslanmaz yarıq -->
+                <div id="window-slot"></div>
                 <div id="speech-bubble"></div>
+                
+                <!-- Silahlı ve Şapkalı Askeri Tim -->
                 <div id="agents-layer">
-                    <div id="agent-left" class="agent"><div class="agent-visor"></div><div class="agent-tag">PEARRATION</div></div>
-                    <div id="agent-right" class="agent"><div class="agent-visor"></div><div class="agent-tag">PEARRATION</div></div>
+                    <div id="agent-left" class="military-agent">
+                        <div class="agent-cap"></div>
+                        <div class="agent-tactical-visor"></div>
+                        <div class="agent-uniform-badge">PEAR-SOLDIER</div>
+                        <div class="agent-rifle"></div>
+                    </div>
+                    <div id="agent-right" class="military-agent">
+                        <div class="agent-cap"></div>
+                        <div class="agent-tactical-visor"></div>
+                        <div class="agent-uniform-badge">PEAR-SOLDIER</div>
+                        <div class="agent-rifle"></div>
+                    </div>
                 </div>
+
                 <div id="shutter">
                     <div class="shutter-badge">GÜVENLİK KEPENGİ KAPALI</div>
                     <p style="color:#d6cbb8; margin-top:8px; font-size:13px;">Temizlik için 7327'yi ara</p>
@@ -258,7 +298,6 @@
             </div>
 
             <div id="center-desk">
-                <!-- Kimlik Kartı (Yarıktan çıkma animasyonlu) -->
                 <div id="id-card">
                     <div class="id-header"><span>KİMLİK KARTI</span><span id="id-num">#000</span></div>
                     <div class="id-body">
@@ -271,7 +310,7 @@
                 </div>
 
                 <div id="controls">
-                    <div id="status-screen">Kapıda biri var. Klasörden listeyi kontrol et.</div>
+                    <div id="status-screen">Kapıda biri var. Kimlik kartını yarıktan uzattı.</div>
                     <div class="talk-group">
                         <button class="talk-btn" onclick="talkVisitor(1)">"Neden geldin?"</button>
                         <button class="talk-btn" onclick="talkVisitor(2)">"Kimliğini doğrula!"</button>
@@ -407,7 +446,6 @@ function spawnVisitor() {
         else { currentVisitor.name = "Yabancı"; currentVisitor.id = "#666"; currentVisitor.tornMouth = true; currentVisitor.redEyes = true; currentVisitor.dialogs = ["Kapıyı aç... çabuk!"]; }
     }
 
-    // Kimlik Kartı Yarıktan Kayarak Gelme Efekti
     var idCard = document.getElementById("id-card");
     idCard.classList.remove("id-card-slide");
     void idCard.offsetWidth;
@@ -470,15 +508,35 @@ function callPearration() {
         isCleaning = true; dialedNumber = ""; document.getElementById("phone-display").innerText = "";
         isShutterClosed = false; document.getElementById("shutter").classList.remove("closed");
         var al = document.getElementById("agents-layer"), aL = document.getElementById("agent-left"), aR = document.getElementById("agent-right"), ch = document.getElementById("pear-character");
-        al.style.display = "block"; setStatus("PEARRATION: Bölgeye intikal ediliyor!");
-        setTimeout(function() { aL.classList.add("active"); aR.classList.add("active"); ch.classList.add("pear-caught"); }, 800);
-        setTimeout(function() { aL.classList.remove("active"); aR.classList.remove("active"); ch.classList.add("pear-step-to-door"); }, 2200);
+        al.style.display = "block"; setStatus("PEARRATION: Askeri tim intikal etti!");
+
+        // Askerler pencerenin önüne yanaşır ve armudu yakalar
+        setTimeout(function() { 
+            aL.classList.add("active"); 
+            aR.classList.add("active"); 
+            playTone(280, 'square', 0.15, 0.15, 0);
+        }, 600);
+
+        // Askerler armudu dışarı sürükleyip götürür
+        setTimeout(function() { 
+            ch.classList.add("pear-arrested");
+            playTone(90, 'triangle', 0.3, 0.2, 0);
+        }, 1800);
+
         setTimeout(function() {
-            al.style.display = "none"; ch.classList.remove("pear-caught");
-            if (currentVisitor.isAnomaly) { score += 30; playTone(600, 'sine', 0.25, 0.15, 0); setStatus("PEARRATION: Anomali imha edildi! (+30)"); }
-            else { score -= 30; playTone(140, 'sawtooth', 0.3, 0.15, 0); setStatus("PEARRATION: Yanlış alarm! Masum vuruldu (-30)"); }
-            updateScore(); setTimeout(spawnVisitor, 1400);
-        }, 3000);
+            al.style.display = "none"; 
+            aL.classList.remove("active"); 
+            aR.classList.remove("active");
+            ch.className = "";
+            
+            if (currentVisitor.isAnomaly) { 
+                score += 30; playTone(600, 'sine', 0.25, 0.15, 0); setStatus("PEARRATION: Anomali askerler tarafından etkisiz hale getirildi! (+30)"); 
+            } else { 
+                score -= 30; playTone(140, 'sawtooth', 0.3, 0.15, 0); setStatus("PEARRATION: Yanlış alarm! Masum vatandaş götürüldü (-30)"); 
+            }
+            updateScore(); 
+            setTimeout(spawnVisitor, 1400);
+        }, 3200);
     } else {
         playTone(150, 'sawtooth', 0.3, 0.1, 0); setStatus("Hatalı numara! Acil hat: 7327"); dialedNumber = ""; document.getElementById("phone-display").innerText = "";
     }
