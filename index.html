@@ -1,4 +1,4 @@
-<index.html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
@@ -287,7 +287,7 @@
         </div>
 
         <div class="visitor-list" id="visitor-list-box">
-            <h4>BUGÜNKÜ 10 ZİYARETÇİ</h4>
+            <h4>DETAYLI ZİYARETÇİ LİSTESİ</h4>
         </div>
     </div>
 
@@ -295,7 +295,7 @@
     <div id="desk-area">
         <div id="id-card">
             <div class="id-header">
-                <span>ARMUT KİMLİK KARTI</span>
+                <span>KİMLİK KARTI</span>
                 <span id="id-num">#000</span>
             </div>
             <div class="id-body">
@@ -305,15 +305,15 @@
                 <p>AMAÇ: <span id="id-purpose">---</span></p>
             </div>
             <div style="font-size:10px; color:#555; border-top:1px solid #999; padding-top:3px;">
-                Pearration Güvenlik Sistemine Kayıtlıdır.
+                Pearration Onaylıdır.
             </div>
         </div>
 
         <div id="controls">
-            <div id="status-screen">Sıradaki ziyaretçi bekleniyor...</div>
+            <div id="status-screen">Kapıda biri var. Konuşarak veya kimliği inceleyerek kontrol et.</div>
             <div class="talk-group">
                 <button class="talk-btn" onclick="talkVisitor(1)">"Neden geldin?"</button>
-                <button class="talk-btn" onclick="talkVisitor(2)">"Görünüşün ne?"</button>
+                <button class="talk-btn" onclick="talkVisitor(2)">"Kimliğini doğrula!"</button>
             </div>
             <div class="btn-group">
                 <button id="btn-allow" onclick="allowVisitor()">İÇERİ AL</button>
@@ -356,7 +356,6 @@
 </div>
 
 <script>
-    // --- WEB AUDIO API SES MOTORU (Harici dosya gerektirmez) ---
     let audioCtx = null;
     let soundEnabled = true;
 
@@ -391,27 +390,23 @@
     }
 
     function playKnockSound() {
-        // Kapı tıklatma sesi
         playTone(120, 'triangle', 0.08, 0.2, 0.1);
         playTone(110, 'triangle', 0.08, 0.2, 0.25);
         playTone(130, 'triangle', 0.1, 0.2, 0.4);
     }
 
     function playShutterSound() {
-        // Metal kepenk sesi
         for (let i = 0; i < 6; i++) {
             playTone(90 + (i % 2) * 30, 'sawtooth', 0.07, 0.08, i * 0.06);
         }
     }
 
     function playKeyTone(num) {
-        // Telefon tuş sesi
         const freqs = { '1': 697, '2': 770, '3': 852, '4': 941, '5': 1209, '6': 1336, '7': 1477, '8': 800, '9': 900 };
         playTone(freqs[num] || 750, 'sine', 0.12, 0.12);
     }
 
     function playTalkSound(isCreepy) {
-        // Karakter konuşma mırıltısı
         const baseFreq = isCreepy ? 95 : 220;
         for (let i = 0; i < 4; i++) {
             const randOffset = (Math.random() - 0.5) * 40;
@@ -420,7 +415,6 @@
     }
 
     function playSirenSound() {
-        // Pearration siren sesi
         if (!soundEnabled) return;
         initAudio();
         const osc = audioCtx.createOscillator();
@@ -443,26 +437,25 @@
 
     function playResultSound(isGood) {
         if (isGood) {
-            playTone(523.25, 'sine', 0.15, 0.15, 0);     // Do
-            playTone(659.25, 'sine', 0.25, 0.15, 0.15);  // Mi
+            playTone(523.25, 'sine', 0.15, 0.15, 0);
+            playTone(659.25, 'sine', 0.25, 0.15, 0.15);
         } else {
             playTone(150, 'sawtooth', 0.25, 0.15, 0);
             playTone(110, 'sawtooth', 0.4, 0.15, 0.2);
         }
     }
 
-    // --- OYUN VERİLERİ ---
     const legitimateVisitors = [
-        { name: "Bay Armut", id: "#104", type: "Bahçe", glasses: false, beard: true, lookText: "Sakallı", purpose: "Sabah vardiyası", color: "#9ec447", scaleY: 1.0, scaleX: 1.0, dialogs: ["Günaydın memur bey, vardiya için geldim.", "Sakallarım biraz uzadı ama kimliğim tam."] },
-        { name: "Yeşil Hanım", id: "#208", type: "Ankara", glasses: true, beard: false, lookText: "Gözlüklü", purpose: "Manav denetimi", color: "#8ab833", scaleY: 1.05, scaleX: 0.95, dialogs: ["İyi günler, denetim için geldim.", "Gözlüğüm olmadan listeleri okuyamıyorum."] },
-        { name: "Prof. Pyrus", id: "#315", type: "Deveci", glasses: true, beard: true, lookText: "Gözlüklü & Sakallı", purpose: "Lab randevusu", color: "#a8cc55", scaleY: 1.1, scaleX: 0.9, dialogs: ["Acelem var, laboratuvara yetişmem lazım.", "Tüm evraklarım eksiksizdir."] },
-        { name: "Taze Reis", id: "#420", type: "Bartın", glasses: false, beard: false, lookText: "Sade", purpose: "Güvenlik kontrolü", color: "#9ec447", scaleY: 0.95, scaleX: 1.05, dialogs: ["Selamlar, güvenlik devriyesine geldim.", "Her şey yolunda görünüyor."] },
-        { name: "Dede Armut", id: "#512", type: "Kış", glasses: true, beard: true, lookText: "Gözlüklü & Sakallı", purpose: "Emekli maaşı", color: "#b5c95b", scaleY: 1.0, scaleX: 1.02, dialogs: ["Evladım kapıyı aç da içeri geçeyim.", "Yaşlandık artık, ayakta bekletme."] },
-        { name: "Genç Filiz", id: "#603", type: "Sarı", glasses: false, beard: false, lookText: "Sade", purpose: "Stajyer eğitimi", color: "#c4d448", scaleY: 0.9, scaleX: 1.1, dialogs: ["Merhaba! Bugün stajımın ilk günü.", "Çok heyecanlıyım, listede adım var."] },
-        { name: "Usta Manav", id: "#719", type: "Santa", glasses: false, beard: true, lookText: "Sakallı", purpose: "Kasa teslimatı", color: "#95bd3e", scaleY: 1.02, scaleX: 0.98, dialogs: ["Kasaları bırakıp hemen çıkacağım.", "Listede #719 numarayla kayıtlıyım."] },
-        { name: "Bayan Çekirdek", id: "#824", type: "Williams", glasses: true, beard: false, lookText: "Gözlüklü", purpose: "Arşiv kontrolü", color: "#a2c949", scaleY: 0.98, scaleX: 1.02, dialogs: ["Arşiv odasına geçmem gerekiyor.", "Buyurun kimliğim burada."] },
-        { name: "Mühendis Sap", id: "#901", type: "Akça", glasses: true, beard: false, lookText: "Gözlüklü", purpose: "Tesisat tamiri", color: "#8fb835", scaleY: 1.05, scaleX: 0.95, dialogs: ["Üst katta su sızıntısı varmış, ona bakacağım.", "Alet çantam yanımda."] },
-        { name: "Kaptan Pyrus", id: "#950", type: "Mustafa", glasses: false, beard: true, lookText: "Sakallı", purpose: "Gece nöbeti", color: "#9ec447", scaleY: 1.0, scaleX: 1.0, dialogs: ["Nöbeti devralmaya geldim.", "İyi akşamlar memur bey."] }
+        { name: "Bay Armut", id: "#104", type: "Bahçe", glasses: false, beard: true, lookText: "Sakallı", purpose: "Erken gelecek.", color: "#9ec447", scaleY: 1.0, scaleX: 1.0, dialogs: ["Günaydın memur bey, vardiya için geldim.", "Sakallarım biraz uzadı ama kimliğim tam."] },
+        { name: "Yeşil Hanım", id: "#208", type: "Ankara", glasses: true, beard: false, lookText: "Gözlüklü", purpose: "Manavı denetleyecek.", color: "#8ab833", scaleY: 1.05, scaleX: 0.95, dialogs: ["İyi günler, denetim için geldim.", "Gözlüğüm olmadan listeleri okuyamıyorum."] },
+        { name: "Prof. Pyrus", id: "#315", type: "Deveci", glasses: true, beard: true, lookText: "Gözlüklü & Sakallı", purpose: "Laboratuvar randevusu var.", color: "#a8cc55", scaleY: 1.1, scaleX: 0.9, dialogs: ["Acelem var, laboratuvara yetişmem lazım.", "Tüm evraklarım eksiksizdir."] },
+        { name: "Taze Reis", id: "#420", type: "Bartın", glasses: false, beard: false, lookText: "Sade", purpose: "Güvenlik kontrolünden geçecek.", color: "#9ec447", scaleY: 0.95, scaleX: 1.05, dialogs: ["Selamlar, güvenlik devriyesine geldim.", "Her şey yolunda görünüyor."] },
+        { name: "Dede Armut", id: "#512", type: "Kış", glasses: true, beard: true, lookText: "Gözlüklü & Sakallı", purpose: "Emekli maaşını alacak.", color: "#b5c95b", scaleY: 1.0, scaleX: 1.02, dialogs: ["Evladım kapıyı aç da içeri geçeyim.", "Yaşlandık artık, ayakta bekletme."] },
+        { name: "Genç Filiz", id: "#603", type: "Sarı", glasses: false, beard: false, lookText: "Sade", purpose: "Staj eğitimi var.", color: "#c4d448", scaleY: 0.9, scaleX: 1.1, dialogs: ["Merhaba! Bugün stajımın ilk günü.", "Çok heyecanlıyım, listede adım var."] },
+        { name: "Usta Manav", id: "#719", type: "Santa", glasses: false, beard: true, lookText: "Sakallı", purpose: "Kasa teslimatı yapacak.", color: "#95bd3e", scaleY: 1.02, scaleX: 0.98, dialogs: ["Kasaları bırakıp hemen çıkacağım.", "Listede #719 numarayla kayıtlıyım."] },
+        { name: "Bayan Çekirdek", id: "#824", type: "Williams", glasses: true, beard: false, lookText: "Gözlüklü", purpose: "Arşivi kontrol edecek.", color: "#a2c949", scaleY: 0.98, scaleX: 1.02, dialogs: ["Arşiv odasına geçmem gerekiyor.", "Buyurun kimliğim burada."] },
+        { name: "Mühendis Sap", id: "#901", type: "Akça", glasses: true, beard: false, lookText: "Gözlüklü", purpose: "Tesisat tamiri yapacak.", color: "#8fb835", scaleY: 1.05, scaleX: 0.95, dialogs: ["Üst katta su sızıntısı varmış, ona bakacağım.", "Alet çantam yanımda."] },
+        { name: "Kaptan Pyrus", id: "#950", type: "Mustafa", glasses: false, beard: true, lookText: "Sakallı", purpose: "Gece nöbetini devralacak.", color: "#9ec447", scaleY: 1.0, scaleX: 1.0, dialogs: ["Nöbeti devralmaya geldim.", "İyi akşamlar memur bey."] }
     ];
 
     let currentVisitor = null;
@@ -476,7 +469,7 @@
         legitimateVisitors.forEach(v => {
             const div = document.createElement("div");
             div.className = "visitor-item";
-            div.innerHTML = `<strong>${v.name}</strong> (${v.id})<br>Özellik: ${v.lookText} | Amaç: ${v.purpose}`;
+            div.innerHTML = `<strong>${v.name}</strong>: ID ${v.id} | Not: ${v.purpose}`;
             listBox.appendChild(div);
         });
     }
