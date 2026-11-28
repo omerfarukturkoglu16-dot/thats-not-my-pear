@@ -12,8 +12,8 @@
         }
         body {
             margin: 0;
-            background-color: #111512;
-            color: #e0e8e0;
+            background-color: #0b0a08;
+            color: #d6cbb8;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -23,52 +23,69 @@
         #game-container {
             width: 1000px;
             height: 640px;
-            background-color: #232b24;
-            border: 6px solid #0a0d0b;
-            border-radius: 10px;
+            background-color: #1c1814;
+            border: 8px solid #070605;
+            border-radius: 6px;
             display: grid;
             grid-template-columns: 1.25fr 1fr;
-            grid-template-rows: 1fr 235px;
-            box-shadow: 0 0 50px rgba(0,0,0,0.95);
+            grid-template-rows: 1fr 225px;
+            box-shadow: 0 0 60px rgba(0,0,0,1), inset 0 0 40px rgba(0,0,0,0.8);
             position: relative;
-            overflow: hidden;
         }
 
-        /* Gerçekçi İnsan Eli Katmanı */
-        #human-hand {
-            position: absolute;
-            width: 150px;
-            height: 220px;
-            pointer-events: none;
-            z-index: 100;
-            opacity: 0;
-            transform-origin: 35px 15px;
-            transition: left 0.14s cubic-bezier(0.22, 1, 0.36, 1), top 0.14s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, transform 0.1s ease;
-            filter: drop-shadow(8px 12px 10px rgba(0,0,0,0.65));
-        }
-        #human-hand.visible {
-            opacity: 1;
-        }
-        #human-hand.clicking {
-            transform: scale(0.92) rotate(-6deg) translateY(6px);
-        }
-
-        /* Üst Sol: Güvenlik Penceresi */
+        /* Üst Sol: Eski Güvenlik Penceresi */
         #window-area {
-            background: radial-gradient(circle, #3d4f41 0%, #18201a 100%);
-            border-right: 6px solid #0a0d0b;
-            border-bottom: 6px solid #0a0d0b;
+            background: radial-gradient(circle, #33382c 0%, #10120d 100%);
+            border-right: 8px solid #070605;
+            border-bottom: 8px solid #070605;
             position: relative;
             display: flex;
             justify-content: center;
             align-items: flex-end;
             overflow: hidden;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.9);
+        }
+
+        /* Konuşma Baloncuğu (Karakterin Üstünde) */
+        #speech-bubble {
+            position: absolute;
+            top: 48px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #e8dec5;
+            color: #1c1610;
+            border: 3px solid #1c1610;
+            border-radius: 10px;
+            padding: 8px 14px;
+            max-width: 340px;
+            font-size: 12px;
+            font-weight: bold;
+            text-align: center;
+            box-shadow: 4px 4px 0 rgba(0,0,0,0.7);
+            z-index: 11;
+            display: none;
+            animation: popBubble 0.2s ease-out;
+        }
+        #speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 12px 10px 0;
+            border-style: solid;
+            border-color: #1c1610 transparent transparent transparent;
+        }
+        @keyframes popBubble {
+            0% { transform: translateX(-50%) scale(0.8); opacity: 0; }
+            100% { transform: translateX(-50%) scale(1); opacity: 1; }
         }
 
         #pear-character {
             width: 240px;
             height: 290px;
             margin-bottom: -10px;
+            filter: sepia(0.22) contrast(1.08);
             transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.4s;
         }
         .pear-enter {
@@ -116,8 +133,8 @@
             bottom: 0;
             width: 110px;
             height: 230px;
-            background: #181a19;
-            border: 4px solid #d4a017;
+            background: #141311;
+            border: 4px solid #a67c1e;
             border-radius: 30px 30px 0 0;
             display: flex;
             flex-direction: column;
@@ -128,13 +145,13 @@
         .agent-visor {
             width: 70px;
             height: 30px;
-            background: #39ff14;
+            background: #55a832;
             border: 3px solid #000;
-            border-radius: 6px;
-            box-shadow: 0 0 12px #39ff14;
+            border-radius: 4px;
+            box-shadow: 0 0 10px #55a832;
         }
         .agent-tag {
-            background: #d4a017;
+            background: #a67c1e;
             color: #000;
             font-size: 10px;
             font-weight: bold;
@@ -146,12 +163,13 @@
         #agent-left.active { left: 70px; }
         #agent-right.active { right: 70px; }
 
-        /* Güvenlik Kepengi */
+        /* Paslı Eski Güvenlik Kepengi */
         #shutter {
             position: absolute;
             top: -100%; left: 0; width: 100%; height: 100%;
-            background: repeating-linear-gradient(0deg, #3a403c, #3a403c 20px, #262b28 20px, #262b28 25px);
-            border-bottom: 12px solid #151816;
+            background: repeating-linear-gradient(0deg, #2e2924, #2e2924 20px, #1b1714 20px, #1b1714 25px);
+            border-bottom: 14px solid #0d0b09;
+            box-shadow: inset 0 0 40px rgba(0,0,0,0.85);
             transition: top 0.5s ease-in-out;
             z-index: 12;
             display: flex;
@@ -161,80 +179,85 @@
         }
         #shutter.closed { top: 0; }
         .shutter-badge {
-            background: #d4a017; color: #111; padding: 8px 16px;
+            background: #a67c1e; color: #111; padding: 8px 16px;
             font-weight: bold; border: 3px solid #111; letter-spacing: 2px;
         }
 
-        /* Üst Sağ: Posteri ve 10 Kişilik Liste */
+        /* Üst Sağ: Eskitilmiş Duvar, Poster ve Sararmış Liste */
         #wall-area {
-            background-color: #2b332c;
-            border-bottom: 6px solid #0a0d0b;
+            background-color: #211d18;
+            background-image: radial-gradient(rgba(0,0,0,0.3) 1px, transparent 0);
+            background-size: 16px 16px;
+            border-bottom: 8px solid #070605;
             padding: 10px;
             display: flex;
             gap: 10px;
         }
         .poster {
-            background: #e6e2d3; color: #1a1a1a; width: 38%; padding: 8px;
-            border: 2px solid #111; box-shadow: 3px 3px 0px #111;
+            background: #cbbba0; color: #1f1a14; width: 38%; padding: 8px;
+            border: 2px solid #2b2218; box-shadow: 4px 4px 0px #0a0806;
             display: flex; flex-direction: column; align-items: center; text-align: center;
         }
-        .poster h3 { margin: 4px 0; font-size: 14px; border-bottom: 2px solid #111; width: 100%; padding-bottom: 3px; }
+        .poster h3 { margin: 4px 0; font-size: 14px; border-bottom: 2px solid #2b2218; width: 100%; padding-bottom: 3px; }
         
         .visitor-list {
-            background: #f4f1ea; color: #111; width: 62%; padding: 8px;
-            border: 2px solid #111; box-shadow: 3px 3px 0px #111; font-size: 11px;
-            overflow-y: auto; max-height: 370px;
+            background: #d8ccb4; color: #1c1712; width: 62%; padding: 8px;
+            border: 2px solid #2b2218; box-shadow: 4px 4px 0px #0a0806; font-size: 11px;
+            overflow-y: auto; max-height: 380px;
         }
         .visitor-list h4 {
-            margin: 0 0 6px 0; text-align: center; background: #2b332c; color: #fff; padding: 4px; position: sticky; top: 0;
+            margin: 0 0 6px 0; text-align: center; background: #2b2218; color: #d8ccb4; padding: 4px; position: sticky; top: 0;
         }
-        .visitor-item { border-bottom: 1px dashed #888; padding: 4px 0; line-height: 1.3; }
+        .visitor-item { border-bottom: 1px dashed #6e5d4b; padding: 4px 0; line-height: 1.3; }
 
-        /* Alt Bölüm: Masa */
+        /* Alt Bölüm: Yıpranmış Eski Ahşap Masa */
         #desk-area {
             grid-column: 1 / 3;
-            background-color: #3b2d22;
-            padding: 10px 20px;
+            background: linear-gradient(180deg, #2b1e14 0%, #1c130c 100%);
+            padding: 12px 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 15px;
+            box-shadow: inset 0 6px 15px rgba(0,0,0,0.7);
         }
 
-        /* Kimlik Kartı */
+        /* Eskitilmiş Kimlik Kartı */
         #id-card {
-            background: #eef2ec; color: #111; width: 280px; height: 185px;
-            border-radius: 8px; border: 3px solid #111; padding: 10px;
-            box-shadow: 4px 4px 0 #1a130e; display: flex; flex-direction: column; justify-content: space-between;
+            background: #d4c8b0; color: #1c1712; width: 290px; height: 180px;
+            border-radius: 4px; border: 3px solid #2b2218; padding: 10px;
+            box-shadow: 5px 5px 0 #0d0906; display: flex; flex-direction: column; justify-content: space-between;
         }
         .id-header {
-            background: #2c5e3b; color: white; padding: 4px 8px; font-weight: bold; font-size: 13px;
+            background: #2c422c; color: #e6dec8; padding: 4px 8px; font-weight: bold; font-size: 13px;
             display: flex; justify-content: space-between;
         }
         .id-body p { margin: 4px 0; font-size: 12px; font-weight: bold; }
 
-        /* Kontrol Paneli */
+        /* Eski CRT Monitör Kontrol Paneli */
         #controls {
             display: flex; flex-direction: column; align-items: center; gap: 7px; width: 320px;
         }
         #status-screen {
-            background: #0b140d; color: #39ff14; border: 3px solid #111;
-            padding: 8px; width: 100%; height: 75px; font-size: 12px;
+            background: #09120a; color: #5cd65c; border: 4px solid #1a1612;
+            border-radius: 6px; padding: 8px; width: 100%; height: 75px; font-size: 12px;
             display: flex; align-items: center; justify-content: center; text-align: center;
+            box-shadow: inset 0 0 15px rgba(0, 255, 0, 0.15);
+            text-shadow: 0 0 4px rgba(92, 214, 92, 0.5);
         }
         .btn-group { display: flex; gap: 8px; width: 100%; }
         .talk-group { display: flex; gap: 6px; width: 100%; }
         
         button {
-            cursor: none;
+            cursor: pointer;
             font-weight: bold;
-            border: 2px solid #111;
+            border: 2px solid #0d0b09;
             padding: 7px;
             font-size: 12px;
             transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
         }
         button:hover {
-            transform: translateY(-2px);
+            transform: translateY(-3px);
             filter: brightness(1.15);
         }
         button:active {
@@ -242,217 +265,62 @@
             box-shadow: none !important;
         }
 
-        #btn-allow { background: #388e3c; color: white; flex: 1; box-shadow: 0 4px 0 #1e4620; }
-        #btn-shutter { background: #d32f2f; color: white; flex: 1; box-shadow: 0 4px 0 #6e1818; }
-        .talk-btn { background: #283593; color: white; flex: 1; font-size: 11px; box-shadow: 0 3px 0 #121844; }
+        #btn-allow { background: #2d6330; color: #e8dec5; flex: 1; box-shadow: 0 4px 0 #153017; }
+        #btn-shutter { background: #8f2424; color: #e8dec5; flex: 1; box-shadow: 0 4px 0 #471111; }
+        .talk-btn { background: #232d6b; color: #e8dec5; flex: 1; font-size: 11px; box-shadow: 0 3px 0 #0f1433; }
 
-        /* Eski Çevirmeli Telefon */
-        #rotary-phone {
-            background: #1b1b1b;
-            border: 3px solid #080808;
-            border-radius: 16px 16px 10px 10px;
-            padding: 8px 12px;
-            width: 245px;
-            height: 210px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            box-shadow: 0 6px 0 #0a0a0a, inset 0 2px 5px rgba(255,255,255,0.12);
-            position: relative;
-        }
-        /* Ahize */
-        .handset {
-            width: 215px;
-            height: 24px;
-            background: linear-gradient(180deg, #2d2d2d 0%, #141414 100%);
-            border: 2px solid #000;
-            border-radius: 14px;
-            margin-top: -14px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.8);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 10px;
-        }
-        .handset-cap {
-            width: 34px;
-            height: 28px;
-            background: #222;
-            border: 2px solid #000;
-            border-radius: 8px;
-        }
-        .phone-top-row {
-            display: flex;
-            width: 100%;
-            gap: 5px;
-            align-items: center;
-            margin-top: 2px;
+        /* Eski Analog Telefon */
+        #phone-box {
+            background: #1c1917; border: 4px solid #0a0908; border-radius: 6px; padding: 8px; width: 210px;
+            display: flex; flex-direction: column; align-items: center;
+            box-shadow: 4px 4px 0 #0a0806;
         }
         #phone-display {
-            background: #7a8c72;
-            color: #111;
-            flex: 1;
-            height: 22px;
-            text-align: center;
-            font-weight: bold;
-            font-size: 14px;
-            letter-spacing: 3px;
-            border: 2px solid #000;
-            line-height: 18px;
+            background: #5c6654; color: #111; width: 100%; height: 24px; margin-bottom: 5px;
+            text-align: center; font-weight: bold; font-size: 15px; letter-spacing: 3px; border: 2px solid #0a0908; line-height: 20px;
         }
-        .rotary-mini-btn {
-            padding: 2px 6px;
-            font-size: 10px;
-            height: 22px;
-        }
-        /* Çevirmeli Kadran */
-        .dial-housing {
-            width: 122px;
-            height: 122px;
-            border-radius: 50%;
-            background: radial-gradient(circle, #333 0%, #111 100%);
-            border: 3px solid #444;
-            position: relative;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            box-shadow: inset 0 0 10px #000, 0 3px 6px rgba(0,0,0,0.8);
-        }
-        #dial-wheel {
-            width: 112px;
-            height: 112px;
-            border-radius: 50%;
-            background: rgba(235, 230, 215, 0.14);
-            border: 2px solid #999;
-            position: relative;
-            transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-        .dial-center {
-            position: absolute;
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            background: #e6e2d3;
-            color: #111;
-            border: 2px solid #111;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 9px;
-            font-weight: bold;
-            text-align: center;
-            pointer-events: none;
-            z-index: 3;
-        }
-        .finger-stop {
-            position: absolute;
-            right: 4px;
-            bottom: 24px;
-            width: 18px;
-            height: 7px;
-            background: silver;
-            border: 1px solid #000;
-            border-radius: 3px;
-            transform: rotate(35deg);
-            z-index: 4;
-            pointer-events: none;
-        }
-        .dial-hole {
-            position: absolute;
-            width: 21px;
-            height: 21px;
-            border-radius: 50%;
-            background: #f4f1ea;
-            color: #111;
-            border: 2px solid #111;
-            font-size: 11px;
-            font-weight: bold;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 0;
-            transform: translate(-50%, -50%);
-            box-shadow: inset 0 2px 3px rgba(0,0,0,0.5);
-        }
-        .dial-hole:hover {
-            background: #ffe082;
-            transform: translate(-50%, -50%) scale(1.12);
-        }
-        .phone-bottom-row {
-            display: flex;
-            width: 100%;
-            gap: 6px;
-        }
-        #home-guide-btn {
-            background: #1976d2;
-            color: white;
-            flex: 1;
-            font-size: 10px;
-            padding: 4px;
-            box-shadow: 0 2px 0 #0d3b6e;
-        }
-
+        .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; width: 100%; }
+        .keypad button { padding: 4px; background: #36312c; color: #d6cbb8; font-size: 12px; box-shadow: 0 2px 0 #0d0b09; }
+        .keypad button.call-btn { background: #a67c1e; color: #111; grid-column: span 2; box-shadow: 0 2px 0 #523c0d; }
         #score-board {
-            position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.8);
-            padding: 5px 12px; border: 2px solid #39ff14; color: #39ff14; font-weight: bold; z-index: 20; font-size: 14px;
+            position: absolute; top: 10px; left: 10px; background: rgba(15, 12, 10, 0.9);
+            padding: 5px 12px; border: 2px solid #5cd65c; color: #5cd65c; font-weight: bold; z-index: 20; font-size: 13px;
             display: flex; align-items: center; gap: 10px;
         }
         #sound-toggle {
-            background: #222; color: #39ff14; border: 1px solid #39ff14; padding: 2px 6px; font-size: 11px;
+            background: #1c1814; color: #5cd65c; border: 1px solid #5cd65c; padding: 2px 6px; font-size: 11px; cursor: pointer;
+            transition: transform 0.15s ease, filter 0.15s ease;
         }
+        #sound-toggle:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.2);
+        }
+        #home-guide-btn { background: #1c4c7a; color: #e8dec5; width: 100%; margin-top: 5px; font-size: 11px; padding: 4px; box-shadow: 0 2px 0 #0b2238; }
 
-        /* Ev Rehberi Modalı */
+        /* Eskitilmiş Ev Rehberi Modalı */
         #modal-guide {
             position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.85); z-index: 30; display: none; justify-content: center; align-items: center;
+            background: rgba(0,0,0,0.88); z-index: 30; display: none; justify-content: center; align-items: center;
         }
         .modal-content {
-            background: #eef2ec; color: #111; width: 500px; padding: 18px; border: 4px solid #111; border-radius: 8px;
+            background: #d8ccb4; color: #1c1712; width: 500px; padding: 18px; border: 4px solid #1c1712; border-radius: 6px;
         }
-        .modal-content h3 { background: #2c5e3b; color: white; margin: -18px -18px 12px -18px; padding: 10px; text-align: center; }
+        .modal-content h3 { background: #2b2218; color: #d8ccb4; margin: -18px -18px 12px -18px; padding: 10px; text-align: center; }
     </style>
 </head>
 <body>
 
 <div id="game-container" onclick="initAudio()">
-    <!-- Gerçekçi İnsan Eli SVG -->
-    <div id="human-hand">
-        <svg viewBox="0 0 150 220" width="150" height="220">
-            <defs>
-                <linearGradient id="skinGrad" x1="0%" y1="0%" x2="100%" y2="80%">
-                    <stop offset="0%" stop-color="#f5cbb0"/>
-                    <stop offset="55%" stop-color="#e2aa87"/>
-                    <stop offset="100%" stop-color="#c48662"/>
-                </linearGradient>
-                <linearGradient id="cuffGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#1c2833"/>
-                    <stop offset="100%" stop-color="#2e4053"/>
-                </linearGradient>
-            </defs>
-            <!-- Bilek ve Üniforma Kolu -->
-            <path d="M52 140 L68 220 L132 220 L112 130 Z" fill="url(#cuffGrad)" stroke="#111" stroke-width="2.5"/>
-            <path d="M49 135 L115 125 L118 140 L52 150 Z" fill="#d5dbdb" stroke="#111" stroke-width="2"/>
-            <!-- Avuç İçi ve Parmaklar -->
-            <path d="M25 22 C25 10, 41 10, 42 22 L45 68 C47 56, 61 56, 62 69 L63 75 C66 63, 80 64, 80 77 L80 83 C84 73, 97 75, 96 88 L95 112 C94 126, 85 136, 70 138 L44 139 C30 138, 22 126, 20 112 L12 88 C6 76, 17 68, 24 79 L27 85 Z" fill="url(#skinGrad)" stroke="#6e3f26" stroke-width="2.2" stroke-linejoin="round"/>
-            <!-- İşaret Parmağı Tırnak ve Eklem Çizgileri -->
-            <path d="M29 18 C29 13, 38 13, 38 18 L38 24 C34 25, 32 25, 29 24 Z" fill="#fce4d6" opacity="0.85"/>
-            <path d="M30 42 Q34 44 38 42" stroke="#9e6243" stroke-width="1.5" fill="none"/>
-            <path d="M29 62 Q34 64 39 62" stroke="#9e6243" stroke-width="1.5" fill="none"/>
-            <!-- Diğer Parmak Kıvrım Gölgeleri -->
-            <path d="M45 68 L47 92" stroke="#9e6243" stroke-width="1.8" stroke-linecap="round"/>
-            <path d="M63 73 L64 95" stroke="#9e6243" stroke-width="1.8" stroke-linecap="round"/>
-            <path d="M80 81 L80 100" stroke="#9e6243" stroke-width="1.8" stroke-linecap="round"/>
-        </svg>
-    </div>
-
     <div id="score-board">
         <span>PUAN: <span id="score">0</span></span>
-        <button id="sound-toggle" class="interactive" onclick="toggleSound(event)">SES: AÇIK</button>
+        <button id="sound-toggle" onclick="toggleSound(event)">SES & MÜZİK: AÇIK</button>
     </div>
 
     <!-- Kapı ve Armut Penceresi -->
     <div id="window-area">
+        <!-- Adamın üstünde çıkacak konuşma baloncuğu -->
+        <div id="speech-bubble"></div>
+
         <div id="agents-layer">
             <div id="agent-left" class="agent">
                 <div class="agent-visor"></div>
@@ -466,7 +334,7 @@
 
         <div id="shutter">
             <div class="shutter-badge">GÜVENLİK KEPENGİ KAPALI</div>
-            <p style="color:#fff; margin-top:10px; font-size:13px;">Temizlik için Pearration'ı çevir: 7327</p>
+            <p style="color:#d6cbb8; margin-top:10px; font-size:13px;">Temizlik için Pearration'ı ara: 7327</p>
         </div>
         <div id="pear-character"></div>
     </div>
@@ -475,19 +343,19 @@
     <div id="wall-area">
         <div class="poster">
             <svg width="65" height="80" viewBox="0 0 100 120">
-                <path d="M50 10 L50 22" stroke="#111" stroke-width="6" stroke-linecap="round"/>
-                <path d="M50 22 C35 22, 32 45, 22 65 C12 85, 25 110, 50 110 C75 110, 88 85, 78 65 C68 45, 65 22, 50 22 Z" fill="#fff" stroke="#111" stroke-width="6"/>
-                <path d="M35 55 L41 55 L44 68 L32 68 Z" fill="#111"/>
-                <line x1="56" y1="55" x2="66" y2="67" stroke="#111" stroke-width="3"/>
-                <line x1="66" y1="55" x2="56" y2="67" stroke="#111" stroke-width="3"/>
-                <path d="M42 78 Q50 86 58 78" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+                <path d="M50 10 L50 22" stroke="#1f1a14" stroke-width="6" stroke-linecap="round"/>
+                <path d="M50 22 C35 22, 32 45, 22 65 C12 85, 25 110, 50 110 C75 110, 88 85, 78 65 C68 45, 65 22, 50 22 Z" fill="#e6dec8" stroke="#1f1a14" stroke-width="6"/>
+                <path d="M35 55 L41 55 L44 68 L32 68 Z" fill="#1f1a14"/>
+                <line x1="56" y1="55" x2="66" y2="67" stroke="#1f1a14" stroke-width="3"/>
+                <line x1="66" y1="55" x2="56" y2="67" stroke="#1f1a14" stroke-width="3"/>
+                <path d="M42 78 Q50 86 58 78" fill="none" stroke="#1f1a14" stroke-width="4" stroke-linecap="round"/>
             </svg>
             <h3>PEARRATION</h3>
             <p style="font-size:10px; margin:2px 0;">ANOMALİ TEMİZLEME BİRİMİ</p>
-            <div style="background:#111; color:#fff; padding:4px 6px; font-weight:bold; font-size:12px; margin-top:auto;">
+            <div style="background:#1f1a14; color:#d8ccb4; padding:4px 6px; font-weight:bold; font-size:12px; margin-top:auto;">
                 ACİL HAT: 7327
             </div>
-            <p style="font-size:9px; color:#b71c1c; font-weight:bold; margin-top:6px;">
+            <p style="font-size:9px; color:#7a1c1c; font-weight:bold; margin-top:6px;">
                 UYARI: Listeyi kontrol et, aksesuarlara ve detaylara dikkat et!
             </p>
         </div>
@@ -510,7 +378,7 @@
                 <p>ÖZELLİK: <span id="id-look">---</span></p>
                 <p>AMAÇ: <span id="id-purpose">---</span></p>
             </div>
-            <div style="font-size:10px; color:#555; border-top:1px solid #999; padding-top:3px;">
+            <div style="font-size:10px; color:#4a3e31; border-top:1px solid #7d6d5b; padding-top:3px;">
                 Pearration Onaylıdır.
             </div>
         </div>
@@ -518,34 +386,31 @@
         <div id="controls">
             <div id="status-screen">Kapıda biri var. Listeyi ve kimliği dikkatle incele.</div>
             <div class="talk-group">
-                <button class="talk-btn interactive" onclick="talkVisitor(1)">"Neden geldin?"</button>
-                <button class="talk-btn interactive" onclick="talkVisitor(2)">"Kimliğini doğrula!"</button>
+                <button class="talk-btn" onclick="talkVisitor(1)">"Neden geldin?"</button>
+                <button class="talk-btn" onclick="talkVisitor(2)">"Kimliğini doğrula!"</button>
             </div>
             <div class="btn-group">
-                <button id="btn-allow" class="interactive" onclick="allowVisitor()">İÇERİ AL</button>
-                <button id="btn-shutter" class="interactive" onclick="toggleShutter()">KEPENGİ İNDİR</button>
+                <button id="btn-allow" onclick="allowVisitor()">İÇERİ AL</button>
+                <button id="btn-shutter" onclick="toggleShutter()">KEPENGİ İNDİR</button>
             </div>
         </div>
 
-        <!-- Eski Çevirmeli Telefon -->
-        <div id="rotary-phone">
-            <div class="handset">
-                <div class="handset-cap"></div>
-                <div class="handset-cap"></div>
+        <div id="phone-box">
+            <div id="phone-display"></div>
+            <div class="keypad">
+                <button onclick="pressKey('1')">1</button>
+                <button onclick="pressKey('2')">2</button>
+                <button onclick="pressKey('3')">3</button>
+                <button onclick="pressKey('4')">4</button>
+                <button onclick="pressKey('5')">5</button>
+                <button onclick="pressKey('6')">6</button>
+                <button onclick="pressKey('7')">7</button>
+                <button onclick="pressKey('8')">8</button>
+                <button onclick="pressKey('9')">9</button>
+                <button onclick="clearPhone()" style="background:#732020;">C</button>
+                <button class="call-btn" onclick="callPearration()">ARA</button>
             </div>
-            <div class="phone-top-row">
-                <div id="phone-display"></div>
-                <button class="rotary-mini-btn interactive" onclick="clearPhone()" style="background:#a32a2a; color:#fff;">SİL</button>
-                <button class="rotary-mini-btn interactive" onclick="callPearration()" style="background:#d4a017; color:#111;">ARA</button>
-            </div>
-            <div class="dial-housing">
-                <div class="dial-center">7327<br>ACİL</div>
-                <div class="finger-stop"></div>
-                <div id="dial-wheel"></div>
-            </div>
-            <div class="phone-bottom-row">
-                <button id="home-guide-btn" class="interactive" onclick="toggleGuide(true)">EV REHBERİ</button>
-            </div>
+            <button id="home-guide-btn" onclick="toggleGuide(true)">EV REHBERİ</button>
         </div>
     </div>
 </div>
@@ -553,50 +418,22 @@
 <div id="modal-guide">
     <div class="modal-content">
         <h3>EVDEKİ ACİL DURUM NOTLARI</h3>
-        <p><strong>1. Çevirmeli Telefon:</strong> Şüpheli bir armut gördüğünde kepengi indirip kadrandan <strong>7 - 3 - 2 - 7</strong> rakamlarını çevir ve <strong>ARA</strong> tuşuna bas.</p>
+        <p><strong>1. Pearration Hattı:</strong> Şüpheli bir armut gördüğünde kepengi indirip telefondan <strong>7327</strong> tuşla ve ara.</p>
         <p><strong>2. Anomali Detayları:</strong></p>
         <ul>
             <li><strong>Yırtık Ağız / Kızıl Göz:</strong> Tehlikeli anomali işaretleridir!</li>
             <li><strong>Isırık veya Yamuk Sap:</strong> Gövdesinde ısırık izi ya da eğri sap olanlar kopyadır.</li>
             <li><strong>Aksesuarlar:</strong> Listede gözlüklü/sakallı olanlar gerçek halleriyle gelmelidir.</li>
         </ul>
-        <button class="interactive" onclick="toggleGuide(false)" style="background:#333; color:#fff; width:100%; margin-top:10px;">KAPAT</button>
+        <button onclick="toggleGuide(false)" style="background:#2b2218; color:#d8ccb4; width:100%; margin-top:10px;">KAPAT</button>
     </div>
 </div>
 
 <script>
-    // --- GERÇEKÇİ İNSAN ELİ KONTROLÜ ---
-    const handEl = document.getElementById("human-hand");
-    const containerEl = document.getElementById("game-container");
-
-    function bindHandEvents(el) {
-        el.addEventListener("mouseenter", () => {
-            const rect = el.getBoundingClientRect();
-            const contRect = containerEl.getBoundingClientRect();
-            // İşaret parmağının ucunu (SVG içinde x:33, y:14) butonun tam ortasına hizala
-            const targetX = (rect.left - contRect.left) + (rect.width / 2) - 33;
-            const targetY = (rect.top - contRect.top) + (rect.height / 2) - 14;
-            handEl.style.left = targetX + "px";
-            handEl.style.top = targetY + "px";
-            handEl.classList.add("visible");
-        });
-        el.addEventListener("mouseleave", () => {
-            handEl.classList.remove("visible");
-            handEl.classList.remove("clicking");
-        });
-        el.addEventListener("mousedown", () => {
-            handEl.classList.add("clicking");
-        });
-        el.addEventListener("mouseup", () => {
-            handEl.classList.remove("clicking");
-        });
-    }
-
-    document.querySelectorAll(".interactive").forEach(bindHandEvents);
-
-    // --- WEB AUDIO API SES MOTORU ---
     let audioCtx = null;
     let soundEnabled = true;
+    let bgmStarted = false;
+    let bgmTimer = null;
 
     function initAudio() {
         if (!audioCtx) {
@@ -605,12 +442,54 @@
         if (audioCtx.state === 'suspended') {
             audioCtx.resume();
         }
+        if (!bgmStarted && soundEnabled) {
+            bgmStarted = true;
+            startBackgroundMusic();
+        }
+    }
+
+    // Gerilimli, loş kulübe atmosferi veren arka plan fon müziği
+    function startBackgroundMusic() {
+        const notes = [65.41, 77.78, 73.42, 61.74]; // C2, Eb2, D2, B1 (Karanlık ambient tonlar)
+        let step = 0;
+
+        function playBgmStep() {
+            if (soundEnabled && audioCtx && audioCtx.state === 'running') {
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const filter = audioCtx.createBiquadFilter();
+                const gain = audioCtx.createGain();
+
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(notes[step % notes.length], now);
+
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(160, now);
+
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.linearRampToValueAtTime(0.045, now + 0.8);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 3.4);
+
+                osc.connect(filter);
+                filter.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start(now);
+                osc.stop(now + 3.5);
+                step++;
+            }
+            bgmTimer = setTimeout(playBgmStep, 3500);
+        }
+        playBgmStep();
     }
 
     function toggleSound(e) {
         e.stopPropagation();
         soundEnabled = !soundEnabled;
-        document.getElementById("sound-toggle").innerText = soundEnabled ? "SES: AÇIK" : "SES: KAPALI";
+        document.getElementById("sound-toggle").innerText = soundEnabled ? "SES & MÜZİK: AÇIK" : "SES & MÜZİK: KAPALI";
+        if (soundEnabled) {
+            initAudio();
+        }
     }
 
     function playTone(freq, type, duration, vol = 0.1, delay = 0) {
@@ -640,12 +519,9 @@
         }
     }
 
-    function playRotarySound(digit) {
-        // Eski çevirmeli telefon mekanik tıkırtı sesi
-        const count = digit === 0 ? 10 : digit;
-        for (let i = 0; i < count; i++) {
-            playTone(320 + (i % 2) * 60, 'square', 0.025, 0.06, i * 0.045);
-        }
+    function playKeyTone(num) {
+        const freqs = { '1': 697, '2': 770, '3': 852, '4': 941, '5': 1209, '6': 1336, '7': 1477, '8': 800, '9': 900 };
+        playTone(freqs[num] || 750, 'sine', 0.12, 0.12);
     }
 
     function playTalkSound(isCreepy) {
@@ -687,67 +563,17 @@
         }
     }
 
-    // --- ESKİ ÇEVİRMELİ TELEFON KADRANI OLUŞTURMA ---
-    let isDialing = false;
-    function buildRotaryDial() {
-        const wheel = document.getElementById("dial-wheel");
-        const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
-        const radius = 40;
-        const centerX = 54;
-        const centerY = 54;
-
-        numbers.forEach((num, idx) => {
-            // 1'den 0'a saat yönünün tersine dairesel yerleşim
-            const angleDeg = -65 - (idx * 27);
-            const angleRad = (angleDeg * Math.PI) / 180;
-            const x = centerX + radius * Math.cos(angleRad);
-            const y = centerY + radius * Math.sin(angleRad);
-
-            const hole = document.createElement("button");
-            hole.className = "dial-hole interactive";
-            hole.innerText = num;
-            hole.style.left = x + "px";
-            hole.style.top = y + "px";
-            hole.onclick = () => dialNumber(num);
-
-            wheel.appendChild(hole);
-            bindHandEvents(hole);
-        });
-    }
-
-    function dialNumber(num) {
-        if (isCleaning || isDialing) return;
-        if (dialedNumber.length >= 4) return;
-
-        isDialing = true;
-        const wheel = document.getElementById("dial-wheel");
-        const spinDeg = (num === 0 ? 10 : num) * 26 + 45;
-
-        playRotarySound(num);
-        wheel.style.transform = `rotate(${spinDeg}deg)`;
-
-        setTimeout(() => {
-            wheel.style.transform = `rotate(0deg)`;
-            dialedNumber += String(num);
-            document.getElementById("phone-display").innerText = dialedNumber;
-            setTimeout(() => {
-                isDialing = false;
-            }, 300);
-        }, 420);
-    }
-
-    // --- OYUN VERİLERİ ---
     const legitimateVisitors = [
-        { name: "Bay Armut", id: "#104", type: "Bahçe", glasses: false, beard: true, lookText: "Sakallı", purpose: "Erken gelecek.", color: "#9ec447", scaleY: 1.0, scaleX: 1.0, dialogs: ["Günaydın memur bey, vardiya için geldim.", "Sakallarım biraz uzadı ama kimliğim tam."] },
-        { name: "Yeşil Hanım", id: "#208", type: "Ankara", glasses: true, beard: false, lookText: "Gözlüklü", purpose: "Manavı denetleyecek.", color: "#8ab833", scaleY: 1.05, scaleX: 0.95, dialogs: ["İyi günler, denetim için geldim.", "Gözlüğüm olmadan listeleri okuyamıyorum."] },
-        { name: "Prof. Pyrus", id: "#315", type: "Deveci", glasses: true, beard: true, lookText: "Gözlüklü & Sakallı", purpose: "Laboratuvar randevusu var.", color: "#a8cc55", scaleY: 1.1, scaleX: 0.9, dialogs: ["Acelem var, laboratuvara yetişmem lazım.", "Tüm evraklarım eksiksizdir."] },
-        { name: "Taze Reis", id: "#420", type: "Bartın", glasses: false, beard: false, lookText: "Sade", purpose: "Güvenlik kontrolünden geçecek.", color: "#9ec447", scaleY: 0.95, scaleX: 1.05, dialogs: ["Selamlar, güvenlik devriyesine geldim.", "Her şey yolunda görünüyor."] },
-        { name: "Dede Armut", id: "#512", type: "Kış", glasses: true, beard: true, lookText: "Gözlüklü & Sakallı", purpose: "Emekli maaşını alacak.", color: "#b5c95b", scaleY: 1.0, scaleX: 1.02, dialogs: ["Evladım kapıyı aç da içeri geçeyim.", "Yaşlandık artık, ayakta bekletme."] },
-        { name: "Genç Filiz", id: "#603", type: "Sarı", glasses: false, beard: false, lookText: "Sade", purpose: "Staj eğitimi var.", color: "#c4d448", scaleY: 0.9, scaleX: 1.1, dialogs: ["Merhaba! Bugün stajımın ilk günü.", "Çok heyecanlıyım, listede adım var."] },
-        { name: "Usta Manav", id: "#719", type: "Santa", glasses: false, beard: true, lookText: "Sakallı", purpose: "Kasa teslimatı yapacak.", color: "#95bd3e", scaleY: 1.02, scaleX: 0.98, dialogs: ["Kasaları bırakıp hemen çıkacağım.", "Listede #719 numarayla kayıtlıyım."] },
-        { name: "Bayan Çekirdek", id: "#824", type: "Williams", glasses: true, beard: false, lookText: "Gözlüklü", purpose: "Arşivi kontrol edecek.", color: "#a2c949", scaleY: 0.98, scaleX: 1.02, dialogs: ["Arşiv odasına geçmem gerekiyor.", "Buyurun kimliğim burada."] },
-        { name: "Mühendis Sap", id: "#901", type: "Akça", glasses: true, beard: false, lookText: "Gözlüklü", purpose: "Tesisat tamiri yapacak.", color: "#8fb835", scaleY: 1.05, scaleX: 0.95, dialogs: ["Üst katta su sızıntısı varmış, ona bakacağım.", "Alet çantam yanımda."] },
-        { name: "Kaptan Pyrus", id: "#950", type: "Mustafa", glasses: false, beard: true, lookText: "Sakallı", purpose: "Gece nöbetini devralacak.", color: "#9ec447", scaleY: 1.0, scaleX: 1.0, dialogs: ["Nöbeti devralmaya geldim.", "İyi akşamlar memur bey."] }
+        { name: "Bay Armut", id: "#104", type: "Bahçe", glasses: false, beard: true, lookText: "Sakallı", purpose: "Erken gelecek.", color: "#8ba83e", scaleY: 1.0, scaleX: 1.0, dialogs: ["Günaydın memur bey, vardiya için geldim.", "Sakallarım biraz uzadı ama kimliğim tam."] },
+        { name: "Yeşil Hanım", id: "#208", type: "Ankara", glasses: true, beard: false, lookText: "Gözlüklü", purpose: "Manavı denetleyecek.", color: "#799e30", scaleY: 1.05, scaleX: 0.95, dialogs: ["İyi günler, denetim için geldim.", "Gözlüğüm olmadan listeleri okuyamıyorum."] },
+        { name: "Prof. Pyrus", id: "#315", type: "Deveci", glasses: true, beard: true, lookText: "Gözlüklü & Sakallı", purpose: "Laboratuvar randevusu var.", color: "#91ad49", scaleY: 1.1, scaleX: 0.9, dialogs: ["Acelem var, laboratuvara yetişmem lazım.", "Tüm evraklarım eksiksizdir."] },
+        { name: "Taze Reis", id: "#420", type: "Bartın", glasses: false, beard: false, lookText: "Sade", purpose: "Güvenlik kontrolünden geçecek.", color: "#8ba83e", scaleY: 0.95, scaleX: 1.05, dialogs: ["Selamlar, güvenlik devriyesine geldim.", "Her şey yolunda görünüyor."] },
+        { name: "Dede Armut", id: "#512", type: "Kış", glasses: true, beard: true, lookText: "Gözlüklü & Sakallı", purpose: "Emekli maaşını alacak.", color: "#9eab4e", scaleY: 1.0, scaleX: 1.02, dialogs: ["Evladım kapıyı aç da içeri geçeyim.", "Yaşlandık artık, ayakta bekletme."] },
+        { name: "Genç Filiz", id: "#603", type: "Sarı", glasses: false, beard: false, lookText: "Sade", purpose: "Staj eğitimi var.", color: "#abb543", scaleY: 0.9, scaleX: 1.1, dialogs: ["Merhaba! Bugün stajımın ilk günü.", "Çok heyecanlıyım, listede adım var."] },
+        { name: "Usta Manav", id: "#719", type: "Santa", glasses: false, beard: true, lookText: "Sakallı", purpose: "Kasa teslimatı yapacak.", color: "#83a338", scaleY: 1.02, scaleX: 0.98, dialogs: ["Kasaları bırakıp hemen çıkacağım.", "Listede #719 numarayla kayıtlıyım."] },
+        { name: "Bayan Çekirdek", id: "#824", type: "Williams", glasses: true, beard: false, lookText: "Gözlüklü", purpose: "Arşivi kontrol edecek.", color: "#8ead42", scaleY: 0.98, scaleX: 1.02, dialogs: ["Arşiv odasına geçmem gerekiyor.", "Buyurun kimliğim burada."] },
+        { name: "Mühendis Sap", id: "#901", type: "Akça", glasses: true, beard: false, lookText: "Gözlüklü", purpose: "Tesisat tamiri yapacak.", color: "#7f9e32", scaleY: 1.05, scaleX: 0.95, dialogs: ["Üst katta su sızıntısı varmış, ona bakacağım.", "Alet çantam yanımda."] },
+        { name: "Kaptan Pyrus", id: "#950", type: "Mustafa", glasses: false, beard: true, lookText: "Sakallı", purpose: "Gece nöbetini devralacak.", color: "#8ba83e", scaleY: 1.0, scaleX: 1.0, dialogs: ["Nöbeti devralmaya geldim.", "İyi akşamlar memur bey."] }
     ];
 
     let currentVisitor = null;
@@ -755,6 +581,7 @@
     let isShutterClosed = false;
     let isCleaning = false;
     let dialedNumber = "";
+    let bubbleTimeout = null;
 
     function renderVisitorList() {
         const listBox = document.getElementById("visitor-list-box");
@@ -766,8 +593,25 @@
         });
     }
 
+    function hideSpeechBubble() {
+        const bubble = document.getElementById("speech-bubble");
+        bubble.style.display = "none";
+        if (bubbleTimeout) clearTimeout(bubbleTimeout);
+    }
+
+    function showSpeechBubble(text) {
+        const bubble = document.getElementById("speech-bubble");
+        bubble.innerText = text;
+        bubble.style.display = "block";
+        if (bubbleTimeout) clearTimeout(bubbleTimeout);
+        bubbleTimeout = setTimeout(() => {
+            bubble.style.display = "none";
+        }, 4500);
+    }
+
     function spawnVisitor() {
         isShutterClosed = false;
+        hideSpeechBubble();
         document.getElementById("shutter").classList.remove("closed");
         
         const charDiv = document.getElementById("pear-character");
@@ -782,7 +626,7 @@
 
         const randScaleY = base.scaleY * (0.92 + Math.random() * 0.16);
         const randScaleX = base.scaleX * (0.92 + Math.random() * 0.16);
-        const colorVariants = ["#9ec447", "#8ab833", "#a8cc55", "#8fb835", "#b5c95b", "#95bd3e"];
+        const colorVariants = ["#8ba83e", "#799e30", "#91ad49", "#7f9e32", "#9eab4e", "#83a338"];
         const uniqueColor = colorVariants[Math.floor(Math.random() * colorVariants.length)];
 
         if (!makeAnomaly) {
@@ -847,32 +691,209 @@
 
     function drawPear(v) {
         const stem = v.crookedStem 
-            ? `<path d="M120 22 Q150 5 160 28" stroke="#2d1e12" stroke-width="10" fill="none" stroke-linecap="round"/>`
-            : `<path d="M120 15 L120 42" stroke="#2d1e12" stroke-width="10" stroke-linecap="round"/>`;
+            ? `<path d="M120 22 Q150 5 160 28" stroke="#26190e" stroke-width="10" fill="none" stroke-linecap="round"/>`
+            : `<path d="M120 15 L120 42" stroke="#26190e" stroke-width="10" stroke-linecap="round"/>`;
 
         const biteMarks = v.bitten ? `
-            <circle cx="188" cy="150" r="24" fill="#2a362d"/>
-            <circle cx="195" cy="175" r="20" fill="#2a362d"/>
-            <circle cx="182" cy="128" r="18" fill="#2a362d"/>
+            <circle cx="188" cy="150" r="24" fill="#1e211a"/>
+            <circle cx="195" cy="175" r="20" fill="#1e211a"/>
+            <circle cx="182" cy="128" r="18" fill="#1e211a"/>
         ` : "";
 
-        const eyeColor = v.redEyes ? "#ff1111" : "#111111";
+        const eyeColor = v.redEyes ? "#cc1414" : "#14110e";
         const eyes = `
             <circle cx="98" cy="135" r="8" fill="${eyeColor}"/>
             <circle cx="142" cy="135" r="8" fill="${eyeColor}"/>
         `;
 
         const glassesSVG = v.glasses ? `
-            <circle cx="98" cy="135" r="18" fill="rgba(255,255,255,0.25)" stroke="#111" stroke-width="4"/>
-            <circle cx="142" cy="135" r="18" fill="rgba(255,255,255,0.25)" stroke="#111" stroke-width="4"/>
-            <line x1="116" y1="135" x2="124" y2="135" stroke="#111" stroke-width="4"/>
-            <line x1="65" y1="130" x2="80" y2="135" stroke="#111" stroke-width="3"/>
-            <line x1="160" y1="135" x2="175" y2="130" stroke="#111" stroke-width="3"/>
+            <circle cx="98" cy="135" r="18" fill="rgba(216,204,180,0.22)" stroke="#14110e" stroke-width="4"/>
+            <circle cx="142" cy="135" r="18" fill="rgba(216,204,180,0.22)" stroke="#14110e" stroke-width="4"/>
+            <line x1="116" y1="135" x2="124" y2="135" stroke="#14110e" stroke-width="4"/>
+            <line x1="65" y1="130" x2="80" y2="135" stroke="#14110e" stroke-width="3"/>
+            <line x1="160" y1="135" x2="175" y2="130" stroke="#14110e" stroke-width="3"/>
         ` : "";
 
         const beardSVG = v.beard ? `
-            <path d="M72 175 Q70 235 120 245 Q170 235 168 175 Q145 190 120 185 Q95 190 72 175 Z" fill="#3b2818" stroke="#111" stroke-width="4"/>
+            <path d="M72 175 Q70 235 120 245 Q170 235 168 175 Q145 190 120 185 Q95 190 72 175 Z" fill="#2e1f12" stroke="#14110e" stroke-width="4"/>
         ` : "";
 
-        let mouth = `<path d="M100 168 Q120 185 140 168" stroke="#111" stroke-width="5" fill="none"/>`;
-        if (v.
+        let mouth = `<path d="M100 168 Q120 185 140 168" stroke="#14110e" stroke-width="5" fill="none"/>`;
+        if (v.tornMouth) {
+            mouth = `
+                <path d="M80 168 Q120 210 160 168" stroke="#14110e" stroke-width="6" fill="#380808"/>
+                <line x1="90" y1="162" x2="95" y2="175" stroke="#14110e" stroke-width="3"/>
+                <line x1="110" y1="166" x2="108" y2="182" stroke="#14110e" stroke-width="3"/>
+                <line x1="130" y1="166" x2="132" y2="182" stroke="#14110e" stroke-width="3"/>
+                <line x1="150" y1="162" x2="145" y2="175" stroke="#14110e" stroke-width="3"/>
+            `;
+        }
+
+        document.getElementById("pear-character").innerHTML = `
+            <svg width="240" height="290" viewBox="0 0 240 290">
+                <g transform="scale(${v.scaleX}, ${v.scaleY})" transform-origin="120 160">
+                    ${stem}
+                    <path d="M120 40 C80 40, 75 98, 48 145 C22 192, 48 260, 120 260 C192 260, 218 192, 192 145 C165 98, 160 40, 120 40 Z" fill="${v.color}" stroke="#14110e" stroke-width="6"/>
+                    ${biteMarks}
+                    ${beardSVG}
+                    ${eyes}
+                    ${glassesSVG}
+                    ${mouth}
+                </g>
+            </svg>
+        `;
+    }
+
+    function talkVisitor(type) {
+        if (isCleaning || isShutterClosed) return;
+        playTalkSound(currentVisitor.isAnomaly && (currentVisitor.tornMouth || currentVisitor.redEyes));
+        const msg = type === 1 ? currentVisitor.dialogs[0] : currentVisitor.dialogs[1];
+        // Söylenen söz ekran yerine adamın üstündeki baloncukta çıkar
+        showSpeechBubble(`"${msg}"`);
+    }
+
+    function allowVisitor() {
+        if (isCleaning) return;
+        if (isShutterClosed) {
+            setStatus("Önce kepengi açmalısın!");
+            playTone(180, 'square', 0.15, 0.1);
+            return;
+        }
+
+        hideSpeechBubble();
+        const charDiv = document.getElementById("pear-character");
+
+        if (currentVisitor.isAnomaly) {
+            isCleaning = true;
+            charDiv.classList.add("pear-jump-in");
+            score -= 60;
+            playResultSound(false);
+            setStatus("EYVAH! Sahte armut içeri atladı ve üssü ele geçirdi! (-60 Puan)");
+            updateScore();
+            setTimeout(() => {
+                charDiv.className = "";
+                isCleaning = false;
+                spawnVisitor();
+            }, 2000);
+        } else {
+            charDiv.classList.add("pear-allowed");
+            score += 20;
+            playResultSound(true);
+            setStatus("DOĞRU! Gerçek ziyaretçi içeri geçti.");
+            updateScore();
+            setTimeout(spawnVisitor, 1800);
+        }
+    }
+
+    function toggleShutter() {
+        if (isCleaning) return;
+        playShutterSound();
+        isShutterClosed = !isShutterClosed;
+        const shutter = document.getElementById("shutter");
+        if (isShutterClosed) {
+            hideSpeechBubble();
+            shutter.classList.add("closed");
+            setStatus("Kepenk kapandı. Şüpheliyse telefondan Pearration'ı (7327) ara!");
+        } else {
+            shutter.classList.remove("closed");
+            setStatus("Kepenk açıldı.");
+        }
+    }
+
+    function pressKey(num) {
+        if (isCleaning) return;
+        playKeyTone(num);
+        if (dialedNumber.length < 4) {
+            dialedNumber += num;
+            document.getElementById("phone-display").innerText = dialedNumber;
+        }
+    }
+
+    function clearPhone() {
+        if (isCleaning) return;
+        playTone(300, 'sine', 0.1, 0.1);
+        dialedNumber = "";
+        document.getElementById("phone-display").innerText = "";
+    }
+
+    function callPearration() {
+        if (isCleaning) return;
+
+        if (dialedNumber === "7327") {
+            isCleaning = true;
+            clearPhone();
+            hideSpeechBubble();
+            playSirenSound();
+            
+            isShutterClosed = false;
+            document.getElementById("shutter").classList.remove("closed");
+            
+            const agentsLayer = document.getElementById("agents-layer");
+            const agentL = document.getElementById("agent-left");
+            const agentR = document.getElementById("agent-right");
+            const pearChar = document.getElementById("pear-character");
+
+            agentsLayer.style.display = "block";
+            
+            setStatus("PEARRATION ASKERİ: 'Merkez dinlemede, hedef tespit edildi. Bölgeye intikal ediyoruz!'");
+
+            setTimeout(() => {
+                agentL.classList.add("active");
+                agentR.classList.add("active");
+                pearChar.classList.add("pear-caught");
+                setStatus("PEARRATION ASKERLERİ: 'Hedef çembere alındı, etkisiz hale getiriliyor!'");
+            }, 1200);
+
+            setTimeout(() => {
+                agentL.classList.remove("active");
+                agentR.classList.remove("active");
+                pearChar.classList.add("pear-allowed");
+            }, 2800);
+
+            setTimeout(() => {
+                agentsLayer.style.display = "none";
+                pearChar.classList.remove("pear-caught");
+
+                if (currentVisitor.isAnomaly) {
+                    score += 30;
+                    playResultSound(true);
+                    setStatus("PEARRATION: Anomali başarıyla imha edildi! (+30 Puan)");
+                } else {
+                    score -= 30;
+                    playResultSound(false);
+                    setStatus("PEARRATION: Yanlış alarm! Masum birini temizlediniz (-30 Puan)");
+                }
+                updateScore();
+                
+                setTimeout(() => {
+                    isCleaning = false;
+                    spawnVisitor();
+                }, 1800);
+            }, 3600);
+
+        } else {
+            playTone(150, 'sawtooth', 0.3, 0.1);
+            setStatus("Geçersiz numara! Pearration acil hattı: 7327");
+            clearPhone();
+        }
+    }
+
+    function toggleGuide(show) {
+        playTone(450, 'sine', 0.08, 0.08);
+        document.getElementById("modal-guide").style.display = show ? "flex" : "none";
+    }
+
+    function setStatus(text) {
+        document.getElementById("status-screen").innerText = text;
+    }
+
+    function updateScore() {
+        document.getElementById("score").innerText = score;
+    }
+
+    renderVisitorList();
+    spawnVisitor();
+</script>
+
+</body>
+</html>
