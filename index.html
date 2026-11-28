@@ -103,7 +103,6 @@
         .pear-enter { animation: walkIn 0.7s ease-out forwards; }
         .pear-step-to-door { transform: translateX(180px) scale(0.92); opacity: 0; }
         
-        /* Askerler gelince armudun sürüklenme animasyonu */
         .pear-arrested { animation: arrestDrag 1.2s ease-in-out forwards; }
         @keyframes arrestDrag {
             0% { transform: translateX(0) scale(1); opacity: 1; }
@@ -113,7 +112,6 @@
 
         @keyframes walkIn { 0% { transform: translateX(-350px) translateY(20px); } 100% { transform: translateX(0) translateY(0); } }
 
-        /* Kepenk */
         #shutter {
             position: absolute; top: -100%; left: 0; width: 100%; height: 100%;
             background: repeating-linear-gradient(0deg, #2e2924, #2e2924 22px, #1b1714 22px, #1b1714 28px);
@@ -122,42 +120,19 @@
         #shutter.closed { top: 0; }
         .shutter-badge { background: #d4a017; color: #111; padding: 8px 18px; font-weight: bold; border: 3px solid #111; font-size: 13px; }
 
-        /* Askeri Tim Katmanı (Asker Şapkalı, Gözlüklü, Silahlı) */
+        /* Askeri Armut Timi Katmanı (Asker Şapkalı, Taktik Vizörlü, Silahlı Armutlar) */
         #agents-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 14; display: none; }
-        .military-agent {
-            position: absolute; bottom: 0; width: 110px; height: 230px;
-            background: #232b1e; border: 3px solid #4a5d3f; border-radius: 25px 25px 0 0;
-            display: flex; flex-direction: column; align-items: center; padding-top: 15px;
+        
+        .military-pear-agent {
+            position: absolute; bottom: -10px; width: 130px; height: 180px;
             transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.8);
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.8));
         }
-        /* Asker Şapkası (Baret / Asker Kep) */
-        .agent-cap {
-            width: 80px; height: 22px; background: #182014; border: 2px solid #32402a; border-radius: 10px 10px 4px 4px; position: relative;
-        }
-        .agent-cap::after {
-            content: ''; position: absolute; bottom: -4px; left: 10px; width: 60px; height: 6px; background: #12170f; border-radius: 2px;
-        }
-        /* Taktik Gözlük / Vizör */
-        .agent-tactical-visor {
-            width: 65px; height: 20px; background: #ff3b3b; border: 2px solid #000; border-radius: 4px; margin-top: 6px;
-            box-shadow: 0 0 10px #ff3b3b;
-        }
-        /* Askeri Üniforma ve Arma */
-        .agent-uniform-badge { background: #d4a017; color: #000; font-size: 9px; font-weight: bold; padding: 2px 4px; margin-top: 8px; border-radius: 2px; }
-        /* Silah / Tüfek Simgesi */
-        .agent-rifle {
-            position: absolute; top: 85px; width: 8px; height: 110px; background: #111; border: 1px solid #444; border-radius: 3px;
-        }
-        #agent-left { left: -140px; }
-        #agent-left.active { left: 30px; }
-        #agent-left .agent-rifle { right: 8px; transform: rotate(-8deg); }
+        #agent-left { left: -150px; }
+        #agent-left.active { left: 45px; }
+        #agent-right { right: -150px; }
+        #agent-right.active { right: 45px; transform: scaleX(-1); } /* Sağdaki askerin yönü sola dönük olsun */
 
-        #agent-right { right: -140px; }
-        #agent-right.active { right: 30px; }
-        #agent-right .agent-rifle { left: 8px; transform: rotate(8deg); }
-
-        /* Masa Alanı */
         #desk-wrapper { height: 38%; width: 100%; position: relative; z-index: 10; display: flex; flex-direction: column; align-items: center; }
         #desk-surface {
             width: 94%; height: 185px; background: linear-gradient(180deg, #3b281a 0%, #2a1c12 100%);
@@ -236,19 +211,36 @@
                 <div id="window-slot"></div>
                 <div id="speech-bubble"></div>
                 
-                <!-- Silahlı ve Şapkalı Askeri Tim -->
+                <!-- Askeri Armut Timi (Asker Şapkalı, Vizörlü, Silahlı) -->
                 <div id="agents-layer">
-                    <div id="agent-left" class="military-agent">
-                        <div class="agent-cap"></div>
-                        <div class="agent-tactical-visor"></div>
-                        <div class="agent-uniform-badge">PEAR-SOLDIER</div>
-                        <div class="agent-rifle"></div>
+                    <div id="agent-left" class="military-pear-agent">
+                        <svg width="130" height="180" viewBox="0 0 240 290">
+                            <!-- Asker Armut Gövdesi (Haki/Askeri Yeşil) -->
+                            <path d="M120 45 C85 45, 80 98, 55 145 C30 192, 52 260, 120 260 C188 260, 210 192, 185 145 C160 98, 155 45, 120 45 Z" fill="#4d5c3b" stroke="#14110e" stroke-width="6"/>
+                            <!-- Askeri Şapka / Kep -->
+                            <path d="M85 55 L155 55 L165 42 L75 42 Z" fill="#26301d" stroke="#14110e" stroke-width="5"/>
+                            <rect x="70" y="52" width="100" height="8" rx="3" fill="#182012" stroke="#14110e" stroke-width="3"/>
+                            <!-- Taktik Vizör (Kırmızı Işıklı) -->
+                            <rect x="90" y="115" width="60" height="22" rx="4" fill="#ff2222" stroke="#14110e" stroke-width="4"/>
+                            <line x1="100" y1="126" x2="140" y2="126" stroke="#fff" stroke-width="3"/>
+                            <!-- Ciddi Asker Ağzı -->
+                            <line x1="105" y1="165" x2="135" y2="165" stroke="#14110e" stroke-width="5" stroke-linecap="round"/>
+                            <!-- Yanında Tüfek -->
+                            <rect x="175" y="100" width="12" height="150" rx="3" fill="#1c1c1c" stroke="#000" stroke-width="3"/>
+                            <rect x="168" y="140" width="26" height="14" fill="#8b5a2b" stroke="#000" stroke-width="2"/>
+                        </svg>
                     </div>
-                    <div id="agent-right" class="military-agent">
-                        <div class="agent-cap"></div>
-                        <div class="agent-tactical-visor"></div>
-                        <div class="agent-uniform-badge">PEAR-SOLDIER</div>
-                        <div class="agent-rifle"></div>
+                    <div id="agent-right" class="military-pear-agent">
+                        <svg width="130" height="180" viewBox="0 0 240 290">
+                            <path d="M120 45 C85 45, 80 98, 55 145 C30 192, 52 260, 120 260 C188 260, 210 192, 185 145 C160 98, 155 45, 120 45 Z" fill="#4d5c3b" stroke="#14110e" stroke-width="6"/>
+                            <path d="M85 55 L155 55 L165 42 L75 42 Z" fill="#26301d" stroke="#14110e" stroke-width="5"/>
+                            <rect x="70" y="52" width="100" height="8" rx="3" fill="#182012" stroke="#14110e" stroke-width="3"/>
+                            <rect x="90" y="115" width="60" height="22" rx="4" fill="#ff2222" stroke="#14110e" stroke-width="4"/>
+                            <line x1="100" y1="126" x2="140" y2="126" stroke="#fff" stroke-width="3"/>
+                            <line x1="105" y1="165" x2="135" y2="165" stroke="#14110e" stroke-width="5" stroke-linecap="round"/>
+                            <rect x="175" y="100" width="12" height="150" rx="3" fill="#1c1c1c" stroke="#000" stroke-width="3"/>
+                            <rect x="168" y="140" width="26" height="14" fill="#8b5a2b" stroke="#000" stroke-width="2"/>
+                        </svg>
                     </div>
                 </div>
 
@@ -508,16 +500,14 @@ function callPearration() {
         isCleaning = true; dialedNumber = ""; document.getElementById("phone-display").innerText = "";
         isShutterClosed = false; document.getElementById("shutter").classList.remove("closed");
         var al = document.getElementById("agents-layer"), aL = document.getElementById("agent-left"), aR = document.getElementById("agent-right"), ch = document.getElementById("pear-character");
-        al.style.display = "block"; setStatus("PEARRATION: Askeri tim intikal etti!");
+        al.style.display = "block"; setStatus("PEARRATION: Asker armut timi intikal etti!");
 
-        // Askerler pencerenin önüne yanaşır ve armudu yakalar
         setTimeout(function() { 
             aL.classList.add("active"); 
             aR.classList.add("active"); 
             playTone(280, 'square', 0.15, 0.15, 0);
         }, 600);
 
-        // Askerler armudu dışarı sürükleyip götürür
         setTimeout(function() { 
             ch.classList.add("pear-arrested");
             playTone(90, 'triangle', 0.3, 0.2, 0);
@@ -530,9 +520,9 @@ function callPearration() {
             ch.className = "";
             
             if (currentVisitor.isAnomaly) { 
-                score += 30; playTone(600, 'sine', 0.25, 0.15, 0); setStatus("PEARRATION: Anomali askerler tarafından etkisiz hale getirildi! (+30)"); 
+                score += 30; playTone(600, 'sine', 0.25, 0.15, 0); setStatus("PEARRATION: Anomali asker armutlar tarafından etkisiz hale getirildi! (+30)"); 
             } else { 
-                score -= 30; playTone(140, 'sawtooth', 0.3, 0.15, 0); setStatus("PEARRATION: Yanlış alarm! Masum vatandaş götürüldü (-30)"); 
+                score -= 30; playTone(140, 'sawtooth', 0.3, 0.15, 0); setStatus("PEARRATION: Yanlış alarm! Masum armut götürüldü (-30)"); 
             }
             updateScore(); 
             setTimeout(spawnVisitor, 1400);
