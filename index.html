@@ -120,9 +120,7 @@
         #shutter.closed { top: 0; }
         .shutter-badge { background: #d4a017; color: #111; padding: 8px 18px; font-weight: bold; border: 3px solid #111; font-size: 13px; }
 
-        /* Askeri Armut Timi Katmanı (Asker Şapkalı, Taktik Vizörlü, Silahlı Armutlar) */
         #agents-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 14; display: none; }
-        
         .military-pear-agent {
             position: absolute; bottom: -10px; width: 130px; height: 180px;
             transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
@@ -131,7 +129,7 @@
         #agent-left { left: -150px; }
         #agent-left.active { left: 45px; }
         #agent-right { right: -150px; }
-        #agent-right.active { right: 45px; transform: scaleX(-1); } /* Sağdaki askerin yönü sola dönük olsun */
+        #agent-right.active { right: 45px; transform: scaleX(-1); }
 
         #desk-wrapper { height: 38%; width: 100%; position: relative; z-index: 10; display: flex; flex-direction: column; align-items: center; }
         #desk-surface {
@@ -211,21 +209,15 @@
                 <div id="window-slot"></div>
                 <div id="speech-bubble"></div>
                 
-                <!-- Askeri Armut Timi (Asker Şapkalı, Vizörlü, Silahlı) -->
                 <div id="agents-layer">
                     <div id="agent-left" class="military-pear-agent">
                         <svg width="130" height="180" viewBox="0 0 240 290">
-                            <!-- Asker Armut Gövdesi (Haki/Askeri Yeşil) -->
                             <path d="M120 45 C85 45, 80 98, 55 145 C30 192, 52 260, 120 260 C188 260, 210 192, 185 145 C160 98, 155 45, 120 45 Z" fill="#4d5c3b" stroke="#14110e" stroke-width="6"/>
-                            <!-- Askeri Şapka / Kep -->
                             <path d="M85 55 L155 55 L165 42 L75 42 Z" fill="#26301d" stroke="#14110e" stroke-width="5"/>
                             <rect x="70" y="52" width="100" height="8" rx="3" fill="#182012" stroke="#14110e" stroke-width="3"/>
-                            <!-- Taktik Vizör (Kırmızı Işıklı) -->
                             <rect x="90" y="115" width="60" height="22" rx="4" fill="#ff2222" stroke="#14110e" stroke-width="4"/>
                             <line x1="100" y1="126" x2="140" y2="126" stroke="#fff" stroke-width="3"/>
-                            <!-- Ciddi Asker Ağzı -->
                             <line x1="105" y1="165" x2="135" y2="165" stroke="#14110e" stroke-width="5" stroke-linecap="round"/>
-                            <!-- Yanında Tüfek -->
                             <rect x="175" y="100" width="12" height="150" rx="3" fill="#1c1c1c" stroke="#000" stroke-width="3"/>
                             <rect x="168" y="140" width="26" height="14" fill="#8b5a2b" stroke="#000" stroke-width="2"/>
                         </svg>
@@ -286,7 +278,7 @@
                     <div class="rotary-hole" style="top: 22px; left: 16px;" onclick="dialKey('0')">0</div>
                     <div class="rotary-hole" style="top: 9px; left: 30px; background:#8f2424; color:#fff;" onclick="dialKey('C')">C</div>
                 </div>
-                <button class="call-action-btn" onclick="callPearration()">ARA (7327)</button>
+                <button class="call-action-btn" onclick="checkPhoneAction()">ARA</button>
             </div>
 
             <div id="center-desk">
@@ -320,7 +312,7 @@
 </div>
 
 <div id="modal-list" class="modal-overlay"><div class="modal-box"><h3>RESMİ ZİYARETÇİ LİSTESİ</h3><div id="visitor-list-box"></div><button onclick="closeModal('modal-list')" style="background:#2b2218; color:#d8ccb4; width:100%; margin-top:12px;">KAPAT</button></div></div>
-<div id="modal-guide" class="modal-overlay"><div class="modal-box"><h3>ACİL DURUM PROSEDÜRLERİ</h3><p><strong>1. Pearration Hattı:</strong> Şüpheli kopya gördüğünde kepengi indir, <strong>7327</strong> çevir ve ara.</p><p><strong>2. Anomali Tipleri:</strong> Yırtık ağız, kızıl göz, gövdede ısırık izi, eğri sap veya listeyle uyuşmayan gözlük/sakal.</p><button onclick="closeModal('modal-guide')" style="background:#2b2218; color:#d8ccb4; width:100%; margin-top:12px;">KAPAT</button></div></div>
+<div id="modal-guide" class="modal-overlay"><div class="modal-box"><h3>ACİL DURUM PROSEDÜRLERİ</h3><p><strong>1. Pearration Hattı (7327):</strong> Şüpheli kopya gördüğünde kepengi indir, 7327'yi ara ve ara butonuna bas.</p><p><strong>2. Gizli Kod (1453):</strong> Telefona 1453 yazıp ararsan o dedektif gizli misafir hemen kapıda belirir!</p><button onclick="closeModal('modal-guide')" style="background:#2b2218; color:#d8ccb4; width:100%; margin-top:12px;">KAPAT</button></div></div>
 <div id="modal-calendar" class="modal-overlay"><div class="modal-box" style="text-align:center;"><h3>ŞUBAT 1955</h3><p>Vardiya Günü: #04 | Durum: Normal</p><button onclick="closeModal('modal-calendar')" style="background:#2b2218; color:#d8ccb4; width:100%; margin-top:12px;">KAPAT</button></div></div>
 <div id="modal-archive" class="modal-overlay"><div class="modal-box"><h3>PERSONEL ARŞİV DOSYALARI</h3><p>Tüm giriş-çıkış kayıtları Pearration merkezine anlık olarak raporlanmaktadır.</p><button onclick="closeModal('modal-archive')" style="background:#2b2218; color:#d8ccb4; width:100%; margin-top:12px;">KAPAT</button></div></div>
 
@@ -408,6 +400,20 @@ function showSpeechBubble(txt) {
 }
 
 function getPearSVG(v, w, h) {
+    if (v.isDetective) {
+        // Dedektif / Gizli Proje Karakteri Tasarımı (Fötr şapkalı, trençkotlu dedektif armut)
+        return '<svg width="' + w + '" height="' + h + '" viewBox="0 0 240 290"><g transform="scale(' + v.scaleX + ', ' + v.scaleY + ')" transform-origin="120 160">' +
+            '<path d="M120 40 C80 40, 75 98, 48 145 C22 192, 48 260, 120 260 C192 260, 218 192, 192 145 C165 98, 160 40, 120 40 Z" fill="#5c5040" stroke="#14110e" stroke-width="6"/>' +
+            // Dedektif Fötr Şapkası
+            '<ellipse cx="120" cy="50" rx="65" ry="14" fill="#2b241c" stroke="#14110e" stroke-width="4"/>' +
+            '<path d="M90 50 L90 22 C90 12, 150 12, 150 22 L150 50 Z" fill="#2b241c" stroke="#14110e" stroke-width="4"/>' +
+            '<rect x="90" y="40" width="60" height="8" fill="#8f2424"/>' +
+            // Gözler ve Ciddi Yüz
+            '<circle cx="98" cy="135" r="8" fill="#14110e"/><circle cx="142" cy="135" r="8" fill="#14110e"/>' +
+            '<path d="M100" cy="168" d="M100 170 Q120 160 140 170" stroke="#14110e" stroke-width="5" fill="none"/>' +
+            '</g></svg>';
+    }
+
     var stem = v.crookedStem ? '<path d="M120 22 Q150 5 160 28" stroke="#26190e" stroke-width="10" fill="none" stroke-linecap="round"/>' : '<path d="M120 15 L120 42" stroke="#26190e" stroke-width="10" stroke-linecap="round"/>';
     var bite = v.bitten ? '<circle cx="188" cy="150" r="24" fill="#151c17"/><circle cx="195" cy="175" r="20" fill="#151c17"/>' : '';
     var eyeC = v.redEyes ? "#cc1414" : "#14110e";
@@ -418,7 +424,7 @@ function getPearSVG(v, w, h) {
     return '<svg width="' + w + '" height="' + h + '" viewBox="0 0 240 290"><g transform="scale(' + v.scaleX + ', ' + v.scaleY + ')" transform-origin="120 160">' + stem + '<path d="M120 40 C80 40, 75 98, 48 145 C22 192, 48 260, 120 260 C192 260, 218 192, 192 145 C165 98, 160 40, 120 40 Z" fill="' + v.color + '" stroke="#14110e" stroke-width="6"/>' + bite + beard + eyes + glasses + mouth + '</g></svg>';
 }
 
-function spawnVisitor() {
+function spawnVisitor(forcedDetective) {
     isCleaning = false; isShutterClosed = false;
     document.getElementById("speech-bubble").style.display = "none";
     document.getElementById("shutter").classList.remove("closed");
@@ -426,16 +432,37 @@ function spawnVisitor() {
     var ch = document.getElementById("pear-character"); ch.className = ""; void ch.offsetWidth; ch.classList.add("pear-enter");
     playTone(120, 'triangle', 0.08, 0.2, 0.1);
 
-    var anom = Math.random() < 0.2;
+    // %1 ihtimalle normalde gelebilir ya da 1453 ile kesin çağrılabilir
+    var isDet = forcedDetective || (Math.random() < 0.01);
+    var anom = isDet ? false : (Math.random() < 0.2);
     var b = visitors[Math.floor(Math.random() * visitors.length)];
-    currentVisitor = { name: b.name, id: b.id, type: b.type, glasses: b.glasses, beard: b.beard, lookText: b.lookText, purpose: b.purpose, color: b.color, scaleY: b.scaleY, scaleX: b.scaleX, dialogs: b.dialogs.slice(), isAnomaly: anom, bitten: false, crookedStem: false, redEyes: false, tornMouth: false };
+    
+    if (isDet) {
+        currentVisitor = {
+            name: "GİZLİ PROJE Temsilcisi",
+            id: "#1234",
+            type: "Dedektif",
+            glasses: false,
+            beard: false,
+            lookText: "Dedektif Şapkalı",
+            purpose: "Yeni Proje Geliyoooo...",
+            color: "#5c5040",
+            scaleY: 1.05,
+            scaleX: 1.0,
+            dialogs: ["1234'ü aradın... Yeni Proje Geliyoor!", "Sırrımızı saklayabilecek misin memur bey?"],
+            isAnomaly: false,
+            isDetective: true
+        };
+    } else {
+        currentVisitor = { name: b.name, id: b.id, type: b.type, glasses: b.glasses, beard: b.beard, lookText: b.lookText, purpose: b.purpose, color: b.color, scaleY: b.scaleY, scaleX: b.scaleX, dialogs: b.dialogs.slice(), isAnomaly: anom, isDetective: false, bitten: false, crookedStem: false, redEyes: false, tornMouth: false };
 
-    if (anom) {
-        var t = Math.floor(Math.random() * 4);
-        if (t === 0) { currentVisitor.bitten = true; currentVisitor.dialogs = ["Bahçede biraz düştüm...", "Isırık izi mi? Önemli değil."]; }
-        else if (t === 1) { if (Math.random() < 0.5) currentVisitor.glasses = !b.glasses; else currentVisitor.beard = !b.beard; currentVisitor.dialogs = ["Bugün böyle görünmek istedim."]; }
-        else if (t === 2) { currentVisitor.crookedStem = true; currentVisitor.dialogs = ["Rüzgardan sapım eğildi."]; }
-        else { currentVisitor.name = "Yabancı"; currentVisitor.id = "#666"; currentVisitor.tornMouth = true; currentVisitor.redEyes = true; currentVisitor.dialogs = ["Kapıyı aç... çabuk!"]; }
+        if (anom) {
+            var t = Math.floor(Math.random() * 4);
+            if (t === 0) { currentVisitor.bitten = true; currentVisitor.dialogs = ["Bahçede biraz düştüm...", "Isırık izi mi? Önemli değil."]; }
+            else if (t === 1) { if (Math.random() < 0.5) currentVisitor.glasses = !b.glasses; else currentVisitor.beard = !b.beard; currentVisitor.dialogs = ["Bugün böyle görünmek istedim."]; }
+            else if (t === 2) { currentVisitor.crookedStem = true; currentVisitor.dialogs = ["Rüzgardan sapım eğildi."]; }
+            else { currentVisitor.name = "Yabancı"; currentVisitor.id = "#666"; currentVisitor.tornMouth = true; currentVisitor.redEyes = true; currentVisitor.dialogs = ["Kapıyı aç... çabuk!"]; }
+        }
     }
 
     var idCard = document.getElementById("id-card");
@@ -450,7 +477,7 @@ function spawnVisitor() {
     document.getElementById("id-look").innerText = currentVisitor.lookText;
     document.getElementById("id-purpose").innerText = currentVisitor.purpose;
     ch.innerHTML = getPearSVG(currentVisitor, 250, 295);
-    setStatus("Kapıda biri var. Kimlik kartını yarıktan uzattı.");
+    setStatus(isDet ? "ÖZEL KOD 1453: Dedektif (Yeni Proje) kapıya geldi!" : "Kapıda biri var. Kimlik kartını yarıktan uzattı.");
 }
 
 function talkVisitor(t) {
@@ -478,7 +505,10 @@ function allowVisitor() {
             setTimeout(function() { document.getElementById("game-container").classList.remove("room-shake"); spawnVisitor(); }, 1900);
         } else {
             ent.classList.add("walk-inside-safe");
-            score += 20; playTone(523, 'sine', 0.2, 0.15, 0.3); setStatus("DOĞRU! " + currentVisitor.name + " içeri girdi. (+20)"); updateScore();
+            score += (currentVisitor.isDetective ? 50 : 20); 
+            playTone(523, 'sine', 0.2, 0.15, 0.3); 
+            setStatus(currentVisitor.isDetective ? "HARİKA! Dedektif (Yeni Proje) içeri girdi ve büyük bonus kazandırdın! (+50)" : "DOĞRU! " + currentVisitor.name + " içeri girdi. (+20)"); 
+            updateScore();
             setTimeout(spawnVisitor, 2200);
         }
     }, 350);
@@ -493,9 +523,19 @@ function toggleShutter() {
     else { s.classList.remove("closed"); setStatus("Kepenk açıldı."); }
 }
 
-function callPearration() {
+function checkPhoneAction() {
     if (isCleaning || !currentVisitor) return;
     initAudio();
+    
+    // 1453 arandığında kesinlikle dedektifi (Yeni Proje) çağır
+    if (dialedNumber === "1453") {
+        playTone(880, 'sine', 0.3, 0.2, 0);
+        dialedNumber = "";
+        document.getElementById("phone-display").innerText = "";
+        spawnVisitor(true); // Kesin dedektifi getir
+        return;
+    }
+
     if (dialedNumber === "7327") {
         isCleaning = true; dialedNumber = ""; document.getElementById("phone-display").innerText = "";
         isShutterClosed = false; document.getElementById("shutter").classList.remove("closed");
@@ -520,7 +560,9 @@ function callPearration() {
             ch.className = "";
             
             if (currentVisitor.isAnomaly) { 
-                score += 30; playTone(600, 'sine', 0.25, 0.15, 0); setStatus("PEARRATION: Anomali asker armutlar tarafından etkisiz hale getirildi! (+30)"); 
+                score += 30; playTone(600, 'sine', 0.25, 0.15, 0); setStatus("PEARRATION: Anomali etkisiz hale getirildi! (+30)"); 
+            } else if (currentVisitor.isDetective) {
+                score -= 40; playTone(140, 'sawtooth', 0.3, 0.15, 0); setStatus("PEARRATION: Gizli proje dedektifi yanlışlıkla götürüldü! (-40)");
             } else { 
                 score -= 30; playTone(140, 'sawtooth', 0.3, 0.15, 0); setStatus("PEARRATION: Yanlış alarm! Masum armut götürüldü (-30)"); 
             }
@@ -528,7 +570,7 @@ function callPearration() {
             setTimeout(spawnVisitor, 1400);
         }, 3200);
     } else {
-        playTone(150, 'sawtooth', 0.3, 0.1, 0); setStatus("Hatalı numara! Acil hat: 7327"); dialedNumber = ""; document.getElementById("phone-display").innerText = "";
+        playTone(150, 'sawtooth', 0.3, 0.1, 0); setStatus("Hatalı numara! Acil: 7327 | Gizli Proje Kodu: 1453"); dialedNumber = ""; document.getElementById("phone-display").innerText = "";
     }
 }
 
