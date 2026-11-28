@@ -204,13 +204,28 @@
         }
         .btn-group { display: flex; gap: 8px; width: 100%; }
         .talk-group { display: flex; gap: 6px; width: 100%; }
+        
+        /* Fare imleci yaklaşınca el simgesi çıkması ve hafif yukarı kalkması için hover efekti */
         button {
-            cursor: pointer; font-weight: bold; border: 2px solid #111; padding: 7px; font-size: 12px; transition: 0.1s;
+            cursor: pointer;
+            font-weight: bold;
+            border: 2px solid #111;
+            padding: 7px;
+            font-size: 12px;
+            transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
         }
-        button:active { transform: translateY(2px); }
-        #btn-allow { background: #388e3c; color: white; flex: 1; }
-        #btn-shutter { background: #d32f2f; color: white; flex: 1; }
-        .talk-btn { background: #283593; color: white; flex: 1; font-size: 11px; }
+        button:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.15);
+        }
+        button:active {
+            transform: translateY(1px);
+            box-shadow: none !important;
+        }
+
+        #btn-allow { background: #388e3c; color: white; flex: 1; box-shadow: 0 4px 0 #1e4620; }
+        #btn-shutter { background: #d32f2f; color: white; flex: 1; box-shadow: 0 4px 0 #6e1818; }
+        .talk-btn { background: #283593; color: white; flex: 1; font-size: 11px; box-shadow: 0 3px 0 #121844; }
 
         /* Telefon */
         #phone-box {
@@ -222,8 +237,8 @@
             text-align: center; font-weight: bold; font-size: 15px; letter-spacing: 3px; border: 2px solid #111; line-height: 20px;
         }
         .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; width: 100%; }
-        .keypad button { padding: 4px; background: #444; color: white; font-size: 12px; }
-        .keypad button.call-btn { background: #d4a017; color: #111; grid-column: span 2; }
+        .keypad button { padding: 4px; background: #444; color: white; font-size: 12px; box-shadow: 0 2px 0 #111; }
+        .keypad button.call-btn { background: #d4a017; color: #111; grid-column: span 2; box-shadow: 0 2px 0 #73550c; }
         #score-board {
             position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.8);
             padding: 5px 12px; border: 2px solid #39ff14; color: #39ff14; font-weight: bold; z-index: 20; font-size: 14px;
@@ -231,8 +246,13 @@
         }
         #sound-toggle {
             background: #222; color: #39ff14; border: 1px solid #39ff14; padding: 2px 6px; font-size: 11px; cursor: pointer;
+            transition: transform 0.15s ease, filter 0.15s ease;
         }
-        #home-guide-btn { background: #1976d2; color: white; width: 100%; margin-top: 5px; font-size: 11px; padding: 4px; }
+        #sound-toggle:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.2);
+        }
+        #home-guide-btn { background: #1976d2; color: white; width: 100%; margin-top: 5px; font-size: 11px; padding: 4px; box-shadow: 0 2px 0 #0d3b6e; }
 
         /* Ev Rehberi Modalı */
         #modal-guide {
@@ -290,7 +310,7 @@
                 ACİL HAT: 7327
             </div>
             <p style="font-size:9px; color:#b71c1c; font-weight:bold; margin-top:6px;">
-                UYARI: Nadiren görülen yırtık ağız, kızıl göz veya ısırık izlerine dikkat et!
+                UYARI: Listeyi kontrol et, aksesuarlara ve detaylara dikkat et!
             </p>
         </div>
 
@@ -318,7 +338,7 @@
         </div>
 
         <div id="controls">
-            <div id="status-screen">Kapıda biri var. Konuşarak veya kimliği inceleyerek kontrol et.</div>
+            <div id="status-screen">Kapıda biri var. Listeyi ve kimliği dikkatle incele.</div>
             <div class="talk-group">
                 <button class="talk-btn" onclick="talkVisitor(1)">"Neden geldin?"</button>
                 <button class="talk-btn" onclick="talkVisitor(2)">"Kimliğini doğrula!"</button>
@@ -493,12 +513,11 @@
 
         playKnockSound();
 
-        // Anomali oranı dengelendi (yaklaşık %30 şans)
-        const makeAnomaly = Math.random() < 0.30;
+        const makeAnomaly = Math.random() < 0.15;
         const base = legitimateVisitors[Math.floor(Math.random() * legitimateVisitors.length)];
 
-        const randScaleY = base.scaleY * (0.88 + Math.random() * 0.24);
-        const randScaleX = base.scaleX * (0.88 + Math.random() * 0.24);
+        const randScaleY = base.scaleY * (0.92 + Math.random() * 0.16);
+        const randScaleX = base.scaleX * (0.92 + Math.random() * 0.16);
         const colorVariants = ["#9ec447", "#8ab833", "#a8cc55", "#8fb835", "#b5c95b", "#95bd3e"];
         const uniqueColor = colorVariants[Math.floor(Math.random() * colorVariants.length)];
 
@@ -515,7 +534,7 @@
                 tornMouth: false
             };
         } else {
-            const anomalyType = Math.floor(Math.random() * 5);
+            const anomalyType = Math.floor(Math.random() * 4);
             currentVisitor = {
                 ...base,
                 color: uniqueColor,
@@ -542,10 +561,6 @@
                 currentVisitor.crookedStem = true;
                 currentVisitor.reason = "Sapı belirgin şekilde eğri!";
                 currentVisitor.dialogs = ["Rüzgardan sapım biraz eğildi.", "Kimliğim burada, sorun yok."];
-            } else if (anomalyType === 3) {
-                currentVisitor.redEyes = true;
-                currentVisitor.reason = "Kızıl gözlü tehlikeli anomali!";
-                currentVisitor.dialogs = ["Gözlerim biraz yoruldu...", "Hızlıca geçebilir miyim?"];
             } else {
                 currentVisitor.name = "Yabancı Armut";
                 currentVisitor.id = "#666";
@@ -563,7 +578,7 @@
         document.getElementById("id-purpose").innerText = currentVisitor.purpose;
         
         drawPear(currentVisitor);
-        setStatus("Kapıda biri var. Listeyi ve ayrıntıları incele.");
+        setStatus("Kapıda biri var. Listeyi ve kimliği dikkatle incele.");
     }
 
     function drawPear(v) {
@@ -639,7 +654,6 @@
         const charDiv = document.getElementById("pear-character");
 
         if (currentVisitor.isAnomaly) {
-            // Yanlışlıkla anomaliyi içeri alırsak üstümüze atlayıp içeri girsin!
             isCleaning = true;
             charDiv.classList.add("pear-jump-in");
             score -= 60;
@@ -709,7 +723,6 @@
 
             agentsLayer.style.display = "block";
             
-            // Askerlerin konuşma süreci
             setStatus("PEARRATION ASKERİ: 'Merkez dinlemede, hedef tespit edildi. Bölgeye intikal ediyoruz!'");
 
             setTimeout(() => {
