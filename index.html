@@ -59,7 +59,10 @@
             opacity: 0;
         }
         .pear-caught {
-            animation: shakeCaught 0.4s infinite;
+            animation: shakeCaught 0.3s infinite;
+        }
+        .pear-jump-in {
+            animation: jumpInDesk 0.6s ease-in forwards;
         }
 
         @keyframes walkIn {
@@ -70,9 +73,14 @@
             100% { transform: translateX(0) translateY(0); }
         }
         @keyframes shakeCaught {
-            0% { transform: rotate(-4deg) translateX(-4px); }
-            50% { transform: rotate(4deg) translateX(4px); }
-            100% { transform: rotate(-4deg) translateX(-4px); }
+            0% { transform: rotate(-5deg) translateX(-6px); }
+            50% { transform: rotate(5deg) translateX(6px); }
+            100% { transform: rotate(-5deg) translateX(-6px); }
+        }
+        @keyframes jumpInDesk {
+            0% { transform: scale(1) translateY(0); }
+            50% { transform: scale(1.4) translateY(-120px); }
+            100% { transform: scale(0.2) translateY(200px); opacity: 0; }
         }
 
         /* Pearration Ajanları Animasyonu */
@@ -345,9 +353,9 @@
     <div class="modal-content">
         <h3>EVDEKİ ACİL DURUM NOTLARI</h3>
         <p><strong>1. Pearration Hattı:</strong> Şüpheli bir armut gördüğünde kepengi indirip telefondan <strong>7327</strong> tuşla ve ara.</p>
-        <p><strong>2. %10 Nadir Anomali Detayları:</strong></p>
+        <p><strong>2. Anomali Detayları:</strong></p>
         <ul>
-            <li><strong>Yırtık Ağız / Kızıl Göz (%10 Şans):</strong> Çok nadir görülen sinsi anomali işaretleridir!</li>
+            <li><strong>Yırtık Ağız / Kızıl Göz:</strong> Tehlikeli anomali işaretleridir!</li>
             <li><strong>Isırık veya Yamuk Sap:</strong> Gövdesinde ısırık izi ya da eğri sap olanlar kopyadır.</li>
             <li><strong>Aksesuarlar:</strong> Listede gözlüklü/sakallı olanlar gerçek halleriyle gelmelidir.</li>
         </ul>
@@ -485,7 +493,8 @@
 
         playKnockSound();
 
-        const makeAnomaly = Math.random() < 0.5;
+        // Anomali oranı dengelendi (yaklaşık %30 şans)
+        const makeAnomaly = Math.random() < 0.30;
         const base = legitimateVisitors[Math.floor(Math.random() * legitimateVisitors.length)];
 
         const randScaleY = base.scaleY * (0.88 + Math.random() * 0.24);
@@ -531,31 +540,18 @@
                 currentVisitor.dialogs = ["Bugün böyle takılmak istedim.", "Listede ne yazdığı o kadar da önemli değil."];
             } else if (anomalyType === 2) {
                 currentVisitor.crookedStem = true;
-                if (Math.random() < 0.10) {
-                    currentVisitor.redEyes = true;
-                    currentVisitor.reason = "Sapı yamuk ve nadir görülen kızıl gözlere sahip bir anomali!";
-                    currentVisitor.dialogs = ["Hava karanlık olunca gözlerim kızarıyor...", "Sapım her zaman böyleydi."];
-                } else {
-                    currentVisitor.reason = "Sapı belirgin şekilde eğri!";
-                    currentVisitor.dialogs = ["Rüzgardan sapım biraz eğildi.", "Kimliğim burada, sorun yok."];
-                }
+                currentVisitor.reason = "Sapı belirgin şekilde eğri!";
+                currentVisitor.dialogs = ["Rüzgardan sapım biraz eğildi.", "Kimliğim burada, sorun yok."];
             } else if (anomalyType === 3) {
-                if (Math.random() < 0.10) {
-                    currentVisitor.tornMouth = true;
-                    currentVisitor.redEyes = true;
-                    currentVisitor.reason = "Nadir görülen yırtık ağız ve kızıl gözlü tehlikeli anomali!";
-                    currentVisitor.dialogs = ["Gülümsemeyi çok seviyorum... Hehehe...", "Bir sorun mu var memur bey?"];
-                } else {
-                    currentVisitor.bitten = true;
-                    currentVisitor.reason = "Gövdesi deforme olmuş bir kopya!";
-                    currentVisitor.dialogs = ["Yol uzun sürdü, yoruldum.", "Hızlıca geçebilir miyim?"];
-                }
+                currentVisitor.redEyes = true;
+                currentVisitor.reason = "Kızıl gözlü tehlikeli anomali!";
+                currentVisitor.dialogs = ["Gözlerim biraz yoruldu...", "Hızlıca geçebilir miyim?"];
             } else {
                 currentVisitor.name = "Yabancı Armut";
                 currentVisitor.id = "#666";
-                currentVisitor.tornMouth = (Math.random() < 0.10);
+                currentVisitor.tornMouth = true;
                 currentVisitor.redEyes = true;
-                currentVisitor.reason = "Bu isim 10 kişilik listede yok!";
+                currentVisitor.reason = "Bu isim 10 kişilik listede yok ve yırtık ağızlı!";
                 currentVisitor.dialogs = ["Beni içeri al... çabuk ol...", "Kapıyı açmazsan kötü olur."];
             }
         }
@@ -641,19 +637,28 @@
         }
 
         const charDiv = document.getElementById("pear-character");
-        charDiv.classList.add("pear-allowed");
 
         if (currentVisitor.isAnomaly) {
-            score -= 50;
+            // Yanlışlıkla anomaliyi içeri alırsak üstümüze atlayıp içeri girsin!
+            isCleaning = true;
+            charDiv.classList.add("pear-jump-in");
+            score -= 60;
             playResultSound(false);
-            setStatus("HATA! İçeri SAHTE ARMUT aldın! (" + currentVisitor.reason + ")");
+            setStatus("EYVAH! Sahte armut içeri atladı ve üssü ele geçirdi! (-60 Puan)");
+            updateScore();
+            setTimeout(() => {
+                charDiv.className = "";
+                isCleaning = false;
+                spawnVisitor();
+            }, 2000);
         } else {
+            charDiv.classList.add("pear-allowed");
             score += 20;
             playResultSound(true);
             setStatus("DOĞRU! Gerçek ziyaretçi içeri geçti.");
+            updateScore();
+            setTimeout(spawnVisitor, 1800);
         }
-        updateScore();
-        setTimeout(spawnVisitor, 1800);
     }
 
     function toggleShutter() {
@@ -703,19 +708,22 @@
             const pearChar = document.getElementById("pear-character");
 
             agentsLayer.style.display = "block";
-            setStatus("PEARRATION EKİBİ GELDİ! Hedef etkisiz hale getiriliyor...");
+            
+            // Askerlerin konuşma süreci
+            setStatus("PEARRATION ASKERİ: 'Merkez dinlemede, hedef tespit edildi. Bölgeye intikal ediyoruz!'");
 
             setTimeout(() => {
                 agentL.classList.add("active");
                 agentR.classList.add("active");
                 pearChar.classList.add("pear-caught");
-            }, 100);
+                setStatus("PEARRATION ASKERLERİ: 'Hedef çembere alındı, etkisiz hale getiriliyor!'");
+            }, 1200);
 
             setTimeout(() => {
                 agentL.classList.remove("active");
                 agentR.classList.remove("active");
                 pearChar.classList.add("pear-allowed");
-            }, 2200);
+            }, 2800);
 
             setTimeout(() => {
                 agentsLayer.style.display = "none";
@@ -724,11 +732,11 @@
                 if (currentVisitor.isAnomaly) {
                     score += 30;
                     playResultSound(true);
-                    setStatus("PEARRATION: Anomali başarıyla temizlendi! (+30 Puan)");
+                    setStatus("PEARRATION: Anomali başarıyla imha edildi! (+30 Puan)");
                 } else {
                     score -= 30;
                     playResultSound(false);
-                    setStatus("PEARRATION: Yanlış alarm! Masum birini yakalattın (-30 Puan)");
+                    setStatus("PEARRATION: Yanlış alarm! Masum birini temizlediniz (-30 Puan)");
                 }
                 updateScore();
                 
@@ -736,7 +744,7 @@
                     isCleaning = false;
                     spawnVisitor();
                 }, 1800);
-            }, 3000);
+            }, 3600);
 
         } else {
             playTone(150, 'sawtooth', 0.3, 0.1);
