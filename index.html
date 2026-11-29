@@ -184,7 +184,7 @@
         #project-close-btn { margin-top: 20px; background: #d4a017; color: #111; padding: 10px 25px; font-weight: bold; border: 2px solid #fff; cursor: pointer; font-size: 14px; }
 
         .modal-overlay { position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.85); z-index: 40; display: none; justify-content: center; align-items: center; }
-        .modal-box { background: #d8ccb4; color: #1c1712; width: 520px; max-height: 85vh; padding: 20px; border: 4px solid #1c1712; border-radius: 8px; overflow-y: auto; }
+        .modal-box { background: #d8ccb4; color: #1c1712; width: 540px; max-height: 85vh; padding: 20px; border: 4px solid #1c1712; border-radius: 8px; overflow-y: auto; }
         .modal-box h3 { background: #2b2218; color: #d8ccb4; margin: -20px -20px 14px -20px; padding: 12px; text-align: center; }
         .visitor-item, .apartment-item { border-bottom: 1px dashed #7d6d5b; padding: 8px 0; font-size: 12px; }
     </style>
@@ -204,7 +204,6 @@
     <div id="top-room">
         <div id="left-wall-props">
             <div class="taped-paper" onclick="openModal('modal-calendar')"><strong>ŞUBAT 1955</strong><br><br><span>Vardiya Takvimi</span></div>
-            <!-- Duvara Daire Numaraları Notu Eklendi -->
             <div class="taped-paper" onclick="openModal('modal-apartments')" style="background:#d4c8b0; color:#140f0a; font-weight:bold;">APARTMAN<br>DAİRELERİ</div>
             <div class="taped-paper note-paper">ACİL HAT<br><br><strong>7327</strong></div>
         </div>
@@ -324,7 +323,6 @@
 
 <div id="modal-list" class="modal-overlay"><div class="modal-box"><h3>RESMİ ZİYARETÇİ LİSTESİ</h3><div id="visitor-list-box"></div><button onclick="closeModal('modal-list')" style="background:#2b2218; color:#d8ccb4; width:100%; margin-top:12px;">KAPAT</button></div></div>
 
-<!-- Daireler Rehberi Modalı -->
 <div id="modal-apartments" class="modal-overlay">
     <div class="modal-box">
         <h3>APARTMAN DAİRE REHBERİ</h3>
@@ -334,14 +332,21 @@
     </div>
 </div>
 
-<div id="modal-guide" class="modal-overlay"><div class="modal-box"><h3>ACİL DURUM PROSEDÜRLERİ</h3><p><strong>1. Pearration Hattı:</strong> Şüpheli kopya gördüğünde kepengi indir, 7327'yi ara ve ara butonuna bas.</p><button onclick="closeModal('modal-guide')" style="background:#2b2218; color:#d8ccb4; width:100%; margin-top:12px;">KAPAT</button></div></div>
+<div id="modal-guide" class="modal-overlay">
+    <div class="modal-box">
+        <h3>ACİL DURUM PROSEDÜRLERİ</h3>
+        <p><strong>1. Pearration Hattı:</strong> Şüpheli kopya gördüğünde kepengi indir, 7327'yi ara ve ARA butonuna bas.</p>
+        <p><strong>2. Görünüş Anomalileri:</strong> Isırık izi, eğri sap, kırmızı göz, yırtık ağız veya gözlüklü/sakallı bilgisinin uyuşmaması.</p>
+        <p><strong>3. Kimlik & Belge Anomalileri:</strong> Dış görünüşü normal olsa bile <em>Ziyaretçi Listesi</em> ile uyuşmayan <strong>ID numarası</strong>, <strong>uydurma isim</strong> veya <strong>yanlış armut türü/memleketi</strong> taşıyanlar kesinlikle kopyadır!</p>
+        <button onclick="closeModal('modal-guide')" style="background:#2b2218; color:#d8ccb4; width:100%; margin-top:12px;">KAPAT</button>
+    </div>
+</div>
 <div id="modal-calendar" class="modal-overlay"><div class="modal-box" style="text-align:center;"><h3>ŞUBAT 1955</h3><p>Vardiya Günü: #04 | Durum: Normal</p><button onclick="closeModal('modal-calendar')" style="background:#2b2218; color:#d8ccb4; width:100%; margin-top:12px;">KAPAT</button></div></div>
 <div id="modal-archive" class="modal-overlay"><div class="modal-box"><h3>PERSONEL ARŞİV DOSYALARI</h3><p>Tüm giriş-çıkış kayıtları Pearration merkezine anlık olarak raporlanmaktadır.</p><button onclick="closeModal('modal-archive')" style="background:#2b2218; color:#d8ccb4; width:100%; margin-top:12px;">KAPAT</button></div></div>
 
 <script>
 var audioCtx = null, soundEnabled = true, bgmStarted = false, dialedNumber = "", currentVisitor = null, score = 0, isShutterClosed = false, isCleaning = false, bubbleTimeout = null;
 
-// Daire Veritabanı ve Evde Olup Olmama Durumları
 var apartments = {
     "101": { resident: "Bay Armut (Bahçe Katı)", atHome: true, message: "Evet memur bey, evdeyim. Akşam çayını bekliyorum." },
     "102": { resident: "Yeşil Hanım", atHome: false, message: "Şu an evde yokum, manav denetimindeyim!" },
@@ -365,6 +370,11 @@ var visitors = [
     { name: "Mühendis Sap", id: "#901", type: "Akça", glasses: true, beard: false, lookText: "Gözlüklü", purpose: "Tesisat tamiri.", color: "#7f9e32", scaleY: 1.05, scaleX: 0.95, dialogs: ["Üst katta su sızıntısı varmış.", "Alet çantam yanımda."] },
     { name: "Kaptan Pyrus", id: "#950", type: "Mustafa", glasses: false, beard: true, lookText: "Sakallı", purpose: "Gece nöbeti.", color: "#8ba83e", scaleY: 1.0, scaleX: 1.0, dialogs: ["Nöbeti devralmaya geldim.", "İyi akşamlar memur bey."] }
 ];
+
+// Sahte isimler, ID'ler ve türler havuzu (Belge Anomalileri için)
+var fakeNames = ["Bay Elma", "Klon Pyrus", "Sahte Sap", "Gölge Armut", "Bay Ayva", "Çürük Çekirdek", "Bilinmeyen Tür"];
+var fakeIDs = ["#000", "#404", "#999", "#131", "#777", "#616", "#888"];
+var fakeTypes = ["Çürük", "Plastik", "Bilinmiyor", "İthal Elma", "Klon", "Yapay", "Gölge"];
 
 function initAudio() {
     try {
@@ -424,7 +434,7 @@ function renderVisitorList() {
     var box = document.getElementById("visitor-list-box");
     if (!box) return;
     box.innerHTML = visitors.map(function(v) {
-        return '<div class="visitor-item"><strong>' + v.name + '</strong> (' + v.id + ') | ' + v.lookText + ' | ' + v.purpose + '</div>';
+        return '<div class="visitor-item"><strong>' + v.name + '</strong> (' + v.id + ') | Tür: <em>' + v.type + '</em> | ' + v.lookText + ' | ' + v.purpose + '</div>';
     }).join('');
 }
 
@@ -475,7 +485,8 @@ function spawnVisitor(forcedDetective) {
     playTone(120, 'triangle', 0.08, 0.2, 0.1);
 
     var isDet = forcedDetective || (Math.random() < 0.01);
-    var anom = isDet ? false : (Math.random() < 0.2);
+    // %35 ihtimalle anomali gelsin ki hem fiziksel hem kimlik sahteciliklerini bolca deneyimleyebil
+    var anom = isDet ? false : (Math.random() < 0.35);
     var b = visitors[Math.floor(Math.random() * visitors.length)];
     
     if (isDet) {
@@ -495,14 +506,67 @@ function spawnVisitor(forcedDetective) {
             isDetective: true
         };
     } else {
-        currentVisitor = { name: b.name, id: b.id, type: b.type, glasses: b.glasses, beard: b.beard, lookText: b.lookText, purpose: b.purpose, color: b.color, scaleY: b.scaleY, scaleX: b.scaleX, dialogs: b.dialogs.slice(), isAnomaly: anom, isDetective: false, bitten: false, crookedStem: false, redEyes: false, tornMouth: false };
+        currentVisitor = { 
+            name: b.name, 
+            id: b.id, 
+            type: b.type, 
+            glasses: b.glasses, 
+            beard: b.beard, 
+            lookText: b.lookText, 
+            purpose: b.purpose, 
+            color: b.color, 
+            scaleY: b.scaleY, 
+            scaleX: b.scaleX, 
+            dialogs: b.dialogs.slice(), 
+            isAnomaly: anom, 
+            isDetective: false, 
+            bitten: false, 
+            crookedStem: false, 
+            redEyes: false, 
+            tornMouth: false 
+        };
 
         if (anom) {
-            var t = Math.floor(Math.random() * 4);
-            if (t === 0) { currentVisitor.bitten = true; currentVisitor.dialogs = ["Bahçede biraz düştüm...", "Isırık izi mi? Önemli değil."]; }
-            else if (t === 1) { if (Math.random() < 0.5) currentVisitor.glasses = !b.glasses; else currentVisitor.beard = !b.beard; currentVisitor.dialogs = ["Bugün böyle görünmek istedim."]; }
-            else if (t === 2) { currentVisitor.crookedStem = true; currentVisitor.dialogs = ["Rüzgardan sapım eğildi."]; }
-            else { currentVisitor.name = "Yabancı"; currentVisitor.id = "#666"; currentVisitor.tornMouth = true; currentVisitor.redEyes = true; currentVisitor.dialogs = ["Kapıyı aç... çabuk!"]; }
+            // 7 farklı anomali türü (Fiziksel + Kimlik Bilgisi Sahtecilikleri)
+            var t = Math.floor(Math.random() * 7);
+            if (t === 0) { 
+                // Fiziksel: Isırık izi
+                currentVisitor.bitten = true; 
+                currentVisitor.dialogs = ["Bahçede biraz düştüm...", "Isırık izi mi? Önemli değil."]; 
+            }
+            else if (t === 1) { 
+                // Fiziksel/Kart Uyuşmazlığı: Gözlük veya Sakal değişimi
+                if (Math.random() < 0.5) currentVisitor.glasses = !b.glasses; else currentVisitor.beard = !b.beard; 
+                currentVisitor.dialogs = ["Bugün biraz farklı görünmek istedim.", "Fotoğrafım eski kalmış olabilir."]; 
+            }
+            else if (t === 2) { 
+                // Fiziksel: Eğri sap
+                currentVisitor.crookedStem = true; 
+                currentVisitor.dialogs = ["Rüzgardan sapım eğildi.", "Normalim ben, kapıyı aç."]; 
+            }
+            else if (t === 3) { 
+                // Fiziksel + Sahte: Yabancı / Kırmızı Göz
+                currentVisitor.name = "Yabancı"; currentVisitor.id = "#666"; currentVisitor.tornMouth = true; currentVisitor.redEyes = true; 
+                currentVisitor.dialogs = ["Kapıyı aç... çabuk!", "Beklemekten hiç hoşlanmam."]; 
+            }
+            else if (t === 4) {
+                // YENİ: Dış görünüş normal ama ID NUMARASI sahte!
+                var wrongID = fakeIDs[Math.floor(Math.random() * fakeIDs.length)];
+                currentVisitor.id = wrongID;
+                currentVisitor.dialogs = ["Numaramı yeni güncellediler memur bey.", "Listede küçük bir yazım hatası olmuş."];
+            }
+            else if (t === 5) {
+                // YENİ: Dış görünüş normal ama İSİM listede yok (uydurma isim)!
+                var wrongName = fakeNames[Math.floor(Math.random() * fakeNames.length)];
+                currentVisitor.name = wrongName;
+                currentVisitor.dialogs = ["İsmim " + wrongName + ", yeni kayıt yaptırdım.", "Listeye henüz eklenmemiş olabilirim."];
+            }
+            else if (t === 6) {
+                // YENİ: Dış görünüş normal ama TÜRÜ / MEMLEKETİ farklı!
+                var wrongType = fakeTypes[Math.floor(Math.random() * fakeTypes.length)];
+                currentVisitor.type = wrongType;
+                currentVisitor.dialogs = ["Aslen " + wrongType + " bahçelerinden geliyorum.", "Türüm biraz nadir bulunur."];
+            }
         }
     }
 
@@ -542,7 +606,7 @@ function allowVisitor() {
         if (currentVisitor.isAnomaly) {
             ent.classList.add("walk-inside-attack");
             setTimeout(function() { document.getElementById("game-container").classList.add("room-shake"); playTone(110, 'sawtooth', 0.5, 0.2, 0); }, 550);
-            score -= 60; setStatus("EYVAH! Sahte armut içeri girip kulübeyi bastı! (-60)"); updateScore();
+            score -= 60; setStatus("EYVAH! Sahte kopya içeri girip kulübeyi bastı! (-60)"); updateScore();
             setTimeout(function() { document.getElementById("game-container").classList.remove("room-shake"); spawnVisitor(); }, 1900);
         } else {
             ent.classList.add("walk-inside-safe");
@@ -627,7 +691,7 @@ function checkPhoneAction() {
 
     // Hatalı numara
     playTone(150, 'sawtooth', 0.3, 0.1, 0); 
-    setStatus("Hatalı numara! Daire no, 1234 veya 7327 tuşlayın."); 
+    setStatus("Hatalı numara! Daire no veya 7327 tuşlayın."); 
     dialedNumber = ""; 
     document.getElementById("phone-display").innerText = "";
 }
