@@ -10,12 +10,12 @@
         
         #game-container {
             width: 100vw; height: 100vh;
-            background: radial-gradient(ellipse at 50% 38%, #3c2636 0%, #241520 55%, #11090f 100%);
+            background: radial-gradient(ellipse at 50% 38%, #4a2c3d 0%, #2b1624 55%, #140911 100%);
             position: relative; display: flex; flex-direction: column; justify-content: space-between; perspective: 1100px;
         }
         #wall-texture {
             position: absolute; top: 0; left: 0; width: 100%; height: 78%;
-            background-image: repeating-linear-gradient(90deg, rgba(0,0,0,0.12) 0px, rgba(0,0,0,0.12) 2px, transparent 2px, transparent 90px);
+            background-image: repeating-linear-gradient(90deg, rgba(0,0,0,0.15) 0px, rgba(0,0,0,0.15) 2px, transparent 2px, transparent 90px);
             pointer-events: none; z-index: 1;
         }
         #room-floor {
@@ -52,32 +52,51 @@
 
         #top-room { height: 62%; position: relative; display: flex; justify-content: center; align-items: center; padding-top: 15px; z-index: 5; }
         
-        #left-wall-props { position: absolute; left: 5%; top: 12%; display: flex; flex-direction: column; gap: 16px; z-index: 6; transform: rotateY(10deg); }
+        /* Sol Duvar Detayları (Görseldeki gibi Takvim ve Havalandırma) */
+        #left-wall-props { position: absolute; left: 4%; top: 10%; display: flex; flex-direction: column; gap: 14px; z-index: 6; transform: rotateY(10deg); }
+        
+        .pause-box {
+            background: #d4a017; color: #111; font-weight: bold; width: 115px; padding: 6px; border: 3px solid #111;
+            font-size: 13px; text-align: center; box-shadow: 3px 3px 0 rgba(0,0,0,0.6); display: flex; justify-content: space-between; align-items: center;
+        }
+        .vent-grill {
+            width: 110px; height: 35px; background: #181412; border: 3px solid #382c24;
+            background-image: repeating-linear-gradient(0deg, #181412, #181412 4px, #2c221c 4px, #2c221c 7px);
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.9);
+        }
+
+        .calendar-card {
+            background: #e8e3cc; color: #221a12; width: 130px; padding: 8px;
+            border: 2px solid #5a4e3d; box-shadow: 4px 6px 12px rgba(0,0,0,0.7); font-size: 10px; text-align: center;
+        }
+        .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; margin-top: 6px; font-size: 8px; text-align: center; }
+        .calendar-grid span { background: #dcd6bc; padding: 2px 0; }
+        .calendar-grid span.crossed { color: #a61c1c; text-decoration: line-through; font-weight: bold; }
+
         .taped-paper {
-            background: #e8e3cc; color: #221a12; width: 140px; padding: 12px 10px;
+            background: #e8e3cc; color: #221a12; width: 130px; padding: 10px 8px;
             border: 1px solid #c8be9d; box-shadow: 4px 6px 12px rgba(0,0,0,0.7);
-            font-size: 11px; text-align: center; position: relative; cursor: pointer; transition: transform 0.15s;
+            font-size: 10px; text-align: center; position: relative; cursor: pointer; transition: transform 0.15s;
         }
         .taped-paper:hover { transform: scale(1.05); }
         .taped-paper::before {
-            content: ''; position: absolute; top: -8px; left: 50%; transform: translateX(-50%) rotate(-2deg);
-            width: 45px; height: 16px; background: rgba(230, 215, 160, 0.65); border: 1px solid rgba(160, 140, 90, 0.4);
-            box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+            content: ''; position: absolute; top: -7px; left: 50%; transform: translateX(-50%) rotate(-2deg);
+            width: 40px; height: 14px; background: rgba(230, 215, 160, 0.65); border: 1px solid rgba(160, 140, 90, 0.4);
         }
-        .note-paper { background: #f7f1d5; color: #a61c1c; font-weight: bold; transform: rotate(-3deg); }
-        .note-paper::before { transform: translateX(-50%) rotate(3deg); width: 40px; }
+        .note-paper { background: #f7f1d5; color: #a61c1c; font-weight: bold; }
 
-        #right-wall-folders { position: absolute; right: 4%; top: 12%; display: flex; flex-direction: column; gap: 16px; z-index: 6; transform: rotateY(-10deg); }
-        .folder-file {
-            position: relative; background: #d9a726; color: #1a130b; width: 195px; height: 54px; padding: 8px 12px;
+        /* Sağ Duvar Klasörleri (1º Floor, 2º Floor, 3º Floor) */
+        #right-wall-folders { position: absolute; right: 3%; top: 10%; display: flex; flex-direction: column; gap: 14px; z-index: 6; transform: rotateY(-10deg); }
+        .floor-folder {
+            position: relative; background: #d9a726; color: #1a130b; width: 175px; height: 50px; padding: 8px 12px;
             border: 3px solid #140f0a; border-radius: 0 6px 6px 6px; font-weight: bold; font-size: 13px; cursor: pointer;
-            box-shadow: -7px 9px 14px rgba(0,0,0,0.8); transition: transform 0.15s, background 0.15s; display: flex; align-items: center; gap: 10px;
+            box-shadow: -7px 9px 14px rgba(0,0,0,0.8); transition: transform 0.15s, background 0.15s; display: flex; align-items: center; justify-content: space-between;
         }
-        .folder-file::before {
-            content: ''; position: absolute; top: -11px; left: -3px; width: 68px; height: 11px;
+        .floor-folder::before {
+            content: ''; position: absolute; top: -11px; left: -3px; width: 55px; height: 11px;
             background: #c4931b; border: 3px solid #140f0a; border-bottom: none; border-radius: 5px 5px 0 0;
         }
-        .folder-file:hover { transform: translateX(-10px) scale(1.03); background: #f2be35; }
+        .floor-folder:hover { transform: translateX(-10px) scale(1.03); background: #f2be35; }
 
         #window-casing { padding: 14px; background: linear-gradient(145deg, #2b2623 0%, #14110f 100%); border: 5px solid #080706; border-radius: 12px; box-shadow: 0 18px 35px rgba(0,0,0,0.9); }
         #window-frame {
@@ -202,10 +221,18 @@
     </div>
 
     <div id="top-room">
+        <!-- Sol Duvar: Pause, Havalandırma ve FEB 1955 Takvimi -->
         <div id="left-wall-props">
-            <div class="taped-paper" onclick="openModal('modal-calendar')"><strong>ŞUBAT 1955</strong><br><br><span>Vardiya Takvimi</span></div>
-            <div class="taped-paper" onclick="openModal('modal-apartments')" style="background:#d4c8b0; color:#140f0a; font-weight:bold;">APARTMAN<br>DAİRELERİ</div>
-            <div class="taped-paper note-paper">ACİL HAT<br><br><strong>7327</strong></div>
+            <div class="pause-box"><span>PAUSE</span><span>⏸</span></div>
+            <div class="vent-grill"></div>
+            <div class="calendar-card">
+                <strong>FEB 1955</strong>
+                <div class="calendar-grid">
+                    <span>1</span><span class="crossed">2</span><span class="crossed">3</span><span class="crossed">4</span><span>5</span><span>6</span><span>7</span>
+                    <span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span>
+                </div>
+            </div>
+            <div class="taped-paper note-paper">ACİL HAT<br><strong>7327</strong></div>
         </div>
 
         <div id="window-casing">
@@ -249,18 +276,19 @@
             </div>
         </div>
 
+        <!-- Sağ Duvar: Kat Klasörleri (1º Floor, 2º Floor, 3º Floor) ve Ziyaretçi Listesi -->
         <div id="right-wall-folders">
-            <div class="folder-file" onclick="openModal('modal-list')">
-                <svg width="26" height="30" viewBox="0 0 100 115"><path d="M50 5 L50 18" stroke="#ff3333" stroke-width="10" stroke-linecap="round"/><path d="M50 18 C32 18, 30 42, 18 62 C7 82, 18 110, 50 110 C82 110, 93 82, 82 62 C70 42, 68 18, 50 18 Z" fill="#ff3333"/><path d="M58 55 A12 12 0 1 0 46 67 L72 93 M52 73 L78 99" stroke="#ffffff" stroke-width="8" fill="none" stroke-linecap="round"/></svg>
-                <span>Ziyaretçi Listesi</span>
+            <div class="floor-folder" onclick="openModal('modal-apartments')">
+                <span>1º Floor (101-102)</span><span>📂</span>
             </div>
-            <div class="folder-file" onclick="openModal('modal-guide')">
-                <svg width="26" height="30" viewBox="0 0 100 115"><path d="M50 5 L50 18" stroke="#ff3333" stroke-width="10" stroke-linecap="round"/><path d="M50 18 C32 18, 30 42, 18 62 C7 82, 18 110, 50 110 C82 110, 93 82, 82 62 C70 42, 68 18, 50 18 Z" fill="#ff3333"/><path d="M58 55 A12 12 0 1 0 46 67 L72 93 M52 73 L78 99" stroke="#ffffff" stroke-width="8" fill="none" stroke-linecap="round"/></svg>
-                <span>Acil Kurallar</span>
+            <div class="floor-folder" onclick="openModal('modal-apartments')">
+                <span>2º Floor (201-202)</span><span>📂</span>
             </div>
-            <div class="folder-file" onclick="openModal('modal-archive')">
-                <svg width="26" height="30" viewBox="0 0 100 115"><path d="M50 5 L50 18" stroke="#ff3333" stroke-width="10" stroke-linecap="round"/><path d="M50 18 C32 18, 30 42, 18 62 C7 82, 18 110, 50 110 C82 110, 93 82, 82 62 C70 42, 68 18, 50 18 Z" fill="#ff3333"/><path d="M58 55 A12 12 0 1 0 46 67 L72 93 M52 73 L78 99" stroke="#ffffff" stroke-width="8" fill="none" stroke-linecap="round"/></svg>
-                <span>Personel Arşivi</span>
+            <div class="floor-folder" onclick="openModal('modal-apartments')">
+                <span>3º Floor (301-302)</span><span>📂</span>
+            </div>
+            <div class="floor-folder" onclick="openModal('modal-list')" style="background:#e8dec5;">
+                <span>Ziyaretçi Listesi</span><span>📋</span>
             </div>
         </div>
     </div>
@@ -336,65 +364,22 @@
     <div class="modal-box">
         <h3>ACİL DURUM PROSEDÜRLERİ</h3>
         <p><strong>1. Pearration Hattı (7327):</strong> Şüpheli kopya gördüğünde kepengi indir, 7327'yi ara ve ARA butonuna bas.</p>
-        <p><strong>2. Daire Kontrolü:</strong> Kapıdakinin dairesini ara. İçerideki kişi <em>"Şu an evde"</em> derse kapıdaki kesinlikle kopyadır! <em>"Dışarıda / size doğru geliyordu"</em> derse gerçektir.</p>
+        <p><strong>2. Daire Kontrolü:</strong> Kapıdakinin dairesini ara. İçerideki kişi <em>"Şu an evde"</em> derse kapıdaki kesinlikle kopyadır!</p>
         <button onclick="closeModal('modal-guide')" style="background:#2b2218; color:#d8ccb4; width:100%; margin-top:12px;">KAPAT</button>
     </div>
 </div>
-<div id="modal-calendar" class="modal-overlay"><div class="modal-box" style="text-align:center;"><h3>ŞUBAT 1955</h3><p>Vardiya Günü: #04 | Durum: Normal</p><button onclick="closeModal('modal-calendar')" style="background:#2b2218; color:#d8ccb4; width:100%; margin-top:12px;">KAPAT</button></div></div>
 <div id="modal-archive" class="modal-overlay"><div class="modal-box"><h3>PERSONEL ARŞİV DOSYALARI</h3><p>Tüm giriş-çıkış kayıtları Pearration merkezine anlık olarak raporlanmaktadır.</p><button onclick="closeModal('modal-archive')" style="background:#2b2218; color:#d8ccb4; width:100%; margin-top:12px;">KAPAT</button></div></div>
 
 <script>
 var audioCtx = null, soundEnabled = true, bgmStarted = false, dialedNumber = "", currentVisitor = null, score = 0, isShutterClosed = false, isCleaning = false, bubbleTimeout = null;
 
 var apartments = {
-    "101": { 
-        resident: "Bay Armut", 
-        caller: "Eşi Çıtır Hanım", 
-        homeMsg: "Buyurun memur bey, ben eşiyim. Bay Armut şu an içeride uyuyor, evde!",
-        awayMsg: "Az önce evden çıktı memur bey, kulübeye doğru geliyordu."
-    },
-    "102": { 
-        resident: "Yeşil Hanım", 
-        caller: "Kızı Filiz", 
-        homeMsg: "Annem şu an mutfakta yemek yapıyor, evde!",
-        awayMsg: "Annem biraz önce evden ayrıldı, manav denetimine gitti."
-    },
-    "201": { 
-        resident: "Prof. Pyrus", 
-        caller: "Asistanı", 
-        homeMsg: "Hocam şu an içerideki odasında deney yapıyor, evden hiç çıkmadı!",
-        awayMsg: "Profesör dosyalarını alıp az önce evden çıktı, size geliyordu."
-    },
-    "202": { 
-        resident: "Taze Reis", 
-        caller: "Ev Arkadaşı", 
-        homeMsg: "Taze Reis içeride televizyon izliyor, evde!",
-        awayMsg: "Sabah erkenden devriyeye çıktı, şu an dışarıda."
-    },
-    "301": { 
-        resident: "Dede Armut", 
-        caller: "Torunu", 
-        homeMsg: "Dedem içeride koltuğunda uyukluyor memur bey, evde!",
-        awayMsg: "Dedem maaş işleri için az önce dışarı çıktı."
-    },
-    "302": { 
-        resident: "Genç Filiz", 
-        caller: "Ablası", 
-        homeMsg: "Kardeşim içeride ders çalışıyor, evde!",
-        awayMsg: "Staj eğitimi için biraz önce evden çıktı."
-    },
-    "401": { 
-        resident: "Usta Manav", 
-        caller: "Çırağı", 
-        homeMsg: "Usta içeride hesap defterlerini kontrol ediyor, evde!",
-        awayMsg: "Kasaları teslim etmek için az önce yola çıktı."
-    },
-    "402": { 
-        resident: "Bayan Çekirdek", 
-        caller: "Kardeşi", 
-        homeMsg: "Ablam içeride kitap okuyor, evde!",
-        awayMsg: "Arşiv kontrolü için biraz önce evden çıktı."
-    }
+    "101": { resident: "Bay Armut", caller: "Eşi Çıtır Hanım", homeMsg: "Buyurun memur bey, ben eşiyim. Bay Armut şu an içeride uyuyor, evde!", awayMsg: "Az önce evden çıktı memur bey, kulübeye doğru geliyordu." },
+    "102": { resident: "Yeşil Hanım", caller: "Kızı Filiz", homeMsg: "Annem şu an mutfakta yemek yapıyor, evde!", awayMsg: "Annem biraz önce evden ayrıldı, manav denetimine gitti." },
+    "201": { resident: "Prof. Pyrus", caller: "Asistanı", homeMsg: "Hocam şu an içerideki odasında deney yapıyor, evden hiç çıkmadı!", awayMsg: "Profesör dosyalarını alıp az önce evden çıktı, size geliyordu." },
+    "202": { resident: "Taze Reis", caller: "Ev Arkadaşı", homeMsg: "Taze Reis içeride televizyon izliyor, evde!", awayMsg: "Sabah erkenden devriyeye çıktı, şu an dışarıda." },
+    "301": { resident: "Dede Armut", caller: "Torunu", homeMsg: "Dedem içeride koltuğunda uyukluyor memur bey, evde!", awayMsg: "Dedem maaş işleri için az önce dışarı çıktı." },
+    "302": { resident: "Genç Filiz", caller: "Ablası", homeMsg: "Kardeşim içeride ders çalışıyor, evde!", awayMsg: "Staj eğitimi için biraz önce evden çıktı." }
 };
 
 var visitors = [
@@ -403,14 +388,12 @@ var visitors = [
     { name: "Prof. Pyrus", apt: "201", id: "#315", type: "Deveci", glasses: true, beard: true, lookText: "Gözlüklü & Sakallı", purpose: "Laboratuvar randevusu.", color: "#91ad49", scaleY: 1.1, scaleX: 0.9, dialogs: ["Acelem var, laboratuvara yetişmem lazım.", "Tüm evraklarım eksiksizdir."] },
     { name: "Taze Reis", apt: "202", id: "#420", type: "Bartın", glasses: false, beard: false, lookText: "Sade", purpose: "Güvenlik kontrolü.", color: "#8ba83e", scaleY: 0.95, scaleX: 1.05, dialogs: ["Selamlar, güvenlik devriyesine geldim.", "Her şey yolunda görünüyor."] },
     { name: "Dede Armut", apt: "301", id: "#512", type: "Kış", glasses: true, beard: true, lookText: "Gözlüklü & Sakallı", purpose: "Emekli maaşı.", color: "#9eab4e", scaleY: 1.0, scaleX: 1.02, dialogs: ["Evladım kapıyı aç da içeri geçeyim.", "Yaşlandık artık, ayakta bekletme."] },
-    { name: "Genç Filiz", apt: "302", id: "#603", type: "Sarı", glasses: false, beard: false, lookText: "Sade", purpose: "Staj eğitimi.", color: "#abb543", scaleY: 0.9, scaleX: 1.1, dialogs: ["Merhaba! Bugün stajımın ilk günü.", "Listede adım kayıtlı."] },
-    { name: "Usta Manav", apt: "401", id: "#719", type: "Santa", glasses: false, beard: true, lookText: "Sakallı", purpose: "Kasa teslimatı.", color: "#83a338", scaleY: 1.02, scaleX: 0.98, dialogs: ["Kasaları bırakıp hemen çıkacağım.", "Listede #719 numarayla kayıtlıyım."] },
-    { name: "Bayan Çekirdek", apt: "402", id: "#824", type: "Williams", glasses: true, beard: false, lookText: "Gözlüklü", purpose: "Arşiv kontrolü.", color: "#8ead42", scaleY: 0.98, scaleX: 1.02, dialogs: ["Arşiv odasına geçmem gerekiyor.", "Buyurun kimliğim burada."] }
+    { name: "Genç Filiz", apt: "302", id: "#603", type: "Sarı", glasses: false, beard: false, lookText: "Sade", purpose: "Staj eğitimi.", color: "#abb543", scaleY: 0.9, scaleX: 1.1, dialogs: ["Merhaba! Bugün stajımın ilk günü.", "Listede adım kayıtlı."] }
 ];
 
-var fakeNames = ["Bay Elma", "Klon Pyrus", "Sahte Sap", "Gölge Armut", "Bay Ayva", "Çürük Çekirdek", "Bilinmeyen Tür"];
-var fakeIDs = ["#000", "#404", "#999", "#131", "#777", "#616", "#888"];
-var fakeTypes = ["Çürük", "Plastik", "Bilinmiyor", "İthal Elma", "Klon", "Yapay", "Gölge"];
+var fakeNames = ["Bay Elma", "Klon Pyrus", "Sahte Sap", "Gölge Armut", "Bay Ayva", "Çürük Çekirdek"];
+var fakeIDs = ["#000", "#404", "#999", "#131", "#777", "#616"];
+var fakeTypes = ["Çürük", "Plastik", "Bilinmiyor", "İthal Elma", "Klon", "Yapay"];
 
 function initAudio() {
     try {
@@ -623,7 +606,6 @@ function spawnVisitor(forcedDetective) {
                 currentVisitor.dialogs = ["Aslen " + wrongType + " bahçelerinden geliyorum.", "Türüm biraz nadir bulunur."];
             }
             else if (t === 7) {
-                // YENİ: Dış görünüş ve kimlik tamamen normal, sadece TELEFONLA DAİRESİNİ ARADIĞINDA yakalanıyor!
                 currentVisitor.dialogs = ["Az önce evden çıktım memur bey, kapıyı açar mısınız?", "İçeride kimse yok, anahtarım bende."];
             }
         }
@@ -736,7 +718,6 @@ function checkPhoneAction() {
         return;
     }
 
-    // DİNAMİK DAİRE KONTROLÜ: Kapıdaki kişi anomali ise içerideki yakını "Evde!" der; gerçekse "Az önce çıktı!" der!
     if (apartments[dialedNumber]) {
         var apt = apartments[dialedNumber];
         playTone(600, 'sine', 0.15, 0.1, 0);
