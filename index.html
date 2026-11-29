@@ -55,13 +55,12 @@
 
         #top-room { height: 62%; position: relative; display: flex; justify-content: center; align-items: center; padding-top: 15px; z-index: 5; }
         
-        /* SOL DUVAR: Görseldekiyle birebir aynı yerleşim, duvara tam yapışık ve gölgeli */
+        /* SOL DUVAR: Duvara tam yapışık ve gölgeli */
         #left-wall-props {
             position: absolute; left: 2.2%; top: 52px; width: 225px;
             display: flex; flex-direction: column; gap: 10px; z-index: 6;
         }
 
-        /* 1. Dikey Çizgili Büyük Metal Mazgal */
         .vent-grill {
             width: 100%; height: 54px;
             background: linear-gradient(180deg, #4b4744 0%, #2f2c2a 100%);
@@ -80,7 +79,6 @@
             box-shadow: inset 0 1px 1px rgba(255,255,255,0.25);
         }
 
-        /* 2. Orta Üst Satır: 1955 Takvim (Sol) + 7327 Notu (Sağ) */
         .wall-row-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
 
         .calendar-card {
@@ -118,7 +116,6 @@
         .code-big { font-size: 23px; font-weight: 900; line-height: 1; letter-spacing: -1px; }
         .code-sub { font-size: 12px; font-weight: 900; margin-top: 2px; letter-spacing: 1px; }
 
-        /* 3. Orta Alt Satır: Kırmızı Yuvarlak Lamba (Sol) + Spiralli Arşiv Kağıdı (Sağ) */
         .wall-row-mid { display: flex; justify-content: space-between; align-items: center; padding: 0 4px; }
 
         .red-wall-lamp {
@@ -161,7 +158,6 @@
         .mini-avatar { width: 12px; height: 14px; border: 1px solid #546e7a; background: #cfd8dc; }
         .mini-lines { flex: 1; height: 12px; background-image: repeating-linear-gradient(0deg, #546e7a 0px, #546e7a 1.5px, transparent 1.5px, transparent 3.5px); }
 
-        /* 4. En Alt Satır: Metal Plaka Üzerinde DANGER Üçgeni + Kapaklı Kırmızı Acil Buton */
         .danger-panel {
             width: 100%; height: 68px;
             background: linear-gradient(180deg, #75706b 0%, #524e4a 100%);
@@ -337,9 +333,8 @@
     </div>
 
     <div id="top-room">
-        <!-- SOL DUVAR: Görseldekiyle Birebir Aynı ve Duvara Yapışık -->
+        <!-- SOL DUVAR: Duvara Tam Yapışık ve Gölgeli -->
         <div id="left-wall-props">
-            <!-- Üst Büyük Metal Mazgal -->
             <div class="vent-grill">
                 <div class="vent-screw" style="top:3px; left:3px;"></div>
                 <div class="vent-screw" style="top:3px; right:3px;"></div>
@@ -348,7 +343,6 @@
                 <div class="vent-slots"></div>
             </div>
 
-            <!-- 1955 Takvim ve 7327 Acil Hat Notu -->
             <div class="wall-row-top">
                 <div class="calendar-card" onclick="openModal('modal-guide')">
                     <div class="cal-header">1955</div>
@@ -365,7 +359,6 @@
                 </div>
             </div>
 
-            <!-- Kırmızı Yuvarlak Lamba ve Spiralli Ziyaretçi/Arşiv Listesi -->
             <div class="wall-row-mid">
                 <div class="red-wall-lamp">
                     <div class="red-wall-lamp-inner"></div>
@@ -381,7 +374,6 @@
                 </div>
             </div>
 
-            <!-- DANGER Metal Panel ve Kapaklı Kırmızı Buton -->
             <div class="danger-panel" onclick="toggleShutter()" title="Acil Durum Kepengi">
                 <div class="danger-triangle-wrap">
                     <svg width="48" height="44" viewBox="0 0 100 90">
@@ -437,7 +429,7 @@
             </div>
         </div>
 
-        <!-- Sağ Duvar: Görseldeki gibi ahşap çerçeve içinde kat klasörleri -->
+        <!-- Sağ Duvar: Kat Klasörleri -->
         <div id="right-wall-folders">
             <div class="floor-folder" onclick="openModal('modal-apartments')">
                 <span class="folder-label">1º Floor</span>
@@ -523,6 +515,7 @@
         <h3>ACİL DURUM PROSEDÜRLERİ</h3>
         <p><strong>1. Pearration Hattı (7327):</strong> Şüpheli kopya gördüğünde kepengi indir, 7327'yi ara ve ARA butonuna bas.</p>
         <p><strong>2. Daire Kontrolü:</strong> Kapıdakinin dairesini ara. İçerideki kişi <em>"Şu an evde"</em> derse kapıdaki kesinlikle kopyadır!</p>
+        <p><strong>3. Gizli Hatlar:</strong> 1453'ü arayarak Gizli Dedektif'i çağırabilirsin.</p>
         <button onclick="closeModal('modal-guide')" style="background:#2b2218; color:#d8ccb4; width:100%; margin-top:12px;">KAPAT</button>
     </div>
 </div>
@@ -780,7 +773,7 @@ function spawnVisitor(forcedDetective) {
     document.getElementById("id-look").innerText = currentVisitor.lookText;
     document.getElementById("id-purpose").innerText = currentVisitor.purpose;
     ch.innerHTML = getPearSVG(currentVisitor, 250, 295);
-    setStatus(isDet ? "Gizli bir dedektif kapıya geldi..." : "Kapıda biri var. Kimlik kartını yarıktan uzattı.");
+    setStatus(isDet ? "Gizli bir dedektif kapıya geldi!" : "Kapıda biri var. Kimlik kartını yarıktan uzattı.");
 }
 
 function talkVisitor(t) {
@@ -830,6 +823,15 @@ function checkPhoneAction() {
     if (isCleaning || !currentVisitor) return;
     initAudio();
     
+    // 1453 Kodu: Gizli Dedektifi Anında Kapıya Çağırır
+    if (dialedNumber === "1453") {
+        playTone(660, 'sine', 0.25, 0.18, 0);
+        dialedNumber = "";
+        document.getElementById("phone-display").innerText = "";
+        spawnVisitor(true);
+        return;
+    }
+
     if (dialedNumber === "1234") {
         playTone(880, 'sine', 0.3, 0.2, 0);
         dialedNumber = "";
