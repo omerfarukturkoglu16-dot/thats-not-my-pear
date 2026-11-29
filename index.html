@@ -10,12 +10,15 @@
         
         #game-container {
             width: 100vw; height: 100vh;
-            background: radial-gradient(ellipse at 50% 38%, #422432 0%, #26121d 55%, #11050d 100%);
-            position: relative; display: flex; flex-direction: column; justify-content: space-between; perspective: 1200px;
+            background: radial-gradient(ellipse at 50% 42%, #593344 0%, #361b28 55%, #160910 100%);
+            position: relative; display: flex; flex-direction: column; justify-content: space-between;
+            box-shadow: inset 0 0 95px rgba(0, 0, 0, 0.85);
         }
         #wall-texture {
             position: absolute; top: 0; left: 0; width: 100%; height: 78%;
-            background-image: repeating-linear-gradient(90deg, rgba(0,0,0,0.18) 0px, rgba(0,0,0,0.18) 2px, transparent 2px, transparent 80px);
+            background-image: 
+                repeating-linear-gradient(90deg, rgba(0,0,0,0.16) 0px, rgba(0,0,0,0.16) 2px, transparent 2px, transparent 85px),
+                radial-gradient(circle at 20% 30%, rgba(0,0,0,0.15) 0%, transparent 45%);
             pointer-events: none; z-index: 1;
         }
         #room-floor {
@@ -52,66 +55,170 @@
 
         #top-room { height: 62%; position: relative; display: flex; justify-content: center; align-items: center; padding-top: 15px; z-index: 5; }
         
-        /* Sol Duvar: 2.5D Derinlik ve Büyütülmüş Mazgal & Detaylar */
-        #left-wall-props { 
-            position: absolute; left: 3%; top: 8%; display: flex; flex-direction: column; gap: 14px; z-index: 6; 
-            transform: perspective(600px) rotateY(18deg) skewY(2deg); transform-origin: left center;
+        /* SOL DUVAR: Görseldekiyle birebir aynı yerleşim, duvara tam yapışık ve gölgeli */
+        #left-wall-props {
+            position: absolute; left: 2.2%; top: 52px; width: 225px;
+            display: flex; flex-direction: column; gap: 10px; z-index: 6;
         }
-        
-        .pause-box {
-            background: #d4a017; color: #111; font-weight: bold; width: 145px; padding: 7px; border: 3px solid #111;
-            font-size: 13px; text-align: center; box-shadow: 4px 5px 0 rgba(0,0,0,0.75); display: flex; justify-content: space-between; align-items: center;
-        }
-        
-        /* Büyütülmüş ve Eski Tip 2.5D Mazgal */
+
+        /* 1. Dikey Çizgili Büyük Metal Mazgal */
         .vent-grill {
-            width: 150px; height: 75px; background: #120e0c; border: 4px solid #3d2f26;
-            background-image: repeating-linear-gradient(0deg, #120e0c, #120e0c 6px, #2b201a 6px, #2b201a 11px);
-            box-shadow: inset 0 4px 10px rgba(0,0,0,0.95), 3px 4px 6px rgba(0,0,0,0.6);
+            width: 100%; height: 54px;
+            background: linear-gradient(180deg, #4b4744 0%, #2f2c2a 100%);
+            border: 3px solid #12100f; border-radius: 2px;
+            padding: 6px 12px; position: relative;
+            box-shadow: 3px 5px 10px rgba(0,0,0,0.75), inset 0 1px 1px rgba(255,255,255,0.2);
+            display: flex; align-items: center; justify-content: center;
         }
+        .vent-slots {
+            width: 100%; height: 100%;
+            background-image: repeating-linear-gradient(90deg, #0b0a09 0px, #0b0a09 4px, transparent 4px, transparent 8px);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.9);
+        }
+        .vent-screw {
+            position: absolute; width: 5px; height: 5px; background: #1a1817; border-radius: 50%;
+            box-shadow: inset 0 1px 1px rgba(255,255,255,0.25);
+        }
+
+        /* 2. Orta Üst Satır: 1955 Takvim (Sol) + 7327 Notu (Sağ) */
+        .wall-row-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
 
         .calendar-card {
-            background: #e2dcbe; color: #1c150e; width: 145px; padding: 8px;
-            border: 2px solid #544635; box-shadow: 4px 6px 14px rgba(0,0,0,0.8); font-size: 10px; text-align: center;
-            transform: rotate(-2deg);
+            width: 112px; background: #cfc8b2; color: #1c150e;
+            border: 2px solid #2b241d;
+            box-shadow: 3px 5px 9px rgba(0,0,0,0.75);
+            overflow: hidden; cursor: pointer;
         }
-        .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; margin-top: 6px; font-size: 8px; text-align: center; }
-        .calendar-grid span { background: #d0c8a8; padding: 2px 0; }
-        .calendar-grid span.crossed { color: #a61c1c; text-decoration: line-through; font-weight: bold; }
+        .cal-header {
+            background: #6e685f; color: #b82525; font-weight: 900; font-size: 12px;
+            padding: 2px 5px; text-align: right; border-bottom: 2px solid #2b241d;
+            text-shadow: 1px 1px 0 rgba(0,0,0,0.3);
+        }
+        .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); background: #8c8476; gap: 1px; padding: 1px; }
+        .calendar-grid span {
+            background: #ded7c3; font-size: 7px; padding: 3px 0; text-align: center; font-weight: bold; position: relative;
+        }
+        .calendar-grid span.crossed::after {
+            content: 'X'; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            color: #b81d1d; font-size: 11px; font-weight: 900; display: flex; align-items: center; justify-content: center;
+        }
 
-        .taped-paper {
-            background: #e8e3cc; color: #221a12; width: 145px; padding: 10px 8px;
-            border: 1px solid #c8be9d; box-shadow: 4px 6px 12px rgba(0,0,0,0.7);
-            font-size: 10px; text-align: center; position: relative; cursor: pointer; transition: transform 0.15s;
+        .code-note {
+            width: 102px; background: #e6dec3; color: #14110e;
+            padding: 8px 4px; text-align: center; position: relative;
+            border: 2px solid #2b241d;
+            box-shadow: 3px 5px 9px rgba(0,0,0,0.75);
         }
-        .taped-paper:hover { transform: scale(1.05) rotate(1deg); }
-        .taped-paper::before {
-            content: ''; position: absolute; top: -7px; left: 50%; transform: translateX(-50%) rotate(-2deg);
-            width: 45px; height: 14px; background: rgba(230, 215, 160, 0.75); border: 1px solid rgba(160, 140, 90, 0.4);
+        .code-note::before, .code-note::after {
+            content: ''; position: absolute; width: 22px; height: 8px;
+            background: rgba(215, 200, 155, 0.75); border: 1px solid rgba(120, 105, 75, 0.4);
         }
-        .note-paper { background: #f7f1d5; color: #a61c1c; font-weight: bold; transform: rotate(2deg); }
+        .code-note::before { top: -4px; left: -6px; transform: rotate(-28deg); }
+        .code-note::after { top: -4px; right: -6px; transform: rotate(28deg); }
+        .code-big { font-size: 23px; font-weight: 900; line-height: 1; letter-spacing: -1px; }
+        .code-sub { font-size: 12px; font-weight: 900; margin-top: 2px; letter-spacing: 1px; }
 
-        /* Sağ Duvar: Büyütülmüş 2.5D Kat Klasörleri */
+        /* 3. Orta Alt Satır: Kırmızı Yuvarlak Lamba (Sol) + Spiralli Arşiv Kağıdı (Sağ) */
+        .wall-row-mid { display: flex; justify-content: space-between; align-items: center; padding: 0 4px; }
+
+        .red-wall-lamp {
+            width: 56px; height: 56px; border-radius: 50%;
+            background: #241e1c; border: 3px solid #0d0b0a;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 3px 5px 10px rgba(0,0,0,0.8);
+        }
+        .red-wall-lamp-inner {
+            width: 40px; height: 40px; border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #e85d4a 0%, #a82819 65%, #69140b 100%);
+            border: 2px solid #1a110f;
+            box-shadow: inset 0 2px 4px rgba(255,255,255,0.35), 0 0 8px rgba(180, 40, 25, 0.4);
+        }
+
+        .spiral-sheet {
+            width: 112px; height: 86px; background: #cfd8dc;
+            border: 2px solid #2b241d; position: relative;
+            padding: 6px 8px 6px 16px; cursor: pointer;
+            box-shadow: 3px 5px 10px rgba(0,0,0,0.75);
+            display: grid; grid-template-columns: 1fr 1fr; gap: 5px;
+        }
+        .spiral-sheet::before {
+            content: ''; position: absolute; top: 32px; left: -10px; width: 20px; height: 9px;
+            background: rgba(215, 200, 155, 0.8); border: 1px solid rgba(100,90,70,0.4);
+        }
+        .spiral-sheet::after {
+            content: ''; position: absolute; top: 32px; right: -10px; width: 20px; height: 9px;
+            background: rgba(215, 200, 155, 0.8); border: 1px solid rgba(100,90,70,0.4);
+        }
+        .spiral-holes {
+            position: absolute; left: 4px; top: 4px; bottom: 4px; width: 6px;
+            background-image: radial-gradient(circle, #1a1614 2.2px, transparent 2.5px);
+            background-size: 6px 10px;
+        }
+        .mini-profile {
+            border: 1px solid #455a64; background: #eceff1; padding: 2px;
+            display: flex; align-items: center; gap: 2px;
+        }
+        .mini-avatar { width: 12px; height: 14px; border: 1px solid #546e7a; background: #cfd8dc; }
+        .mini-lines { flex: 1; height: 12px; background-image: repeating-linear-gradient(0deg, #546e7a 0px, #546e7a 1.5px, transparent 1.5px, transparent 3.5px); }
+
+        /* 4. En Alt Satır: Metal Plaka Üzerinde DANGER Üçgeni + Kapaklı Kırmızı Acil Buton */
+        .danger-panel {
+            width: 100%; height: 68px;
+            background: linear-gradient(180deg, #75706b 0%, #524e4a 100%);
+            border: 3px solid #171514; border-radius: 3px;
+            padding: 6px 12px; position: relative;
+            box-shadow: 4px 6px 12px rgba(0,0,0,0.85), inset 0 1px 1px rgba(255,255,255,0.3);
+            display: flex; align-items: center; justify-content: space-between;
+            cursor: pointer;
+        }
+        .danger-panel:hover { filter: brightness(1.06); }
+        .danger-triangle-wrap { display: flex; flex-direction: column; align-items: center; }
+        .danger-cover-box {
+            width: 62px; height: 52px;
+            background: rgba(185, 210, 220, 0.32);
+            border: 2px solid #26292b;
+            box-shadow: inset 0 0 8px rgba(255,255,255,0.4), 2px 3px 6px rgba(0,0,0,0.6);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .danger-btn-circle {
+            width: 34px; height: 34px; border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #d6655c 0%, #9e352d 80%);
+            border: 2px solid #3b1714;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        /* Sağ Duvar: Kat Klasörleri */
         #right-wall-folders { 
-            position: absolute; right: 2.5%; top: 8%; display: flex; flex-direction: column; gap: 16px; z-index: 6; 
-            transform: perspective(600px) rotateY(-18deg) skewY(-2deg); transform-origin: right center;
+            position: absolute; right: 2.2%; top: 52px; display: flex; flex-direction: column; gap: 14px; z-index: 6;
+            background: #241b14; padding: 10px; border: 3px solid #0d0a08;
+            box-shadow: -5px 8px 16px rgba(0,0,0,0.85);
         }
         .floor-folder {
-            position: relative; background: #d9a726; color: #1a130b; width: 210px; height: 60px; padding: 10px 14px;
-            border: 3px solid #140f0a; border-radius: 0 8px 8px 8px; font-weight: bold; font-size: 13px; cursor: pointer;
-            box-shadow: -8px 10px 16px rgba(0,0,0,0.85); transition: transform 0.15s, background 0.15s; display: flex; align-items: center; justify-content: space-between;
+            position: relative; background: #d4aa3b; color: #1a130b; width: 175px; height: 64px; padding: 8px 12px;
+            border: 3px solid #140f0a; border-radius: 0 4px 4px 4px; font-weight: bold; font-size: 13px; cursor: pointer;
+            box-shadow: 2px 4px 8px rgba(0,0,0,0.75); transition: transform 0.15s, background 0.15s;
+            display: flex; align-items: center; justify-content: center;
         }
         .floor-folder::before {
-            content: ''; position: absolute; top: -11px; left: -3px; width: 70px; height: 11px;
-            background: #c4931b; border: 3px solid #140f0a; border-bottom: none; border-radius: 5px 5px 0 0;
+            content: ''; position: absolute; top: -9px; left: -3px; width: 58px; height: 9px;
+            background: #bf962e; border: 3px solid #140f0a; border-bottom: none; border-radius: 4px 4px 0 0;
         }
-        .floor-folder:hover { transform: translateX(-10px) scale(1.03); background: #f2be35; }
+        .floor-folder:hover { transform: scale(1.03); background: #e8be4a; }
+        .folder-label {
+            background: #e8dec3; border: 1.5px solid #2b2218; padding: 3px 10px;
+            transform: rotate(-14deg); box-shadow: 1px 2px 3px rgba(0,0,0,0.4);
+            font-size: 13px; font-weight: 900;
+        }
 
-        #window-casing { padding: 14px; background: linear-gradient(145deg, #2b2623 0%, #14110f 100%); border: 5px solid #080706; border-radius: 12px; box-shadow: 0 18px 35px rgba(0,0,0,0.9); }
+        #window-casing { 
+            padding: 14px; background: linear-gradient(145deg, #403b37 0%, #24201d 100%); 
+            border: 5px solid #0d0b0a; border-radius: 6px; 
+            box-shadow: 0 18px 35px rgba(0,0,0,0.95), inset 0 1px 2px rgba(255,255,255,0.15); 
+        }
         #window-frame {
-            width: 580px; height: 340px; background: radial-gradient(circle, #3d4f41 0%, #101713 100%);
-            border: 10px solid #0d0b0a; border-radius: 6px; position: relative; display: flex; justify-content: center; align-items: flex-end;
-            box-shadow: inset 0 0 45px rgba(0,0,0,0.95); overflow: hidden;
+            width: 550px; height: 335px; background: radial-gradient(circle, #465749 0%, #161f19 100%);
+            border: 10px solid #141210; border-radius: 4px; position: relative; display: flex; justify-content: center; align-items: flex-end;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.95); overflow: hidden;
         }
         
         #window-slot {
@@ -120,7 +227,7 @@
             box-shadow: inset 0 2px 3px rgba(0,0,0,0.9); z-index: 16;
         }
 
-        #window-glass-glare { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(125deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.02) 35%, transparent 36%); pointer-events: none; z-index: 13; }
+        #window-glass-glare { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(125deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 35%, transparent 36%); pointer-events: none; z-index: 13; }
         #speech-bubble {
             position: absolute; top: 16px; left: 50%; transform: translateX(-50%); background: #e8dec5; color: #1c1610;
             border: 3px solid #1c1610; border-radius: 8px; padding: 7px 14px; max-width: 380px; font-size: 12px; font-weight: bold;
@@ -163,7 +270,7 @@
         #desk-surface {
             width: 94%; height: 185px; background: linear-gradient(180deg, #3b281a 0%, #2a1c12 100%);
             border-top: 5px solid #4f3725; border-left: 6px solid #1c120b; border-right: 6px solid #1c120b; border-radius: 14px 14px 0 0;
-            display: flex; justify-content: space-around; align-items: center; padding: 8px 35px; position: relative; z-index: 12; box-shadow: 0 -10px 25px rgba(0,0,0,0.75);
+            display: flex; justify-content: space-around; align-items: center; padding: 8px 35px; position: relative; z-index: 12; box-shadow: 0 -10px 25px rgba(0,0,0,0.85);
         }
         #desk-front-edge { width: 96%; height: 24px; background: linear-gradient(180deg, #1f140c 0%, #120b07 100%); border: 3px solid #080503; border-radius: 0 0 6px 6px; z-index: 13; box-shadow: 0 14px 25px rgba(0,0,0,0.95); }
         #desk-underneath { width: 90%; flex: 1; position: relative; display: flex; justify-content: space-between; z-index: 11; }
@@ -204,8 +311,8 @@
         #btn-shutter { background: #8f2424; color: #e8dec5; flex: 1; }
         .talk-btn { background: #232d6b; color: #e8dec5; flex: 1; }
         
-        #score-board { position: absolute; top: 14px; left: 14px; background: rgba(15, 12, 10, 0.9); padding: 6px 14px; border: 2px solid #5cd65c; color: #5cd65c; font-weight: bold; z-index: 20; font-size: 13px; display: flex; align-items: center; gap: 12px; }
-        #sound-toggle { background: #1c1814; color: #5cd65c; border: 1px solid #5cd65c; padding: 2px 6px; font-size: 11px; cursor: pointer; }
+        #score-board { position: absolute; top: 10px; left: 2.2%; background: rgba(15, 12, 10, 0.92); padding: 5px 12px; border: 2px solid #5cd65c; color: #5cd65c; font-weight: bold; z-index: 20; font-size: 12px; display: flex; align-items: center; gap: 10px; box-shadow: 3px 4px 8px rgba(0,0,0,0.8); }
+        #sound-toggle { background: #1c1814; color: #5cd65c; border: 1px solid #5cd65c; padding: 2px 6px; font-size: 10px; cursor: pointer; }
         
         #project-modal { position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.92); z-index: 50; display: none; justify-content: center; align-items: center; flex-direction: column; }
         #project-modal img { max-width: 80vw; max-height: 75vh; border: 4px solid #3c4f41; box-shadow: 0 0 30px rgba(0,0,0,0.9); }
@@ -230,18 +337,63 @@
     </div>
 
     <div id="top-room">
-        <!-- Sol Duvar: 2.5D Açılandırılmış Detaylar ve Büyütülmüş Mazgal -->
+        <!-- SOL DUVAR: Görseldekiyle Birebir Aynı ve Duvara Yapışık -->
         <div id="left-wall-props">
-            <div class="pause-box"><span>PAUSE</span><span>⏸</span></div>
-            <div class="vent-grill"></div>
-            <div class="calendar-card">
-                <strong>ŞUBAT 1955</strong>
-                <div class="calendar-grid">
-                    <span>1</span><span class="crossed">2</span><span class="crossed">3</span><span class="crossed">4</span><span>5</span><span>6</span><span>7</span>
-                    <span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span>
+            <!-- Üst Büyük Metal Mazgal -->
+            <div class="vent-grill">
+                <div class="vent-screw" style="top:3px; left:3px;"></div>
+                <div class="vent-screw" style="top:3px; right:3px;"></div>
+                <div class="vent-screw" style="bottom:3px; left:3px;"></div>
+                <div class="vent-screw" style="bottom:3px; right:3px;"></div>
+                <div class="vent-slots"></div>
+            </div>
+
+            <!-- 1955 Takvim ve 7327 Acil Hat Notu -->
+            <div class="wall-row-top">
+                <div class="calendar-card" onclick="openModal('modal-guide')">
+                    <div class="cal-header">1955</div>
+                    <div class="calendar-grid">
+                        <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span>
+                        <span class="crossed">8</span><span class="crossed">9</span><span class="crossed">10</span><span class="crossed">11</span><span>12</span><span>13</span><span>14</span>
+                        <span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span>
+                        <span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span>
+                    </div>
+                </div>
+                <div class="code-note">
+                    <div class="code-big">7327</div>
+                    <div class="code-sub">P.R.T.</div>
                 </div>
             </div>
-            <div class="taped-paper note-paper">ACİL HAT<br><strong>7327</strong></div>
+
+            <!-- Kırmızı Yuvarlak Lamba ve Spiralli Ziyaretçi/Arşiv Listesi -->
+            <div class="wall-row-mid">
+                <div class="red-wall-lamp">
+                    <div class="red-wall-lamp-inner"></div>
+                </div>
+                <div class="spiral-sheet" onclick="openModal('modal-list')" title="Ziyaretçi Listesini Aç">
+                    <div class="spiral-holes"></div>
+                    <div class="mini-profile"><div class="mini-avatar"></div><div class="mini-lines"></div></div>
+                    <div class="mini-profile"><div class="mini-avatar"></div><div class="mini-lines"></div></div>
+                    <div class="mini-profile"><div class="mini-avatar"></div><div class="mini-lines"></div></div>
+                    <div class="mini-profile"><div class="mini-avatar"></div><div class="mini-lines"></div></div>
+                    <div class="mini-profile"><div class="mini-avatar"></div><div class="mini-lines"></div></div>
+                    <div class="mini-profile"><div class="mini-avatar"></div><div class="mini-lines"></div></div>
+                </div>
+            </div>
+
+            <!-- DANGER Metal Panel ve Kapaklı Kırmızı Buton -->
+            <div class="danger-panel" onclick="toggleShutter()" title="Acil Durum Kepengi">
+                <div class="danger-triangle-wrap">
+                    <svg width="48" height="44" viewBox="0 0 100 90">
+                        <polygon points="50,5 95,85 5,85" fill="#e0b028" stroke="#111" stroke-width="6"/>
+                        <text x="50" y="56" font-size="36" font-weight="bold" text-anchor="middle" fill="#111">!</text>
+                        <text x="50" y="77" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">DANGER</text>
+                    </svg>
+                </div>
+                <div class="danger-cover-box">
+                    <div class="danger-btn-circle"></div>
+                </div>
+            </div>
         </div>
 
         <div id="window-casing">
@@ -285,19 +437,16 @@
             </div>
         </div>
 
-        <!-- Sağ Duvar: 2.5D Perspektifli Büyütülmüş Kat Klasörleri -->
+        <!-- Sağ Duvar: Görseldeki gibi ahşap çerçeve içinde kat klasörleri -->
         <div id="right-wall-folders">
             <div class="floor-folder" onclick="openModal('modal-apartments')">
-                <span>1º Floor (101-102)</span><span>📂</span>
+                <span class="folder-label">1º Floor</span>
             </div>
             <div class="floor-folder" onclick="openModal('modal-apartments')">
-                <span>2º Floor (201-202)</span><span>📂</span>
+                <span class="folder-label">2º Floor</span>
             </div>
             <div class="floor-folder" onclick="openModal('modal-apartments')">
-                <span>3º Floor (301-302)</span><span>📂</span>
-            </div>
-            <div class="floor-folder" onclick="openModal('modal-list')" style="background:#e8dec5;">
-                <span>Ziyaretçi Listesi</span><span>📋</span>
+                <span class="folder-label">3º Floor</span>
             </div>
         </div>
     </div>
@@ -377,7 +526,6 @@
         <button onclick="closeModal('modal-guide')" style="background:#2b2218; color:#d8ccb4; width:100%; margin-top:12px;">KAPAT</button>
     </div>
 </div>
-<div id="modal-archive" class="modal-overlay"><div class="modal-box"><h3>PERSONEL ARŞİV DOSYALARI</h3><p>Tüm giriş-çıkış kayıtları Pearration merkezine anlık olarak raporlanmaktadır.</p><button onclick="closeModal('modal-archive')" style="background:#2b2218; color:#d8ccb4; width:100%; margin-top:12px;">KAPAT</button></div></div>
 
 <script>
 var audioCtx = null, soundEnabled = true, bgmStarted = false, dialedNumber = "", currentVisitor = null, score = 0, isShutterClosed = false, isCleaning = false, bubbleTimeout = null;
