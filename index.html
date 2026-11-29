@@ -52,9 +52,9 @@
 
         #top-room { height: 62%; position: relative; display: flex; justify-content: center; align-items: center; padding-top: 15px; z-index: 5; }
         
-        #left-wall-props { position: absolute; left: 5%; top: 12%; display: flex; flex-direction: column; gap: 20px; z-index: 6; transform: rotateY(10deg); }
+        #left-wall-props { position: absolute; left: 5%; top: 12%; display: flex; flex-direction: column; gap: 16px; z-index: 6; transform: rotateY(10deg); }
         .taped-paper {
-            background: #e8e3cc; color: #221a12; width: 140px; padding: 14px 10px 10px 10px;
+            background: #e8e3cc; color: #221a12; width: 140px; padding: 12px 10px;
             border: 1px solid #c8be9d; box-shadow: 4px 6px 12px rgba(0,0,0,0.7);
             font-size: 11px; text-align: center; position: relative; cursor: pointer; transition: transform 0.15s;
         }
@@ -179,10 +179,14 @@
         #score-board { position: absolute; top: 14px; left: 14px; background: rgba(15, 12, 10, 0.9); padding: 6px 14px; border: 2px solid #5cd65c; color: #5cd65c; font-weight: bold; z-index: 20; font-size: 13px; display: flex; align-items: center; gap: 12px; }
         #sound-toggle { background: #1c1814; color: #5cd65c; border: 1px solid #5cd65c; padding: 2px 6px; font-size: 11px; cursor: pointer; }
         
+        #project-modal { position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.92); z-index: 50; display: none; justify-content: center; align-items: center; flex-direction: column; }
+        #project-modal img { max-width: 80vw; max-height: 75vh; border: 4px solid #3c4f41; box-shadow: 0 0 30px rgba(0,0,0,0.9); }
+        #project-close-btn { margin-top: 20px; background: #d4a017; color: #111; padding: 10px 25px; font-weight: bold; border: 2px solid #fff; cursor: pointer; font-size: 14px; }
+
         .modal-overlay { position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.85); z-index: 40; display: none; justify-content: center; align-items: center; }
         .modal-box { background: #d8ccb4; color: #1c1712; width: 520px; max-height: 85vh; padding: 20px; border: 4px solid #1c1712; border-radius: 8px; overflow-y: auto; }
         .modal-box h3 { background: #2b2218; color: #d8ccb4; margin: -20px -20px 14px -20px; padding: 12px; text-align: center; }
-        .visitor-item { border-bottom: 1px dashed #7d6d5b; padding: 8px 0; font-size: 12px; }
+        .visitor-item, .apartment-item { border-bottom: 1px dashed #7d6d5b; padding: 8px 0; font-size: 12px; }
     </style>
 </head>
 <body onclick="initAudio()">
@@ -200,6 +204,8 @@
     <div id="top-room">
         <div id="left-wall-props">
             <div class="taped-paper" onclick="openModal('modal-calendar')"><strong>ŞUBAT 1955</strong><br><br><span>Vardiya Takvimi</span></div>
+            <!-- Duvara Daire Numaraları Notu Eklendi -->
+            <div class="taped-paper" onclick="openModal('modal-apartments')" style="background:#d4c8b0; color:#140f0a; font-weight:bold;">APARTMAN<br>DAİRELERİ</div>
             <div class="taped-paper note-paper">ACİL HAT<br><br><strong>7327</strong></div>
         </div>
 
@@ -311,13 +317,42 @@
     </div>
 </div>
 
+<div id="project-modal">
+    <img id="project-img" src="Ekran görüntüsü 2026-11-28 155116.png" alt="Yeni Proje Geliyooo">
+    <button id="project-close-btn" onclick="closeProjectModal()">OYUNA DÖN</button>
+</div>
+
 <div id="modal-list" class="modal-overlay"><div class="modal-box"><h3>RESMİ ZİYARETÇİ LİSTESİ</h3><div id="visitor-list-box"></div><button onclick="closeModal('modal-list')" style="background:#2b2218; color:#d8ccb4; width:100%; margin-top:12px;">KAPAT</button></div></div>
-<div id="modal-guide" class="modal-overlay"><div class="modal-box"><h3>ACİL DURUM PROSEDÜRLERİ</h3><p><strong>1. Pearration Hattı (7327):</strong> Şüpheli kopya gördüğünde kepengi indir, 7327'yi ara ve ara butonuna bas.</p><p><strong>2. Gizli Kod (1453):</strong> Telefona 1453 yazıp ararsan o dedektif gizli misafir hemen kapıda belirir!</p><button onclick="closeModal('modal-guide')" style="background:#2b2218; color:#d8ccb4; width:100%; margin-top:12px;">KAPAT</button></div></div>
+
+<!-- Daireler Rehberi Modalı -->
+<div id="modal-apartments" class="modal-overlay">
+    <div class="modal-box">
+        <h3>APARTMAN DAİRE REHBERİ</h3>
+        <p style="font-size:11px; text-align:center; color:#555;">Daire sakinlerini aramak için telefondan daire numarasını tuşlayıp ARA butonuna bas.</p>
+        <div id="apartment-list-box"></div>
+        <button onclick="closeModal('modal-apartments')" style="background:#2b2218; color:#d8ccb4; width:100%; margin-top:12px;">KAPAT</button>
+    </div>
+</div>
+
+<div id="modal-guide" class="modal-overlay"><div class="modal-box"><h3>ACİL DURUM PROSEDÜRLERİ</h3><p><strong>1. Pearration Hattı:</strong> Şüpheli kopya gördüğünde kepengi indir, 7327'yi ara ve ara butonuna bas.</p><button onclick="closeModal('modal-guide')" style="background:#2b2218; color:#d8ccb4; width:100%; margin-top:12px;">KAPAT</button></div></div>
 <div id="modal-calendar" class="modal-overlay"><div class="modal-box" style="text-align:center;"><h3>ŞUBAT 1955</h3><p>Vardiya Günü: #04 | Durum: Normal</p><button onclick="closeModal('modal-calendar')" style="background:#2b2218; color:#d8ccb4; width:100%; margin-top:12px;">KAPAT</button></div></div>
 <div id="modal-archive" class="modal-overlay"><div class="modal-box"><h3>PERSONEL ARŞİV DOSYALARI</h3><p>Tüm giriş-çıkış kayıtları Pearration merkezine anlık olarak raporlanmaktadır.</p><button onclick="closeModal('modal-archive')" style="background:#2b2218; color:#d8ccb4; width:100%; margin-top:12px;">KAPAT</button></div></div>
 
 <script>
 var audioCtx = null, soundEnabled = true, bgmStarted = false, dialedNumber = "", currentVisitor = null, score = 0, isShutterClosed = false, isCleaning = false, bubbleTimeout = null;
+
+// Daire Veritabanı ve Evde Olup Olmama Durumları
+var apartments = {
+    "101": { resident: "Bay Armut (Bahçe Katı)", atHome: true, message: "Evet memur bey, evdeyim. Akşam çayını bekliyorum." },
+    "102": { resident: "Yeşil Hanım", atHome: false, message: "Şu an evde yokum, manav denetimindeyim!" },
+    "201": { resident: "Prof. Pyrus", atHome: true, message: "Laboratuvardayım evladım, kapıyı çalmayın deney bölünüyor!" },
+    "202": { resident: "Taze Reis", atHome: false, message: "Devriyedeyim, dışarıdayım." },
+    "301": { resident: "Dede Armut", atHome: true, message: "Evdeyim tabi evladım, romatizmalarım tuttu dışarı çıkamıyorum." },
+    "302": { resident: "Genç Filiz", atHome: true, message: "Evde ders çalışıyorum memur bey." },
+    "401": { resident: "Usta Manav", atHome: false, message: "Kasalarla uğraşıyorum, dükkandayım." },
+    "402": { resident: "Bayan Çekirdek", atHome: true, message: "Evdeyim, arşiv dosyalarını inceliyorum." }
+};
+
 var visitors = [
     { name: "Bay Armut", id: "#104", type: "Bahçe", glasses: false, beard: true, lookText: "Sakallı", purpose: "Erken gelecek.", color: "#8ba83e", scaleY: 1.0, scaleX: 1.0, dialogs: ["Günaydın memur bey, vardiya için geldim.", "Sakallarım uzadı ama kimliğim tam."] },
     { name: "Yeşil Hanım", id: "#208", type: "Ankara", glasses: true, beard: false, lookText: "Gözlüklü", purpose: "Manavı denetleyecek.", color: "#799e30", scaleY: 1.05, scaleX: 0.95, dialogs: ["İyi günler, denetim için geldim.", "Gözlüğüm olmadan listeleri okuyamıyorum."] },
@@ -383,12 +418,22 @@ function dialKey(n) {
 
 function openModal(id) { initAudio(); playTone(420, 'sine', 0.08, 0.08, 0); document.getElementById(id).style.display = "flex"; }
 function closeModal(id) { playTone(350, 'sine', 0.08, 0.08, 0); document.getElementById(id).style.display = "none"; }
+function closeProjectModal() { playTone(350, 'sine', 0.08, 0.08, 0); document.getElementById("project-modal").style.display = "none"; }
 
 function renderVisitorList() {
     var box = document.getElementById("visitor-list-box");
     if (!box) return;
     box.innerHTML = visitors.map(function(v) {
         return '<div class="visitor-item"><strong>' + v.name + '</strong> (' + v.id + ') | ' + v.lookText + ' | ' + v.purpose + '</div>';
+    }).join('');
+}
+
+function renderApartmentList() {
+    var box = document.getElementById("apartment-list-box");
+    if (!box) return;
+    box.innerHTML = Object.keys(apartments).map(function(k) {
+        var apt = apartments[k];
+        return '<div class="apartment-item"><strong>Daire ' + k + '</strong>: ' + apt.resident + ' <span style="float:right; color:' + (apt.atHome ? '#2d6330' : '#8f2424') + ';">' + (apt.atHome ? '● Evde' : '○ Dışarıda') + '</span></div>';
     }).join('');
 }
 
@@ -401,16 +446,13 @@ function showSpeechBubble(txt) {
 
 function getPearSVG(v, w, h) {
     if (v.isDetective) {
-        // Dedektif / Gizli Proje Karakteri Tasarımı (Fötr şapkalı, trençkotlu dedektif armut)
         return '<svg width="' + w + '" height="' + h + '" viewBox="0 0 240 290"><g transform="scale(' + v.scaleX + ', ' + v.scaleY + ')" transform-origin="120 160">' +
             '<path d="M120 40 C80 40, 75 98, 48 145 C22 192, 48 260, 120 260 C192 260, 218 192, 192 145 C165 98, 160 40, 120 40 Z" fill="#5c5040" stroke="#14110e" stroke-width="6"/>' +
-            // Dedektif Fötr Şapkası
             '<ellipse cx="120" cy="50" rx="65" ry="14" fill="#2b241c" stroke="#14110e" stroke-width="4"/>' +
             '<path d="M90 50 L90 22 C90 12, 150 12, 150 22 L150 50 Z" fill="#2b241c" stroke="#14110e" stroke-width="4"/>' +
             '<rect x="90" y="40" width="60" height="8" fill="#8f2424"/>' +
-            // Gözler ve Ciddi Yüz
             '<circle cx="98" cy="135" r="8" fill="#14110e"/><circle cx="142" cy="135" r="8" fill="#14110e"/>' +
-            '<path d="M100" cy="168" d="M100 170 Q120 160 140 170" stroke="#14110e" stroke-width="5" fill="none"/>' +
+            '<path d="M100 170 Q120 160 140 170" stroke="#14110e" stroke-width="5" fill="none"/>' +
             '</g></svg>';
     }
 
@@ -432,24 +474,23 @@ function spawnVisitor(forcedDetective) {
     var ch = document.getElementById("pear-character"); ch.className = ""; void ch.offsetWidth; ch.classList.add("pear-enter");
     playTone(120, 'triangle', 0.08, 0.2, 0.1);
 
-    // %1 ihtimalle normalde gelebilir ya da 1453 ile kesin çağrılabilir
     var isDet = forcedDetective || (Math.random() < 0.01);
     var anom = isDet ? false : (Math.random() < 0.2);
     var b = visitors[Math.floor(Math.random() * visitors.length)];
     
     if (isDet) {
         currentVisitor = {
-            name: "GİZLİ PROJE Temsilcisi",
+            name: "Gizli Dedektif",
             id: "#1234",
             type: "Dedektif",
             glasses: false,
             beard: false,
-            lookText: "Dedektif Şapkalı",
-            purpose: "Yeni Proje Geliyoooo...",
+            lookText: "Şapkalı",
+            purpose: "Sır Görevi",
             color: "#5c5040",
             scaleY: 1.05,
             scaleX: 1.0,
-            dialogs: ["1234'ü aradın... Yeni Proje Geliyoor!", "Sırrımızı saklayabilecek misin memur bey?"],
+            dialogs: ["1234'ü ara ve yeni projeyi gör...", "Beni burda görmemiş ol."],
             isAnomaly: false,
             isDetective: true
         };
@@ -477,7 +518,7 @@ function spawnVisitor(forcedDetective) {
     document.getElementById("id-look").innerText = currentVisitor.lookText;
     document.getElementById("id-purpose").innerText = currentVisitor.purpose;
     ch.innerHTML = getPearSVG(currentVisitor, 250, 295);
-    setStatus(isDet ? "ÖZEL KOD 1453: Dedektif (Yeni Proje) kapıya geldi!" : "Kapıda biri var. Kimlik kartını yarıktan uzattı.");
+    setStatus(isDet ? "Gizli bir dedektif kapıya geldi..." : "Kapıda biri var. Kimlik kartını yarıktan uzattı.");
 }
 
 function talkVisitor(t) {
@@ -507,7 +548,7 @@ function allowVisitor() {
             ent.classList.add("walk-inside-safe");
             score += (currentVisitor.isDetective ? 50 : 20); 
             playTone(523, 'sine', 0.2, 0.15, 0.3); 
-            setStatus(currentVisitor.isDetective ? "HARİKA! Dedektif (Yeni Proje) içeri girdi ve büyük bonus kazandırdın! (+50)" : "DOĞRU! " + currentVisitor.name + " içeri girdi. (+20)"); 
+            setStatus(currentVisitor.isDetective ? "HARİKA! Dedektif içeri girdi ve büyük bonus kazandırdın! (+50)" : "DOĞRU! " + currentVisitor.name + " içeri girdi. (+20)"); 
             updateScore();
             setTimeout(spawnVisitor, 2200);
         }
@@ -519,7 +560,7 @@ function toggleShutter() {
     initAudio(); playTone(95, 'sawtooth', 0.25, 0.1, 0);
     isShutterClosed = !isShutterClosed;
     var s = document.getElementById("shutter");
-    if (isShutterClosed) { s.classList.add("closed"); setStatus("Kepenk kapandı. Telefondan 7327'yi ara."); }
+    if (isShutterClosed) { s.classList.add("closed"); setStatus("Kepenk kapandı. Telefondan daire no veya 7327 ara."); }
     else { s.classList.remove("closed"); setStatus("Kepenk açıldı."); }
 }
 
@@ -527,15 +568,17 @@ function checkPhoneAction() {
     if (isCleaning || !currentVisitor) return;
     initAudio();
     
-    // 1453 arandığında kesinlikle dedektifi (Yeni Proje) çağır
-    if (dialedNumber === "1453") {
+    // 1234 arandığında projeyi aç
+    if (dialedNumber === "1234") {
         playTone(880, 'sine', 0.3, 0.2, 0);
         dialedNumber = "";
         document.getElementById("phone-display").innerText = "";
-        spawnVisitor(true); // Kesin dedektifi getir
+        document.getElementById("project-modal").style.display = "flex";
+        setStatus("ÖZEL KOD 1234: Yeni Proje Görseli Açıldı!");
         return;
     }
 
+    // 7327 Pearration Asker Çağrısı
     if (dialedNumber === "7327") {
         isCleaning = true; dialedNumber = ""; document.getElementById("phone-display").innerText = "";
         isShutterClosed = false; document.getElementById("shutter").classList.remove("closed");
@@ -562,22 +605,38 @@ function checkPhoneAction() {
             if (currentVisitor.isAnomaly) { 
                 score += 30; playTone(600, 'sine', 0.25, 0.15, 0); setStatus("PEARRATION: Anomali etkisiz hale getirildi! (+30)"); 
             } else if (currentVisitor.isDetective) {
-                score -= 40; playTone(140, 'sawtooth', 0.3, 0.15, 0); setStatus("PEARRATION: Gizli proje dedektifi yanlışlıkla götürüldü! (-40)");
+                score -= 40; playTone(140, 'sawtooth', 0.3, 0.15, 0); setStatus("PEARRATION: Gizli dedektif yanlışlıkla götürüldü! (-40)");
             } else { 
                 score -= 30; playTone(140, 'sawtooth', 0.3, 0.15, 0); setStatus("PEARRATION: Yanlış alarm! Masum armut götürüldü (-30)"); 
             }
             updateScore(); 
             setTimeout(spawnVisitor, 1400);
         }, 3200);
-    } else {
-        playTone(150, 'sawtooth', 0.3, 0.1, 0); setStatus("Hatalı numara! Acil: 7327 | Gizli Proje Kodu: 1453"); dialedNumber = ""; document.getElementById("phone-display").innerText = "";
+        return;
     }
+
+    // Daire Numaralarını Kontrol Et (Örn: 101, 102 vb.)
+    if (apartments[dialedNumber]) {
+        var apt = apartments[dialedNumber];
+        playTone(600, 'sine', 0.15, 0.1, 0);
+        setStatus("Daire " + dialedNumber + " (" + apt.resident + "): \"" + apt.message + "\"");
+        dialedNumber = "";
+        document.getElementById("phone-display").innerText = "";
+        return;
+    }
+
+    // Hatalı numara
+    playTone(150, 'sawtooth', 0.3, 0.1, 0); 
+    setStatus("Hatalı numara! Daire no, 1234 veya 7327 tuşlayın."); 
+    dialedNumber = ""; 
+    document.getElementById("phone-display").innerText = "";
 }
 
 function setStatus(t) { document.getElementById("status-screen").innerText = t; }
 function updateScore() { document.getElementById("score").innerText = score; }
 
 renderVisitorList();
+renderApartmentList();
 spawnVisitor();
 setTimeout(function() { if (!currentVisitor) spawnVisitor(); }, 150);
 </script>
