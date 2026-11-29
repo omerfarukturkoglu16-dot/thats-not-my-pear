@@ -184,7 +184,7 @@
         #project-close-btn { margin-top: 20px; background: #d4a017; color: #111; padding: 10px 25px; font-weight: bold; border: 2px solid #fff; cursor: pointer; font-size: 14px; }
 
         .modal-overlay { position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.85); z-index: 40; display: none; justify-content: center; align-items: center; }
-        .modal-box { background: #d8ccb4; color: #1c1712; width: 540px; max-height: 85vh; padding: 20px; border: 4px solid #1c1712; border-radius: 8px; overflow-y: auto; }
+        .modal-box { background: #d8ccb4; color: #1c1712; width: 560px; max-height: 85vh; padding: 20px; border: 4px solid #1c1712; border-radius: 8px; overflow-y: auto; }
         .modal-box h3 { background: #2b2218; color: #d8ccb4; margin: -20px -20px 14px -20px; padding: 12px; text-align: center; }
         .visitor-item, .apartment-item { border-bottom: 1px dashed #7d6d5b; padding: 8px 0; font-size: 12px; }
     </style>
@@ -326,7 +326,7 @@
 <div id="modal-apartments" class="modal-overlay">
     <div class="modal-box">
         <h3>APARTMAN DAİRE REHBERİ</h3>
-        <p style="font-size:11px; text-align:center; color:#555;">Daire sakinlerini aramak için telefondan daire numarasını tuşlayıp ARA butonuna bas.</p>
+        <p style="font-size:11px; text-align:center; color:#555;">Daireleri aradığında telefonu evdeki bir yakını açar ve bilgi verir.</p>
         <div id="apartment-list-box"></div>
         <button onclick="closeModal('modal-apartments')" style="background:#2b2218; color:#d8ccb4; width:100%; margin-top:12px;">KAPAT</button>
     </div>
@@ -335,9 +335,8 @@
 <div id="modal-guide" class="modal-overlay">
     <div class="modal-box">
         <h3>ACİL DURUM PROSEDÜRLERİ</h3>
-        <p><strong>1. Pearration Hattı:</strong> Şüpheli kopya gördüğünde kepengi indir, 7327'yi ara ve ARA butonuna bas.</p>
-        <p><strong>2. Görünüş Anomalileri:</strong> Isırık izi, eğri sap, kırmızı göz, yırtık ağız veya gözlüklü/sakallı bilgisinin uyuşmaması.</p>
-        <p><strong>3. Kimlik & Belge Anomalileri:</strong> Dış görünüşü normal olsa bile <em>Ziyaretçi Listesi</em> ile uyuşmayan <strong>ID numarası</strong>, <strong>uydurma isim</strong> veya <strong>yanlış armut türü/memleketi</strong> taşıyanlar kesinlikle kopyadır!</p>
+        <p><strong>1. Pearration Hattı (7327):</strong> Şüpheli kopya gördüğünde kepengi indir, 7327'yi ara ve ARA butonuna bas.</p>
+        <p><strong>2. Daire Aramaları:</strong> Kapıdaki kişinin gerçekten evde olup olmadığını doğrulamak için daire numarasını çevirip arayabilirsin. Telefona evdeki başka biri çıkıp bilgi verecektir.</p>
         <button onclick="closeModal('modal-guide')" style="background:#2b2218; color:#d8ccb4; width:100%; margin-top:12px;">KAPAT</button>
     </div>
 </div>
@@ -347,15 +346,56 @@
 <script>
 var audioCtx = null, soundEnabled = true, bgmStarted = false, dialedNumber = "", currentVisitor = null, score = 0, isShutterClosed = false, isCleaning = false, bubbleTimeout = null;
 
+// Daireler: Artık telefona "Açan Kişi" (Caller) yanıt veriyor ve içerideki kişinin durumunu söylüyor
 var apartments = {
-    "101": { resident: "Bay Armut (Bahçe Katı)", atHome: true, message: "Evet memur bey, evdeyim. Akşam çayını bekliyorum." },
-    "102": { resident: "Yeşil Hanım", atHome: false, message: "Şu an evde yokum, manav denetimindeyim!" },
-    "201": { resident: "Prof. Pyrus", atHome: true, message: "Laboratuvardayım evladım, kapıyı çalmayın deney bölünüyor!" },
-    "202": { resident: "Taze Reis", atHome: false, message: "Devriyedeyim, dışarıdayım." },
-    "301": { resident: "Dede Armut", atHome: true, message: "Evdeyim tabi evladım, romatizmalarım tuttu dışarı çıkamıyorum." },
-    "302": { resident: "Genç Filiz", atHome: true, message: "Evde ders çalışıyorum memur bey." },
-    "401": { resident: "Usta Manav", atHome: false, message: "Kasalarla uğraşıyorum, dükkandayım." },
-    "402": { resident: "Bayan Çekirdek", atHome: true, message: "Evdeyim, arşiv dosyalarını inceliyorum." }
+    "101": { 
+        resident: "Bay Armut", 
+        atHome: true, 
+        caller: "Eşi Çıtır Hanım", 
+        message: "Buyurun memur bey, ben eşiyim. Bay Armut şu an evde, çayını yudumluyor." 
+    },
+    "102": { 
+        resident: "Yeşil Hanım", 
+        atHome: false, 
+        caller: "Kızı Filiz", 
+        message: "Annem şu an evde yok, manav denetimine gitti." 
+    },
+    "201": { 
+        resident: "Prof. Pyrus", 
+        atHome: true, 
+        caller: "Asistanı", 
+        message: "Hocam şu an evdeki laboratuvarda çalışıyor, kimseyi almıyoruz." 
+    },
+    "202": { 
+        resident: "Taze Reis", 
+        atHome: false, 
+        caller: "Ev Arkadaşı", 
+        message: "Taze Reis sabah erkenden devriyeye çıktı, henüz dönmedi." 
+    },
+    "301": { 
+        resident: "Dede Armut", 
+        atHome: true, 
+        caller: "Torunu", 
+        message: "Dedem içeride dinleniyor memur bey, evde." 
+    },
+    "302": { 
+        resident: "Genç Filiz", 
+        atHome: true, 
+        caller: "Kendis", 
+        message: "Merhaba, evde ders çalışıyorum." 
+    },
+    "401": { 
+        resident: "Usta Manav", 
+        atHome: false, 
+        caller: "Çırağı", 
+        message: "Usta dükkanda kasaları sayıyor, evde yok." 
+    },
+    "402": { 
+        resident: "Bayan Çekirdek", 
+        atHome: true, 
+        caller: "Kendis", 
+        message: "Evdeyim, arşiv evraklarını düzenliyorum." 
+    }
 };
 
 var visitors = [
@@ -371,7 +411,6 @@ var visitors = [
     { name: "Kaptan Pyrus", id: "#950", type: "Mustafa", glasses: false, beard: true, lookText: "Sakallı", purpose: "Gece nöbeti.", color: "#8ba83e", scaleY: 1.0, scaleX: 1.0, dialogs: ["Nöbeti devralmaya geldim.", "İyi akşamlar memur bey."] }
 ];
 
-// Sahte isimler, ID'ler ve türler havuzu (Belge Anomalileri için)
 var fakeNames = ["Bay Elma", "Klon Pyrus", "Sahte Sap", "Gölge Armut", "Bay Ayva", "Çürük Çekirdek", "Bilinmeyen Tür"];
 var fakeIDs = ["#000", "#404", "#999", "#131", "#777", "#616", "#888"];
 var fakeTypes = ["Çürük", "Plastik", "Bilinmiyor", "İthal Elma", "Klon", "Yapay", "Gölge"];
@@ -443,7 +482,7 @@ function renderApartmentList() {
     if (!box) return;
     box.innerHTML = Object.keys(apartments).map(function(k) {
         var apt = apartments[k];
-        return '<div class="apartment-item"><strong>Daire ' + k + '</strong>: ' + apt.resident + ' <span style="float:right; color:' + (apt.atHome ? '#2d6330' : '#8f2424') + ';">' + (apt.atHome ? '● Evde' : '○ Dışarıda') + '</span></div>';
+        return '<div class="apartment-item"><strong>Daire ' + k + '</strong>: ' + apt.resident + '<br><small style="color:#444;">Telde Açan: ' + apt.caller + '</small><span style="float:right; color:' + (apt.atHome ? '#2d6330' : '#8f2424') + ';">' + (apt.atHome ? '● Evde' : '○ Dışarıda') + '</span></div>';
     }).join('');
 }
 
@@ -485,7 +524,6 @@ function spawnVisitor(forcedDetective) {
     playTone(120, 'triangle', 0.08, 0.2, 0.1);
 
     var isDet = forcedDetective || (Math.random() < 0.01);
-    // %35 ihtimalle anomali gelsin ki hem fiziksel hem kimlik sahteciliklerini bolca deneyimleyebil
     var anom = isDet ? false : (Math.random() < 0.35);
     var b = visitors[Math.floor(Math.random() * visitors.length)];
     
@@ -527,42 +565,34 @@ function spawnVisitor(forcedDetective) {
         };
 
         if (anom) {
-            // 7 farklı anomali türü (Fiziksel + Kimlik Bilgisi Sahtecilikleri)
             var t = Math.floor(Math.random() * 7);
             if (t === 0) { 
-                // Fiziksel: Isırık izi
                 currentVisitor.bitten = true; 
                 currentVisitor.dialogs = ["Bahçede biraz düştüm...", "Isırık izi mi? Önemli değil."]; 
             }
             else if (t === 1) { 
-                // Fiziksel/Kart Uyuşmazlığı: Gözlük veya Sakal değişimi
                 if (Math.random() < 0.5) currentVisitor.glasses = !b.glasses; else currentVisitor.beard = !b.beard; 
                 currentVisitor.dialogs = ["Bugün biraz farklı görünmek istedim.", "Fotoğrafım eski kalmış olabilir."]; 
             }
             else if (t === 2) { 
-                // Fiziksel: Eğri sap
                 currentVisitor.crookedStem = true; 
                 currentVisitor.dialogs = ["Rüzgardan sapım eğildi.", "Normalim ben, kapıyı aç."]; 
             }
             else if (t === 3) { 
-                // Fiziksel + Sahte: Yabancı / Kırmızı Göz
                 currentVisitor.name = "Yabancı"; currentVisitor.id = "#666"; currentVisitor.tornMouth = true; currentVisitor.redEyes = true; 
                 currentVisitor.dialogs = ["Kapıyı aç... çabuk!", "Beklemekten hiç hoşlanmam."]; 
             }
             else if (t === 4) {
-                // YENİ: Dış görünüş normal ama ID NUMARASI sahte!
                 var wrongID = fakeIDs[Math.floor(Math.random() * fakeIDs.length)];
                 currentVisitor.id = wrongID;
                 currentVisitor.dialogs = ["Numaramı yeni güncellediler memur bey.", "Listede küçük bir yazım hatası olmuş."];
             }
             else if (t === 5) {
-                // YENİ: Dış görünüş normal ama İSİM listede yok (uydurma isim)!
                 var wrongName = fakeNames[Math.floor(Math.random() * fakeNames.length)];
                 currentVisitor.name = wrongName;
                 currentVisitor.dialogs = ["İsmim " + wrongName + ", yeni kayıt yaptırdım.", "Listeye henüz eklenmemiş olabilirim."];
             }
             else if (t === 6) {
-                // YENİ: Dış görünüş normal ama TÜRÜ / MEMLEKETİ farklı!
                 var wrongType = fakeTypes[Math.floor(Math.random() * fakeTypes.length)];
                 currentVisitor.type = wrongType;
                 currentVisitor.dialogs = ["Aslen " + wrongType + " bahçelerinden geliyorum.", "Türüm biraz nadir bulunur."];
@@ -632,7 +662,6 @@ function checkPhoneAction() {
     if (isCleaning || !currentVisitor) return;
     initAudio();
     
-    // 1234 arandığında projeyi aç
     if (dialedNumber === "1234") {
         playTone(880, 'sine', 0.3, 0.2, 0);
         dialedNumber = "";
@@ -642,7 +671,6 @@ function checkPhoneAction() {
         return;
     }
 
-    // 7327 Pearration Asker Çağrısı
     if (dialedNumber === "7327") {
         isCleaning = true; dialedNumber = ""; document.getElementById("phone-display").innerText = "";
         isShutterClosed = false; document.getElementById("shutter").classList.remove("closed");
@@ -679,17 +707,16 @@ function checkPhoneAction() {
         return;
     }
 
-    // Daire Numaralarını Kontrol Et (Örn: 101, 102 vb.)
+    // Daire Numarası Araması (Açan kişi ve içerideki durum bilgisi)
     if (apartments[dialedNumber]) {
         var apt = apartments[dialedNumber];
         playTone(600, 'sine', 0.15, 0.1, 0);
-        setStatus("Daire " + dialedNumber + " (" + apt.resident + "): \"" + apt.message + "\"");
+        setStatus("Daire " + dialedNumber + " (" + apt.caller + " açtı): \"" + apt.message + "\"");
         dialedNumber = "";
         document.getElementById("phone-display").innerText = "";
         return;
     }
 
-    // Hatalı numara
     playTone(150, 'sawtooth', 0.3, 0.1, 0); 
     setStatus("Hatalı numara! Daire no veya 7327 tuşlayın."); 
     dialedNumber = ""; 
